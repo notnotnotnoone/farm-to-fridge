@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { normalizeBarcode, shardOf } from '../../shared/barcode.ts';
+import { barcodeForms, normalizeBarcode, shardOf } from '../../shared/barcode.ts';
 import type { BarcodeFormat } from '../../shared/barcode.ts';
 
 const code = (r: string, f?: BarcodeFormat) => normalizeBarcode(r, f);
@@ -60,6 +60,26 @@ describe('normalizeBarcode', () => {
     }
     const ordinary = withCheck('30' + '1234567890');
     expect(code(ordinary)).toEqual({ kind: 'product', code: ordinary });
+  });
+});
+
+describe('8-digit codes', () => {
+  test('an EAN-8 starting with 2 is in-store', () => {
+    const ean8 = withCheck('2' + '123456');
+    expect(code(ean8)).toEqual({ kind: 'in-store', code: ean8 });
+    expect(code(ean8, 'ean_8')).toEqual({ kind: 'in-store', code: ean8 });
+  });
+  test('06200077 is valid as EAN-8 and as UPC-E, so both forms come back, first form first', () => {
+    const ean8 = { kind: 'product', code: '06200077' };
+    const upce = { kind: 'product', code: '0062000000077' };
+    expect(barcodeForms('06200077')).toEqual([ean8, upce]);
+    expect(barcodeForms('06200077', 'upc_e')).toEqual([upce, ean8]);
+    expect(barcodeForms('06200077', 'ean_8')).toEqual([ean8]);
+  });
+  test('other codes have one form, or none', () => {
+    expect(barcodeForms('062020000682')).toEqual([{ kind: 'product', code: '0062020000682' }]);
+    expect(barcodeForms('96385074')).toEqual([{ kind: 'product', code: '96385074' }]);
+    expect(barcodeForms('123')).toEqual([]);
   });
 });
 

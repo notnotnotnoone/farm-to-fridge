@@ -1,12 +1,13 @@
-import { normalizeBarcode, shardOf, type BarcodeFormat, type ProductRow } from '../shared/barcode.ts';
-import { cleanGrams, cleanNutriScore, firstBrand, lastEnglishCategory } from '../shared/product-fields.ts';
+import { barcodeForms, shardOf, type BarcodeFormat, type ProductRow } from '../shared/barcode.ts';
+import { cleanNutriScore, firstBrand, lastEnglishCategory, listedGrams } from '../shared/product-fields.ts';
+import { singularWords } from '../shared/names.ts';
 import type { Food } from '../shared/types.ts';
 import { ApiError, checkVisitor } from './limits.ts';
 
 export type ProductReply =
   | { status: 'found'; code: string; name: string; brand: string | null; foodId: string; closest: boolean;
       grams: number; gramsFrom: 'listing' | 'typical'; nutriScore: 'a' | 'b' | 'c' | 'd' | 'e' | null }
-  | { status: 'no-match'; code: string; name: string; brand: string | null; reason: 'none' | 'ai-off' }
+  | { status: 'no-match'; code: string; name: string; brand: string | null; reason: 'none' | 'ai-off' | 'slow-down' }
   | { status: 'unknown-product'; code: string }
   | { status: 'in-store'; code: string };
 
@@ -14,7 +15,12 @@ export type ProductReply =
 export type FoodMatcher = (q: { name: string; brand: string | null; category: string | null }) => Promise<{ foodId: string | null; closest: boolean }>;
 
 type Match = { foodId: string | null; closest: boolean };
-type FoodList = { version: string; byId: Map<string, Food>; idByName: Map<string, string> };
+type FoodList = {
+  version: string;
+  byId: Map<string, Food>;
+  idByName: Map<string, string>;
+  words: Map<string, Set<string>>;
+};
 
 const OFF_TIMEOUT_MS = 6000;
 const OFF_MAX_BYTES = 1_000_000;
@@ -30,7 +36,7 @@ const unavailable = () => new ApiError(503, 'lookup-unavailable');
 // Product names and web replies are data. They are only compared and passed to the matcher.
 const foodLists = new WeakMap<Fetcher, Promise<FoodList>>();
 
-function loadFoods(env: Env): Promise<FoodList> {
+export function loadFoods(env: Env): Promise<FoodList> {
   let loaded = foodLists.get(env.ASSETS);
   if (!loaded) {
     loaded = (async () => {
@@ -39,7 +45,8 @@ function loadFoods(env: Env): Promise<FoodList> {
       const file = (await res.json()) as { version: string; foods: Food[] };
       const idByName = new Map<string, string>();
       for (const food of file.foods) idByName.set(normalizeName(food.name), food.id);
-      return { version: file.version, byId: new Map(file.foods.map((f) => [f.id, f])), idByName };
+      const words = new Map(file.foods.map((f) => [f.id, new Set(singularWords(f.name))]));
+      return { version: file.version, byId: new Map(file.foods.map((f) => [f.id, f])), idByName, words };
     })();
     foodLists.set(env.ASSETS, loaded);
     loaded.catch(() => foodLists.delete(env.ASSETS));
@@ -108,7 +115,7 @@ async function fetchFromOpenFoodFacts(env: Env, code: string): Promise<ProductRo
       return [
         name,
         firstBrand(product.brands),
-        cleanGrams(product.product_quantity),
+        listedGrams(product.product_quantity, product.quantity, tags),
         cleanNutriScore(product.nutriscore_grade),
         lastEnglishCategory(tags),
       ];
@@ -119,9 +126,14 @@ async function fetchFromOpenFoodFacts(env: Env, code: string): Promise<ProductRo
 }
 
 async function readCache(env: Env, foods: FoodList, key: string): Promise<Match | null> {
-  const row = await env.DB.prepare('SELECT food_id, closest FROM matches WHERE key = ?1')
-    .bind(key)
-    .first<{ food_id: string | null; closest: number }>();
+  let row: { food_id: string | null; closest: number } | null;
+  try {
+    row = await env.DB.prepare('SELECT food_id, closest FROM matches WHERE key = ?1')
+      .bind(key)
+      .first<{ food_id: string | null; closest: number }>();
+  } catch {
+    return null; // A database that cannot be read is a cache miss.
+  }
   if (!row) return null;
   if (row.food_id !== null && !foods.byId.has(row.food_id)) return null;
   return { foodId: row.food_id, closest: row.closest === 1 };
@@ -130,7 +142,7 @@ async function readCache(env: Env, foods: FoodList, key: string): Promise<Match 
 async function writeCache(env: Env, key: string, match: Match): Promise<void> {
   try {
     await env.DB.prepare('INSERT OR REPLACE INTO matches(key, food_id, closest, created_at) VALUES (?1, ?2, ?3, ?4)')
-      .bind(key, match.foodId, match.closest ? 1 : 0, new Date().toISOString())
+      .bind(key, match.foodId, match.closest ? 1 : 0, new Date().toISOString().slice(0, 10))
       .run();
   } catch {
     // A missed cache write only costs a repeat call.
@@ -147,9 +159,9 @@ async function askMatcher(
   await visitor();
   try {
     const answer = await match(query);
-    return answer.foodId !== null && foods.byId.has(answer.foodId)
-      ? { foodId: answer.foodId, closest: answer.closest }
-      : { foodId: null, closest: false };
+    if (answer.foodId === null) return { foodId: null, closest: false };
+    // A food that is not in the list is a failed call, so it is not cached.
+    return foods.byId.has(answer.foodId) ? { foodId: answer.foodId, closest: answer.closest } : null;
   } catch {
     return null;
   }
@@ -160,6 +172,21 @@ function once(run: () => Promise<void>): () => Promise<void> {
   return () => (started ??= run());
 }
 
+// Does the product's category agree with the food its name spells out?
+// It agrees when it shares a word with the food name and does not itself name a different food
+// (a "hamburger-buns" category names "hamburger bun", not "hamburger").
+function categoryAgrees(foods: FoodList, foodId: string, category: string): boolean {
+  const food = foods.words.get(foodId)!;
+  const words = new Set(singularWords(category));
+  if (![...food].some((word) => words.has(word))) return false;
+  for (const [otherId, other] of foods.words) {
+    if (otherId === foodId || other.size === 0) continue;
+    const insideFood = [...other].every((word) => food.has(word));
+    if (!insideFood && [...other].every((word) => words.has(word))) return false;
+  }
+  return true;
+}
+
 export async function lookupProduct(
   env: Env,
   request: Request,
@@ -168,35 +195,59 @@ export async function lookupProduct(
   match: FoodMatcher | null,
 ): Promise<ProductReply> {
   if (format !== undefined && !isBarcodeFormat(format)) throw new ApiError(400, 'bad-barcode');
-  const barcode = normalizeBarcode(code, format);
+  const forms = barcodeForms(code, format);
+  const barcode = forms[0];
   if (!barcode) throw new ApiError(400, 'bad-barcode');
   if (barcode.kind === 'in-store') return { status: 'in-store', code: barcode.code };
 
   const visitor = once(() => checkVisitor(env, request));
   const foods = await loadFoods(env);
-  let row = await staticRow(env, barcode.code);
-  if (!row) {
+  // An 8-digit code can be an EAN-8 and a UPC-E; the file may hold either form.
+  let found: { code: string; row: ProductRow } | null = null;
+  for (const form of forms) {
+    const row = await staticRow(env, form.code);
+    if (row) {
+      found = { code: form.code, row };
+      break;
+    }
+  }
+  if (!found) {
     await visitor();
-    row = await fetchFromOpenFoodFacts(env, barcode.code);
+    const row = await fetchFromOpenFoodFacts(env, barcode.code);
     if (!row) return { status: 'unknown-product', code: barcode.code };
+    found = { code: barcode.code, row };
   }
-  const [name, brand, listedGrams, nutriScore, category] = row;
+  const [name, brand, listedGrams, nutriScore, category] = found.row;
+  const productCode = found.code;
 
-  let found: Match | null = null;
+  // A scanned name that is exactly a food name is only trusted when the category agrees.
+  let match1: Match | null = null;
+  let guess: Match | null = null;
   const exact = foods.idByName.get(normalizeName(name));
-  if (exact) found = { foodId: exact, closest: false };
-  const key = `${foods.version}:code:${barcode.code}`;
-  if (!found) found = await readCache(env, foods, key);
-  if (!found && match) {
-    found = await askMatcher(foods, visitor, match, { name, brand, category });
-    if (found) await writeCache(env, key, found);
+  if (exact) {
+    if (category === null) guess = { foodId: exact, closest: true };
+    else if (categoryAgrees(foods, exact, category)) match1 = { foodId: exact, closest: false };
   }
-  if (!found) return { status: 'no-match', code: barcode.code, name, brand, reason: 'ai-off' };
-  if (found.foodId === null) return { status: 'no-match', code: barcode.code, name, brand, reason: 'none' };
+  const key = `${foods.version}:code:${productCode}`;
+  if (!match1) match1 = await readCache(env, foods, key);
+  if (!match1 && match) {
+    try {
+      match1 = await askMatcher(foods, visitor, match, { name, brand, category });
+    } catch (err) {
+      if (err instanceof ApiError && err.code === 'slow-down') {
+        return { status: 'no-match', code: productCode, name, brand, reason: 'slow-down' };
+      }
+      throw err;
+    }
+    if (match1) await writeCache(env, key, match1);
+  }
+  match1 ??= guess;
+  if (!match1) return { status: 'no-match', code: productCode, name, brand, reason: 'ai-off' };
+  if (match1.foodId === null) return { status: 'no-match', code: productCode, name, brand, reason: 'none' };
 
-  const grams = listedGrams ?? foods.byId.get(found.foodId)!.typicalGrams;
+  const grams = listedGrams ?? foods.byId.get(match1.foodId)!.typicalGrams;
   return {
-    status: 'found', code: barcode.code, name, brand, foodId: found.foodId, closest: found.closest,
+    status: 'found', code: productCode, name, brand, foodId: match1.foodId, closest: match1.closest,
     grams, gramsFrom: listedGrams === null ? 'typical' : 'listing', nutriScore,
   };
 }

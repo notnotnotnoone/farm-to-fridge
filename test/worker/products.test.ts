@@ -16,6 +16,13 @@ const foods = {
     { id: 'peanut-butter', name: 'peanut butter', typicalGrams: 1000 },
     { id: 'jam', name: 'jam', typicalGrams: 250 },
     { id: 'plain-rice', name: 'plain rice', typicalGrams: 900 },
+    { id: 'hamburger', name: 'hamburger', typicalGrams: 200 },
+    { id: 'hamburger-bun', name: 'hamburger bun', typicalGrams: 300 },
+    { id: 'ketchup', name: 'ketchup', typicalGrams: 500 },
+    { id: 'butter', name: 'butter', typicalGrams: 250 },
+    { id: 'peaches', name: 'peaches', typicalGrams: 400 },
+    { id: 'candy', name: 'candy', typicalGrams: 100 },
+    { id: 'honey', name: 'honey', typicalGrams: 500 },
   ],
 };
 
@@ -82,7 +89,7 @@ describe('lookupProduct with a product in the static file', () => {
   });
 
   it('matches an exact food name without the matcher, ignoring case and spacing', async () => {
-    const { env: e } = standIn({ [CODE]: ['  Peanut   BUTTER ', null, null, null, null] });
+    const { env: e } = standIn({ [CODE]: ['  Peanut   BUTTER ', null, null, null, 'peanut-butters'] });
     const matcher = vi.fn(jam);
     const reply = await lookupProduct(e, request(), CODE, undefined, matcher);
     expect(reply).toMatchObject({ status: 'found', foodId: 'peanut-butter', closest: false });
@@ -128,10 +135,24 @@ describe('lookupProduct with a product in the static file', () => {
     expect(matcher).toHaveBeenCalledTimes(1);
   });
 
-  it('counts a matcher answer that is not in the food list as null', async () => {
+  it('counts a matcher answer that is not in the food list as a failed call: ai-off, not cached', async () => {
     const { env: e } = standIn(rows);
     const reply = await lookupProduct(e, request(), CODE, undefined, async () => ({ foodId: 'made-up', closest: true }));
-    expect(reply).toMatchObject({ status: 'no-match', reason: 'none' });
+    expect(reply).toMatchObject({ status: 'no-match', reason: 'ai-off' });
+    expect((await env.DB.prepare('SELECT COUNT(*) AS n FROM matches').first<{ n: number }>())!.n).toBe(0);
+    const fixed = await lookupProduct(e, request(), CODE, undefined, jam);
+    expect(fixed).toMatchObject({ status: 'found', foodId: 'jam' });
+  });
+
+  it('keeps a cached answer when the database cannot be read, and stores only the day', async () => {
+    const { env: e } = standIn(rows);
+    const broken = { ...e, DB: { prepare: () => { throw new Error('db down'); } } } as unknown as Env;
+    const matcher = vi.fn(jam);
+    expect(await lookupProduct(broken, request(), CODE, undefined, matcher)).toMatchObject({ status: 'found', foodId: 'jam' });
+    expect(await lookupProduct(broken, request(), CODE, undefined, null)).toMatchObject({ status: 'no-match', reason: 'ai-off' });
+    await lookupProduct(e, request(), CODE, undefined, jam);
+    const row = await env.DB.prepare('SELECT created_at FROM matches').first<{ created_at: string }>();
+    expect(row!.created_at).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });
 
@@ -158,15 +179,23 @@ describe('lookupProduct and the visitor limit', () => {
     expect(lim.calls.n).toBe(1);
   });
 
-  it('returns 429 slow-down before calling the matcher, but never for a cached lookup', async () => {
+  it('answers no-match slow-down with the name, before calling the matcher, but never for a cached lookup', async () => {
     const { env: e } = standIn(rows);
     const refuse = { ...e, AI_LIMIT: { limit: async () => ({ success: false }) } } as unknown as Env;
     const matcher = vi.fn(jam);
-    const err = await lookupProduct(refuse, request(), CODE, undefined, matcher).catch((x) => x);
-    expect(err).toMatchObject({ status: 429, code: 'slow-down' });
+    const reply = await lookupProduct(refuse, request(), CODE, undefined, matcher);
+    expect(reply).toEqual({ status: 'no-match', code: CODE, name: 'Hard Bread', brand: null, reason: 'slow-down' });
     expect(matcher).not.toHaveBeenCalled();
     await lookupProduct(e, request(), CODE, undefined, jam);
     await expect(lookupProduct(refuse, request(), CODE, undefined, matcher)).resolves.toMatchObject({ status: 'found' });
+  });
+
+  it('still answers 429 slow-down when the product needs Open Food Facts', async () => {
+    const { env: e } = standIn({});
+    const refuse = { ...e, AI_LIMIT: { limit: async () => ({ success: false }) } } as unknown as Env;
+    const err = await lookupProduct(refuse, request(), CODE, undefined, jam).catch((x) => x);
+    expect(err).toMatchObject({ status: 429, code: 'slow-down' });
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });
 
@@ -188,6 +217,15 @@ describe('lookupProduct and Open Food Facts', () => {
       `https://world.openfoodfacts.org/api/v2/product/${CODE}?fields=code,product_name,brands,quantity,product_quantity,nutriscore_grade,categories_tags`,
     );
     expect(new Headers(init!.headers).get('User-Agent')).toBe(env.OFF_USER_AGENT);
+  });
+
+  it('weighs a frozen dessert sold by volume at 0.54 kg per litre', async () => {
+    const { env: e } = standIn({});
+    fetchMock.mockResolvedValue(
+      offReply({ product_name: 'Ice', product_quantity: 1750, quantity: '1.75 L', categories_tags: ['en:ice-creams'] }),
+    );
+    const reply = await lookupProduct(e, request(), CODE, undefined, async () => ({ foodId: 'jam', closest: true }));
+    expect(reply).toMatchObject({ status: 'found', grams: 945, gramsFrom: 'listing' });
   });
 
   it('uses a listed weight in range and a Nutri-Score a to e', async () => {
@@ -267,6 +305,92 @@ describe('lookupProduct codes', () => {
   });
 });
 
+describe('lookupProduct with a scanned name that is also a food name', () => {
+  const ask = async (name: string, category: string | null, matcher: FoodMatcher | null, clear = true) => {
+    if (clear) await env.DB.exec('DELETE FROM matches');
+    return lookupProduct(standIn({ [CODE]: [name, null, null, null, category] }).env, request(), CODE, undefined, matcher);
+  };
+
+  it('trusts the exact name when the category agrees, in singular form, ignoring case and accents', async () => {
+    const matcher = vi.fn(jam);
+    expect(await ask('Honey', 'honeys', matcher)).toMatchObject({ foodId: 'honey', closest: false });
+    expect(await ask('Peanut Butter', 'peanut-butters', matcher)).toMatchObject({ foodId: 'peanut-butter', closest: false });
+    expect(await ask('HONEY', 'Honeys', matcher)).toMatchObject({ foodId: 'honey', closest: false });
+    expect(matcher).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['HAMBURGER', 'hamburger-buns'],
+    ['Ketchup', 'potato-crisps'],
+    ['Butter', 'margarines'],
+    ['Peaches', 'peach-candies'],
+    ['Peaches', 'candies'],
+  ])('ignores the exact name "%s" when the category is %s', async (name, category) => {
+    const matcher = vi.fn<FoodMatcher>(async () => ({ foodId: 'jam', closest: true }));
+    expect(await ask(name, category, matcher)).toMatchObject({ status: 'found', foodId: 'jam', closest: true });
+    expect(matcher).toHaveBeenCalledWith({ name, brand: null, category });
+    expect(await ask(name, category, null)).toMatchObject({ status: 'no-match', name, reason: 'ai-off' });
+  });
+
+  it('asks the matcher first when there is no category, and keeps the exact name as a closest guess', async () => {
+    const matcher = vi.fn<FoodMatcher>(async () => ({ foodId: 'plain-rice', closest: false }));
+    expect(await ask('Butter', null, matcher)).toMatchObject({ foodId: 'plain-rice', closest: false });
+    expect(await ask('Butter', null, null)).toMatchObject({ status: 'found', foodId: 'butter', closest: true });
+    const failing = async () => { throw new Error('boom'); };
+    expect(await ask('Butter', null, failing)).toMatchObject({ status: 'found', foodId: 'butter', closest: true });
+    const unlisted = async () => ({ foodId: 'made-up', closest: false });
+    expect(await ask('Butter', null, unlisted)).toMatchObject({ status: 'found', foodId: 'butter', closest: true });
+  });
+
+  it('uses a cached answer before the exact name when there is no category or the category disagrees', async () => {
+    await env.DB.prepare("INSERT INTO matches VALUES ('v1:code:' || ?1, 'plain-rice', 0, 'x')").bind(CODE).run();
+    expect(await ask('Butter', null, null, false)).toMatchObject({ foodId: 'plain-rice', closest: false });
+    expect(await ask('Butter', 'margarines', null, false)).toMatchObject({ foodId: 'plain-rice', closest: false });
+  });
+});
+
+describe('lookupProduct with an 8-digit code that is valid as EAN-8 and as UPC-E', () => {
+  const EAN8 = '06200077';
+  const EXPANDED = '0062000000077';
+  const cola = (): unknown[] => ['Cola', null, 355, null, 'sodas'];
+
+  it.each([
+    ['upc_e', { [EAN8]: cola() }, EAN8],
+    ['upc_e', { [EXPANDED]: cola() }, EXPANDED],
+    [undefined, { [EAN8]: cola() }, EAN8],
+    [undefined, { [EXPANDED]: cola() }, EXPANDED],
+  ] as const)('with format %s finds the form the file holds (%#)', async (format, rows, want) => {
+    const { env: e } = standIn(rows);
+    const reply = await lookupProduct(e, request(), EAN8, format, jam);
+    expect(reply).toMatchObject({ status: 'found', code: want, name: 'Cola' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('with format ean_8 only the EAN-8 form is tried', async () => {
+    const { env: e } = standIn({ [EXPANDED]: cola() });
+    fetchMock.mockResolvedValue(offReply(null));
+    expect(await lookupProduct(e, request(), EAN8, 'ean_8', jam)).toEqual({ status: 'unknown-product', code: EAN8 });
+  });
+
+  it('goes to Open Food Facts with the first form only', async () => {
+    const { env: e } = standIn({});
+    fetchMock.mockImplementation(async () => offReply(null));
+    expect(await lookupProduct(e, request(), EAN8, undefined, jam)).toEqual({ status: 'unknown-product', code: EAN8 });
+    expect(String(fetchMock.mock.calls[0]![0])).toContain(`/product/${EAN8}?`);
+    fetchMock.mockClear();
+    expect(await lookupProduct(e, request(), EAN8, 'upc_e', jam)).toEqual({ status: 'unknown-product', code: EXPANDED });
+    expect(String(fetchMock.mock.calls[0]![0])).toContain(`/product/${EXPANDED}?`);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('answers in-store, with no lookups, for an EAN-8 starting with 2', async () => {
+    const { env: e, asked } = standIn({});
+    expect(await lookupProduct(e, request(), '20000004', undefined, jam)).toEqual({ status: 'in-store', code: '20000004' });
+    expect(asked.filter((p) => p.includes('products'))).toEqual([]);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
 describe('matchName', () => {
   it('treats differently written names as one cached entry', async () => {
     const { env: e } = standIn({});
@@ -304,6 +428,23 @@ describe('matchName', () => {
     expect(matcher).toHaveBeenCalledTimes(1);
     await env.DB.prepare("INSERT INTO matches VALUES ('v1:name:old', 'gone-food', 0, 'x')").run();
     expect(await matchName(e, request(), 'old', jam)).toEqual({ foodId: 'jam', closest: true });
+  });
+});
+
+describe('matchName and the database', () => {
+  it('treats a database error on read as a cache miss', async () => {
+    const { env: e } = standIn({});
+    const broken = { ...e, DB: { prepare: () => { throw new Error('db down'); } } } as unknown as Env;
+    expect(await matchName(broken, request(), 'something', jam)).toEqual({ foodId: 'jam', closest: true });
+    const err = await matchName(broken, request(), 'something', null).catch((x) => x);
+    expect(err).toMatchObject({ status: 503, code: 'ai-off' });
+  });
+
+  it('gives 503 ai-off, uncached, when the matcher names a food that is not listed', async () => {
+    const { env: e } = standIn({});
+    const err = await matchName(e, request(), 'something', async () => ({ foodId: 'made-up', closest: true })).catch((x) => x);
+    expect(err).toMatchObject({ status: 503, code: 'ai-off' });
+    expect((await env.DB.prepare('SELECT COUNT(*) AS n FROM matches').first<{ n: number }>())!.n).toBe(0);
   });
 });
 
