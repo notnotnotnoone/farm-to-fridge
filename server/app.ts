@@ -4,6 +4,7 @@ import type { Env } from './env.ts';
 import { ApiError } from './limits.ts';
 import { lookupBrand } from './brands.ts';
 import { foodMatcher } from './matcher.ts';
+import { readReceipt } from './receipt.ts';
 import { isBarcodeFormat, lookupProduct, matchName } from './products.ts';
 
 const app = new Hono<{ Bindings: Env }>();
@@ -30,6 +31,8 @@ app.post('/api/match', async (c) => {
   if (!body.success || !body.data.name.trim()) throw new ApiError(400, 'bad-request');
   return c.json(await matchName(c.env, c.req.raw, body.data.name, foodMatcher(c.env)));
 });
+
+app.post('/api/receipt', async (c) => c.json(await readReceipt(c.env, c.req.raw)));
 
 app.notFound((c) => c.json({ error: 'not-found' }, 404));
 

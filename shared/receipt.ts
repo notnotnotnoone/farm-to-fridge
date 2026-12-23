@@ -10,6 +10,7 @@ export interface ReceiptLine {
   gramsFrom: 'receipt' | 'typical';
   closest: boolean;
   unsure: boolean;
+  price: number | null;
 }
 
 // A scanned item stands for one receipt line of the same food: the line with the

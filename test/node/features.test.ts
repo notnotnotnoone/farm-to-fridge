@@ -138,7 +138,7 @@ describe('wastedKg', () => {
 
 describe('mergeReceipt', () => {
   const line = (raw: string, foodId: string | null, brand: string | null, grams: number): ReceiptLine => ({
-    raw, name: raw, brand, foodId, grams, gramsFrom: 'receipt', closest: false, unsure: false,
+    raw, name: raw, brand, foodId, grams, gramsFrom: 'receipt', closest: false, unsure: false, price: null,
   });
   const scanned = (foodId: string | null, brand: string | null, grams: number): BasketItem => ({
     key: 'k', foodId, name: 'n', brand, grams, gramsFrom: 'listing', local: false,
