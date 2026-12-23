@@ -20,6 +20,11 @@ These win over anything below that disagrees.
 - **Food matching** picks from our own list of about 440 everyday foods, each tied to one Agribalyse entry, instead of all 2,451 entries. Daniel agreed.
 - **Barcodes** are looked up in a trimmed copy of Open Food Facts first, because its live API now allows 15 product reads a minute per address. *(call, not yet confirmed)*
 
+Changed on December 23:
+
+- **Hosting is Vercel, not Cloudflare,** with Upstash Redis in place of the Cloudflare database. Daniel's choice.
+- **Models:** GPT-6 Luna at medium reasoning, from Daniel's own receipt benchmarks.
+
 ## Why
 
 You can see what your groceries cost in dollars, but not what they cost the planet. This app shows the total emissions of the whole shop, traced from the farm to your fridge.
