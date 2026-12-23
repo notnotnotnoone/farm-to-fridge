@@ -6,7 +6,7 @@ import { createGunzip } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { normalizeBarcode, shardOf } from '../shared/barcode.ts';
 import type { ProductRow } from '../shared/barcode.ts';
-import { cleanGrams, cleanNutriScore, firstBrand, lastEnglishCategory } from '../shared/product-fields.ts';
+import { cleanNutriScore, listedGrams, firstBrand, lastEnglishCategory } from '../shared/product-fields.ts';
 
 const SOURCE = 'https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz';
 const USER_AGENT = 'grocery-emissions-app/0.1';
@@ -24,6 +24,7 @@ const COLUMNS = [
   'nutriscore_grade',
   'categories_tags',
   'countries_tags',
+  'quantity',
 ] as const;
 type Positions = Record<(typeof COLUMNS)[number], number>;
 
@@ -63,11 +64,13 @@ export function parseRow(header: string[], line: string): { code: string; row: P
   if (barcode?.kind !== 'product') return null;
 
   const brand = firstBrand(cells[at.brands]);
-  const category = lastEnglishCategory(cells[at.categories_tags]!.split(','));
+  const tags = cells[at.categories_tags]!.split(',');
+  const category = lastEnglishCategory(tags);
+  const grams = listedGrams(cells[at.product_quantity]!.trim(), cells[at.quantity]!.trim(), tags);
 
   return {
     code: barcode.code,
-    row: [name, brand, cleanGrams(cells[at.product_quantity]!.trim()), cleanNutriScore(cells[at.nutriscore_grade]!.trim()), category],
+    row: [name, brand, grams, cleanNutriScore(cells[at.nutriscore_grade]!.trim()), category],
   };
 }
 

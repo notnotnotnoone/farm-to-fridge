@@ -44,13 +44,19 @@ describe('parseRow on the sample download', () => {
   });
   test('names with quotes and odd characters pass through untouched', () => {
     const odd = 'He said "hi" \u00e9\u2603 C:\\temp';
-    const line = ['0012345678905', odd, '', '1', '', '', 'en:canada'].join('\t');
+    const line = ['0012345678905', odd, '', '1', '', '', 'en:canada', ''].join('\t');
     expect(parseRow(header, line)?.row[0]).toBe(odd);
     expect(parseRow(header, line)?.row[2]).toBe(1);
   });
   test('skips in-store codes', () => {
-    const line = ['0212345000009', 'Deli Ham', '', '', '', '', 'en:canada'].join('\t');
+    const line = ['0212345000009', 'Deli Ham', '', '', '', '', 'en:canada', ''].join('\t');
     expect(parseRow(header, line)).toBeNull();
+  });
+  test('an ice cream sold by volume is weighed at 0.54 kg per litre', () => {
+    expect(parsed[8]).toEqual({
+      code: '0681001234566',
+      row: ['Vanilla Ice Cream', 'Scoops', 945, 'c', 'ice-creams'],
+    });
   });
   test('a missing column fails with its name', () => {
     expect(() => parseRow(['code', 'product_name'], 'x\ty')).toThrow('brands');

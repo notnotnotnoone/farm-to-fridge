@@ -625,7 +625,7 @@
   },
   "ice cream tub": {
     "agb": "39515",
-    "typicalGrams": 1000,
+    "typicalGrams": 810,
     "storage": "ice-cream"
   },
   "margarine": {
@@ -1583,12 +1583,12 @@
   },
   "ice cream": {
     "agb": "39515",
-    "typicalGrams": 946,
+    "typicalGrams": 510,
     "storage": "ice-cream"
   },
   "frozen yogurt": {
     "agb": "39517",
-    "typicalGrams": 946,
+    "typicalGrams": 510,
     "storage": "no-time-freezer"
   },
   "gelato": {

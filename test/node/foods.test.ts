@@ -152,3 +152,13 @@ test('ids in the food map match the ids in the built file', () => {
     if (entry.agb !== null) expect(ids.has(toId(name)), name).toBe(true);
   }
 });
+
+// Ice cream weighs 0.54 kg per litre (21 CFR 135.110), so a 946 ml tub is about 510 g.
+test.each([
+  ['ice-cream', 510],
+  ['frozen-yogurt', 510],
+  ['ice-cream-tub', 810],
+])('%s typical weight', (id, grams) => {
+  expect(byId(id).typicalGrams).toBe(grams);
+  expect(foodMap[id.replaceAll('-', ' ')]!.typicalGrams).toBe(grams);
+});

@@ -1,9 +1,10 @@
-code	product_name	brands	product_quantity	nutriscore_grade	categories_tags	countries_tags
-0057858072352	Purity Hard Bread	Purity,Other Brand	400	b	en:foods,fr:pains,en:breads	en:canada,en:united-states
-0737628064502	Thai Peanut Sauce	Thai Kitchen	280	c	en:sauces	en:united-states
-0062020000682		Some Brand	100	a	en:snacks	en:canada
-0064100000001	Plain Rice		0.5	not-applicable		en:canada
-0012345678905	Giant Sack	Mill	60000	e	en:flours	en:canada
+code	product_name	brands	product_quantity	nutriscore_grade	categories_tags	countries_tags	quantity
+0057858072352	Purity Hard Bread	Purity,Other Brand	400	b	en:foods,fr:pains,en:breads	en:canada,en:united-states	
+0737628064502	Thai Peanut Sauce	Thai Kitchen	280	c	en:sauces	en:united-states	
+0062020000682		Some Brand	100	a	en:snacks	en:canada	
+0064100000001	Plain Rice		0.5	not-applicable		en:canada	
+0012345678905	Giant Sack	Mill	60000	e	en:flours	en:canada	
 0099999999994	Broken Row	Mill	100	a
-0062020000683	Bad Check Digit	Mill	100	a	en:snacks	en:canada
-62020000682	Short Code Cookies	Maple	50000	d	en:biscuits,en:snacks	en:canada
+0062020000683	Bad Check Digit	Mill	100	a	en:snacks	en:canada	
+62020000682	Short Code Cookies	Maple	50000	d	en:biscuits,en:snacks	en:canada	
+0681001234566	Vanilla Ice Cream	Scoops	1750	c	en:frozen-foods,en:ice-creams	en:canada	1.75 L
