@@ -1,0 +1,122 @@
+{
+  "pantry": {
+    "place": "cupboard",
+    "days": null,
+    "text": "6 months to 2 years unopened, depending on the food",
+    "sourceUrl": "https://pubs.nmsu.edu/_e/E118/"
+  },
+  "fridge-condiment": {
+    "place": "fridge",
+    "days": 30,
+    "text": "1 to 3 months once opened (pickles, mayonnaise and similar)",
+    "sourceUrl": "https://pubs.nmsu.edu/_e/E118/"
+  },
+  "fridge-raw-poultry": {
+    "place": "fridge",
+    "days": 2,
+    "text": "2 to 3 days (raw chicken or turkey pieces)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "fridge-raw-meat": {
+    "place": "fridge",
+    "days": 2,
+    "text": "2 to 4 days (raw beef, pork or lamb)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "fridge-raw-ground-meat": {
+    "place": "fridge",
+    "days": 1,
+    "text": "1 to 2 days (ground meat)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "fridge-raw-fish": {
+    "place": "fridge",
+    "days": 1,
+    "text": "12 to 24 hours (shellfish); 3 to 4 days (fish fillets)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "fridge-deli-meat": {
+    "place": "fridge",
+    "days": 3,
+    "text": "3 to 5 days once opened (lunch meat, cooked ham, bacon about a week)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "fridge-eggs": {
+    "place": "fridge",
+    "days": 21,
+    "text": "3 to 4 weeks in the shell",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "fridge-milk": {
+    "place": "fridge",
+    "days": 3,
+    "text": "3 days once opened; until the best-before date unopened",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "fridge-butter": {
+    "place": "fridge",
+    "days": 21,
+    "text": "3 weeks once opened; 8 weeks unopened",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "fridge-yogurt": {
+    "place": "fridge",
+    "days": 3,
+    "text": "3 days once opened; until the best-before date unopened",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "fridge-soft-cheese": {
+    "place": "fridge",
+    "days": 7,
+    "text": "1 week",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "fridge-firm-cheese": {
+    "place": "fridge",
+    "days": 35,
+    "text": "5 weeks (firm cheese)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "fridge-processed-cheese": {
+    "place": "fridge",
+    "days": 150,
+    "text": "5 months (processed cheese)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "fridge-leafy": {
+    "place": "fridge",
+    "days": 3,
+    "text": "3 to 7 days (leaf lettuce)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "fridge-produce": {
+    "place": "fridge",
+    "days": 5,
+    "text": "5 days (green beans) to 2 weeks (carrots, celery, winter squash)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "fridge-cooked": {
+    "place": "fridge",
+    "days": 3,
+    "text": "3 to 4 days (cooked meat, rice and dishes)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "freezer": {
+    "place": "freezer",
+    "days": null,
+    "text": "2 to 12 months frozen, depending on the food",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "counter-bread": {
+    "place": "counter",
+    "days": 14,
+    "text": "14 to 18 days at room temperature",
+    "sourceUrl": "https://pubs.nmsu.edu/_e/E118/"
+  },
+  "counter-root": {
+    "place": "counter",
+    "days": 7,
+    "text": "1 to 2 weeks at room temperature (potatoes); 2 to 4 weeks (onions)",
+    "sourceUrl": "https://pubs.nmsu.edu/_e/E118/"
+  }
+}

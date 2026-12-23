@@ -1,0 +1,500 @@
+{
+  "nut-butters": [
+    "peanut-butter",
+    "almond-butter",
+    "cashew-butter",
+    "sunflower-seed-butter"
+  ],
+  "jams": [
+    "strawberry-jam",
+    "raspberry-jam",
+    "blueberry-jam",
+    "apricot-jam",
+    "grape-jelly",
+    "marmalade"
+  ],
+  "sweet-syrups": [
+    "honey",
+    "maple-syrup",
+    "agave-syrup",
+    "table-syrup"
+  ],
+  "red-condiments": [
+    "ketchup",
+    "mustard",
+    "barbecue-sauce",
+    "hot-sauce",
+    "sriracha"
+  ],
+  "mayonnaise-dressings": [
+    "mayonnaise",
+    "ranch-dressing",
+    "caesar-dressing",
+    "italian-dressing"
+  ],
+  "pickled-relish": [
+    "pickles",
+    "relish"
+  ],
+  "asian-sauces": [
+    "soy-sauce",
+    "teriyaki-sauce",
+    "fish-sauce"
+  ],
+  "cooking-oils": [
+    "olive-oil",
+    "cooking-oil"
+  ],
+  "vinegars": [
+    "white-vinegar",
+    "apple-cider-vinegar",
+    "balsamic-vinegar"
+  ],
+  "pasta-sauces": [
+    "pasta-sauce",
+    "alfredo-sauce"
+  ],
+  "sugars": [
+    "white-sugar",
+    "brown-sugar",
+    "icing-sugar"
+  ],
+  "flours": [
+    "all-purpose-flour",
+    "whole-wheat-flour"
+  ],
+  "white-and-brown-rice": [
+    "white-rice",
+    "brown-rice"
+  ],
+  "dry-pasta": [
+    "spaghetti",
+    "penne",
+    "macaroni",
+    "whole-wheat-pasta"
+  ],
+  "oats": [
+    "rolled-oats",
+    "instant-oatmeal",
+    "muesli"
+  ],
+  "breakfast-cereal": [
+    "corn-flakes-cereal",
+    "bran-cereal",
+    "oat-ring-cereal",
+    "granola-cereal",
+    "chocolate-cereal",
+    "cereal"
+  ],
+  "cow-milks": [
+    "4-litre-milk",
+    "2-milk",
+    "1-milk",
+    "skim-milk",
+    "homogenized-milk",
+    "lactose-free-milk"
+  ],
+  "plant-milks": [
+    "soy-milk",
+    "almond-milk",
+    "oat-milk",
+    "coconut-milk-carton"
+  ],
+  "juices": [
+    "apple-juice",
+    "apple-juice-bottle",
+    "apple-cider",
+    "orange-juice",
+    "juice-box"
+  ],
+  "cola-and-soda": [
+    "cola-bottle",
+    "diet-cola",
+    "lemon-lime-soda",
+    "ginger-ale",
+    "root-beer"
+  ],
+  "sparkling-water": [
+    "sparkling-water",
+    "sparkling-water-can",
+    "sparkling-water-multipack"
+  ],
+  "beer": [
+    "beer",
+    "beer-can",
+    "beer-case"
+  ],
+  "wine": [
+    "red-wine",
+    "white-wine"
+  ],
+  "broths": [
+    "chicken-broth",
+    "beef-broth",
+    "vegetable-broth"
+  ],
+  "canned-fish": [
+    "canned-tuna",
+    "canned-salmon",
+    "sardines",
+    "anchovies"
+  ],
+  "tomato-products": [
+    "canned-tomatoes",
+    "tomato-paste",
+    "tomato-paste-can"
+  ],
+  "canned-beans": [
+    "baked-beans",
+    "kidney-beans",
+    "black-beans",
+    "chickpeas",
+    "lentils"
+  ],
+  "canned-vegetables": [
+    "canned-corn",
+    "canned-peas",
+    "green-peas"
+  ],
+  "canned-fruit": [
+    "canned-peaches",
+    "canned-pineapple",
+    "fruit-cup"
+  ],
+  "yogurts": [
+    "plain-yogurt",
+    "greek-yogurt",
+    "vanilla-yogurt",
+    "yogurt-cup"
+  ],
+  "soft-cheeses": [
+    "mozzarella",
+    "brie",
+    "camembert",
+    "feta-cheese",
+    "ricotta",
+    "cream-cheese",
+    "cottage-cheese"
+  ],
+  "hard-cheeses": [
+    "cheddar",
+    "gouda",
+    "parmesan",
+    "swiss-cheese",
+    "marble-cheese"
+  ],
+  "sliced-cheese": [
+    "cheese-slices",
+    "swiss-cheese-slices"
+  ],
+  "butters": [
+    "butter",
+    "salted-butter",
+    "margarine"
+  ],
+  "eggs": [
+    "eggs",
+    "brown-eggs",
+    "free-range-eggs",
+    "dozen-eggs"
+  ],
+  "chicken-pieces": [
+    "chicken-breast",
+    "chicken-thighs",
+    "chicken-drumsticks",
+    "chicken-legs",
+    "chicken-wings"
+  ],
+  "mince": [
+    "ground-beef",
+    "beef-burger-patties",
+    "ground-turkey",
+    "ground-chicken",
+    "ground-pork",
+    "plant-based-ground"
+  ],
+  "beef-cuts": [
+    "beef-steak",
+    "beef-roast",
+    "stewing-beef"
+  ],
+  "pork-cuts": [
+    "pork-chops",
+    "pork-roast",
+    "pork-tenderloin",
+    "pork-ribs"
+  ],
+  "bacon": [
+    "bacon",
+    "turkey-bacon"
+  ],
+  "sausages-and-dogs": [
+    "hot-dogs",
+    "sausages",
+    "pepperoni-sticks"
+  ],
+  "deli-meats": [
+    "deli-ham-slices",
+    "turkey-slices"
+  ],
+  "fish-fillets": [
+    "salmon-fillet",
+    "white-fish-fillet",
+    "tuna-steak",
+    "whole-trout",
+    "smoked-salmon"
+  ],
+  "shellfish": [
+    "shrimp",
+    "lobster"
+  ],
+  "frozen-desserts": [
+    "ice-cream",
+    "gelato",
+    "frozen-yogurt"
+  ],
+  "sliced-bread": [
+    "white-bread",
+    "whole-wheat-bread",
+    "rye-bread"
+  ],
+  "buns-and-rolls": [
+    "hamburger-buns",
+    "hot-dog-buns",
+    "dinner-rolls"
+  ],
+  "flatbreads": [
+    "flour-tortillas",
+    "corn-tortillas",
+    "wraps",
+    "naan",
+    "pita-bread"
+  ],
+  "pizzas": [
+    "pizza",
+    "frozen-pizza",
+    "pizza-snacks"
+  ],
+  "burgers": [
+    "hamburger",
+    "veggie-burger"
+  ],
+  "chips": [
+    "potato-chips",
+    "ketchup-chips",
+    "tortilla-chips",
+    "cheese-puffs"
+  ],
+  "salty-snacks": [
+    "pretzels",
+    "crackers",
+    "popcorn"
+  ],
+  "cookies": [
+    "chocolate-chip-cookies",
+    "oatmeal-cookies",
+    "sandwich-cookies",
+    "butter-cookies-box"
+  ],
+  "cakes": [
+    "cake",
+    "chocolate-cake",
+    "banana-bread",
+    "cupcakes",
+    "muffins",
+    "chocolate-muffins"
+  ],
+  "donuts": [
+    "donuts",
+    "chocolate-donuts"
+  ],
+  "fries": [
+    "frozen-fries",
+    "french-fries"
+  ],
+  "frozen-vegetables": [
+    "frozen-vegetables",
+    "frozen-berries"
+  ],
+  "nuts": [
+    "almonds",
+    "peanuts",
+    "cashews",
+    "walnuts",
+    "pistachios",
+    "mixed-nuts"
+  ],
+  "chocolate": [
+    "dark-chocolate",
+    "milk-chocolate",
+    "white-chocolate",
+    "chocolate-chips",
+    "baking-chocolate"
+  ],
+  "candy": [
+    "candy",
+    "gummies",
+    "mints",
+    "marshmallows",
+    "caramels"
+  ],
+  "dried-fruit": [
+    "raisins",
+    "dried-cranberries"
+  ],
+  "pome-fruit": [
+    "apples",
+    "green-apples",
+    "pears"
+  ],
+  "bananas": [
+    "bananas",
+    "plantains"
+  ],
+  "citrus": [
+    "oranges",
+    "mandarins",
+    "grapefruit",
+    "lemons",
+    "limes"
+  ],
+  "grapes": [
+    "grapes",
+    "green-grapes"
+  ],
+  "berries": [
+    "strawberries",
+    "blueberries",
+    "raspberries",
+    "blackberries",
+    "cranberries"
+  ],
+  "stone-fruit": [
+    "peaches",
+    "nectarines",
+    "apricots",
+    "plums"
+  ],
+  "tomatoes": [
+    "tomatoes",
+    "cherry-tomatoes"
+  ],
+  "cucumbers-and-squash": [
+    "cucumbers",
+    "zucchini",
+    "eggplant"
+  ],
+  "root-vegetables": [
+    "carrots",
+    "parsnips",
+    "beets",
+    "turnips"
+  ],
+  "potatoes": [
+    "potatoes",
+    "red-potatoes",
+    "sweet-potatoes",
+    "yams"
+  ],
+  "onions": [
+    "yellow-onions",
+    "red-onions",
+    "shallots",
+    "green-onions"
+  ],
+  "peppers": [
+    "red-peppers",
+    "green-peppers",
+    "yellow-peppers",
+    "chili-peppers",
+    "jalapenos"
+  ],
+  "brassicas": [
+    "broccoli",
+    "cauliflower",
+    "brussels-sprouts",
+    "asparagus"
+  ],
+  "cabbages-and-greens": [
+    "cabbage",
+    "red-cabbage",
+    "bok-choy",
+    "kale",
+    "swiss-chard"
+  ],
+  "salad-leaves": [
+    "lettuce",
+    "romaine-lettuce",
+    "spinach",
+    "salad-mix"
+  ],
+  "stalks": [
+    "celery",
+    "leeks"
+  ],
+  "cereal-bars": [
+    "granola-bars",
+    "granola-bar",
+    "protein-bar",
+    "energy-bar"
+  ],
+  "instant-noodles": [
+    "instant-ramen",
+    "instant-noodle-cup",
+    "rice-noodles",
+    "egg-noodles"
+  ],
+  "grains-to-cook": [
+    "cooked-rice",
+    "fried-rice",
+    "quinoa",
+    "couscous"
+  ],
+  "soups": [
+    "tomato-soup",
+    "cream-of-mushroom-soup",
+    "chicken-noodle-soup",
+    "ready-made-soup"
+  ],
+  "crepes-and-waffles": [
+    "pancakes",
+    "crepes",
+    "frozen-waffles",
+    "fresh-waffles"
+  ],
+  "coffee": [
+    "ground-coffee",
+    "coffee-beans",
+    "instant-coffee"
+  ],
+  "ready-teas": [
+    "iced-tea",
+    "kombucha"
+  ],
+  "energy-drinks": [
+    "sports-drink",
+    "energy-drink"
+  ],
+  "fruit-drinks": [
+    "lemonade",
+    "fruit-punch",
+    "orange-drink"
+  ],
+  "spices": [
+    "black-pepper",
+    "cinnamon",
+    "paprika",
+    "dried-oregano",
+    "garlic-powder",
+    "chili-powder",
+    "curry-powder"
+  ],
+  "salt": [
+    "salt",
+    "table-salt-shaker"
+  ],
+  "sandwiches": [
+    "sandwich",
+    "sub-sandwich"
+  ]
+}

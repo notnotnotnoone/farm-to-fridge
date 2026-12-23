@@ -1,0 +1,2235 @@
+{
+  "peanut butter": {
+    "agb": "15202",
+    "typicalGrams": 1000,
+    "storage": "pantry"
+  },
+  "almond butter": {
+    "agb": "15041",
+    "typicalGrams": 340,
+    "storage": "pantry"
+  },
+  "chocolate hazelnut spread": {
+    "agb": "31032",
+    "typicalGrams": 400,
+    "storage": "pantry"
+  },
+  "cashew butter": {
+    "agb": "15019",
+    "typicalGrams": 340,
+    "storage": "pantry"
+  },
+  "sunflower seed butter": {
+    "agb": "15011",
+    "typicalGrams": 340,
+    "storage": "pantry"
+  },
+  "tahini": {
+    "agb": "15203",
+    "typicalGrams": 454,
+    "storage": "pantry"
+  },
+  "strawberry jam": {
+    "agb": "31024",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "raspberry jam": {
+    "agb": "31062",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "blueberry jam": {
+    "agb": "31024",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "grape jelly": {
+    "agb": "31014",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "apricot jam": {
+    "agb": "31037",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "marmalade": {
+    "agb": "31039",
+    "typicalGrams": 400,
+    "storage": "pantry"
+  },
+  "apple butter": {
+    "agb": "13038",
+    "typicalGrams": 400,
+    "storage": "pantry"
+  },
+  "honey": {
+    "agb": "31008",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "pickles": {
+    "agb": "20019",
+    "typicalGrams": 700,
+    "storage": "fridge-condiment"
+  },
+  "sauerkraut": {
+    "agb": "25220",
+    "typicalGrams": 500,
+    "storage": "fridge-yogurt"
+  },
+  "kimchi": {
+    "agb": "20167",
+    "typicalGrams": 500,
+    "storage": "fridge-yogurt"
+  },
+  "salsa": {
+    "agb": "11170",
+    "typicalGrams": 415,
+    "storage": "fridge-yogurt"
+  },
+  "mayonnaise": {
+    "agb": "11054",
+    "typicalGrams": 890,
+    "storage": "fridge-condiment"
+  },
+  "pesto": {
+    "agb": "11179",
+    "typicalGrams": 190,
+    "storage": "fridge-yogurt"
+  },
+  "alfredo sauce": {
+    "agb": "11159",
+    "typicalGrams": 425,
+    "storage": "pantry"
+  },
+  "pasta sauce": {
+    "agb": "11207",
+    "typicalGrams": 680,
+    "storage": "pantry"
+  },
+  "cheese spread": {
+    "agb": "12320",
+    "typicalGrams": 227,
+    "storage": "fridge-processed-cheese"
+  },
+  "minced garlic": {
+    "agb": "11000",
+    "typicalGrams": 210,
+    "storage": "fridge-yogurt"
+  },
+  "instant coffee": {
+    "agb": "18003",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "hot sauce": {
+    "agb": "11182",
+    "typicalGrams": 150,
+    "storage": "pantry"
+  },
+  "sriracha": {
+    "agb": "11182",
+    "typicalGrams": 455,
+    "storage": "pantry"
+  },
+  "olives": {
+    "agb": null,
+    "why": "Agribalyse has only stuffed olives and olive dishes; no plain olive entry is a fair match",
+    "typicalGrams": 340,
+    "storage": "fridge-condiment"
+  },
+  "banana pepper rings": {
+    "agb": null,
+    "why": "Agribalyse has no pickled or brined pepper entry; fresh pepper is not a fair match",
+    "typicalGrams": 340,
+    "storage": "fridge-condiment"
+  },
+  "roasted red peppers": {
+    "agb": "20275",
+    "typicalGrams": 340,
+    "storage": "pantry"
+  },
+  "capers": {
+    "agb": null,
+    "why": "Agribalyse has no entry for capers; the only caper dishes are not a fair match",
+    "typicalGrams": 100,
+    "storage": "fridge-condiment"
+  },
+  "molasses": {
+    "agb": "31067",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "maple syrup": {
+    "agb": "31034",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "olive oil": {
+    "agb": "17270",
+    "typicalGrams": 750,
+    "storage": "pantry"
+  },
+  "sesame oil": {
+    "agb": "17400",
+    "typicalGrams": 355,
+    "storage": "pantry"
+  },
+  "white vinegar": {
+    "agb": "11018",
+    "typicalGrams": 1000,
+    "storage": "pantry"
+  },
+  "apple cider vinegar": {
+    "agb": "11090",
+    "typicalGrams": 750,
+    "storage": "pantry"
+  },
+  "balsamic vinegar": {
+    "agb": "11091",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "soy sauce": {
+    "agb": "11104",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "fish sauce": {
+    "agb": "11194",
+    "typicalGrams": 700,
+    "storage": "pantry"
+  },
+  "red wine": {
+    "agb": "5214",
+    "typicalGrams": 750,
+    "storage": "pantry"
+  },
+  "white wine": {
+    "agb": "5215",
+    "typicalGrams": 750,
+    "storage": "pantry"
+  },
+  "beer": {
+    "agb": "5001",
+    "typicalGrams": 2100,
+    "storage": "pantry"
+  },
+  "vanilla extract": {
+    "agb": "11065",
+    "typicalGrams": 118,
+    "storage": "pantry"
+  },
+  "sparkling water": {
+    "agb": "18430",
+    "typicalGrams": 2000,
+    "storage": "pantry"
+  },
+  "ketchup": {
+    "agb": "11008",
+    "typicalGrams": 1000,
+    "storage": "fridge-condiment"
+  },
+  "mustard": {
+    "agb": "11013",
+    "typicalGrams": 400,
+    "storage": "fridge-condiment"
+  },
+  "relish": {
+    "agb": "20019",
+    "typicalGrams": 375,
+    "storage": "fridge-condiment"
+  },
+  "barbecue sauce": {
+    "agb": "11100",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "ranch dressing": {
+    "agb": "11187",
+    "typicalGrams": 473,
+    "storage": "fridge-condiment"
+  },
+  "italian dressing": {
+    "agb": "11110",
+    "typicalGrams": 473,
+    "storage": "fridge-condiment"
+  },
+  "caesar dressing": {
+    "agb": "11187",
+    "typicalGrams": 473,
+    "storage": "fridge-condiment"
+  },
+  "teriyaki sauce": {
+    "agb": "11104",
+    "typicalGrams": 296,
+    "storage": "pantry"
+  },
+  "agave syrup": {
+    "agb": "31089",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "plum sauce": {
+    "agb": "31037",
+    "typicalGrams": 340,
+    "storage": "pantry"
+  },
+  "table syrup": {
+    "agb": "31034",
+    "typicalGrams": 710,
+    "storage": "pantry"
+  },
+  "bottled water": {
+    "agb": "18430",
+    "typicalGrams": 1500,
+    "storage": "pantry"
+  },
+  "sports drink": {
+    "agb": "18023",
+    "typicalGrams": 1500,
+    "storage": "pantry"
+  },
+  "cola bottle": {
+    "agb": "18018",
+    "typicalGrams": 2000,
+    "storage": "pantry"
+  },
+  "lemon lime soda": {
+    "agb": "18026",
+    "typicalGrams": 2000,
+    "storage": "pantry"
+  },
+  "ginger ale": {
+    "agb": "18026",
+    "typicalGrams": 2000,
+    "storage": "pantry"
+  },
+  "iced tea": {
+    "agb": "18020",
+    "typicalGrams": 1500,
+    "storage": "pantry"
+  },
+  "lemonade": {
+    "agb": "18010",
+    "typicalGrams": 1500,
+    "storage": "pantry"
+  },
+  "fruit punch": {
+    "agb": "18339",
+    "typicalGrams": 2000,
+    "storage": "pantry"
+  },
+  "kombucha": {
+    "agb": "18020",
+    "typicalGrams": 1500,
+    "storage": "pantry"
+  },
+  "drinkable yogurt": {
+    "agb": "19508",
+    "typicalGrams": 600,
+    "storage": "fridge-milk"
+  },
+  "apple juice bottle": {
+    "agb": "2074",
+    "typicalGrams": 1500,
+    "storage": "pantry"
+  },
+  "4 litre milk": {
+    "agb": "19024",
+    "typicalGrams": 4000,
+    "storage": "fridge-milk"
+  },
+  "apple juice": {
+    "agb": "2074",
+    "typicalGrams": 1500,
+    "storage": "pantry"
+  },
+  "apple cider": {
+    "agb": "2074",
+    "typicalGrams": 1500,
+    "storage": "pantry"
+  },
+  "cooking oil": {
+    "agb": "17700",
+    "typicalGrams": 1000,
+    "storage": "pantry"
+  },
+  "windshield jug water": {
+    "agb": null,
+    "why": "Windshield washer fluid is not a food",
+    "typicalGrams": 4000,
+    "storage": "pantry"
+  },
+  "orange drink": {
+    "agb": "18339",
+    "typicalGrams": 2000,
+    "storage": "pantry"
+  },
+  "orange juice": {
+    "agb": "2012",
+    "typicalGrams": 1500,
+    "storage": "fridge-milk"
+  },
+  "chocolate milk": {
+    "agb": "19122",
+    "typicalGrams": 1000,
+    "storage": "fridge-milk"
+  },
+  "whipping cream": {
+    "agb": "19415",
+    "typicalGrams": 500,
+    "storage": "fridge-milk"
+  },
+  "table cream": {
+    "agb": "19430",
+    "typicalGrams": 500,
+    "storage": "fridge-milk"
+  },
+  "buttermilk": {
+    "agb": "19538",
+    "typicalGrams": 1000,
+    "storage": "fridge-milk"
+  },
+  "soy milk": {
+    "agb": "18900",
+    "typicalGrams": 1000,
+    "storage": "pantry"
+  },
+  "eggnog": {
+    "agb": "39229",
+    "typicalGrams": 1000,
+    "storage": "fridge-milk"
+  },
+  "liquid egg whites": {
+    "agb": "22001",
+    "typicalGrams": 500,
+    "storage": "fridge-milk"
+  },
+  "lactose free milk": {
+    "agb": "19060",
+    "typicalGrams": 4000,
+    "storage": "fridge-milk"
+  },
+  "almond milk": {
+    "agb": "18107",
+    "typicalGrams": 1000,
+    "storage": "pantry"
+  },
+  "oat milk": {
+    "agb": "18905",
+    "typicalGrams": 1000,
+    "storage": "pantry"
+  },
+  "chicken broth": {
+    "agb": "25947",
+    "typicalGrams": 900,
+    "storage": "pantry"
+  },
+  "beef broth": {
+    "agb": "25930",
+    "typicalGrams": 900,
+    "storage": "pantry"
+  },
+  "vegetable broth": {
+    "agb": "25948",
+    "typicalGrams": 900,
+    "storage": "pantry"
+  },
+  "juice box": {
+    "agb": "2048",
+    "typicalGrams": 1600,
+    "storage": "pantry"
+  },
+  "coconut milk carton": {
+    "agb": "18041",
+    "typicalGrams": 1000,
+    "storage": "pantry"
+  },
+  "tomato juice": {
+    "agb": "2053",
+    "typicalGrams": 1500,
+    "storage": "pantry"
+  },
+  "2% milk": {
+    "agb": "19042",
+    "typicalGrams": 4000,
+    "storage": "fridge-milk"
+  },
+  "1% milk": {
+    "agb": "19051",
+    "typicalGrams": 4000,
+    "storage": "fridge-milk"
+  },
+  "skim milk": {
+    "agb": "19051",
+    "typicalGrams": 4000,
+    "storage": "fridge-milk"
+  },
+  "homogenized milk": {
+    "agb": "19024",
+    "typicalGrams": 4000,
+    "storage": "fridge-milk"
+  },
+  "canned tuna": {
+    "agb": "26039",
+    "typicalGrams": 170,
+    "storage": "pantry"
+  },
+  "canned salmon": {
+    "agb": "26119",
+    "typicalGrams": 213,
+    "storage": "pantry"
+  },
+  "cat food": {
+    "agb": null,
+    "why": "Pet food is not a food for people",
+    "typicalGrams": 390,
+    "storage": "pantry"
+  },
+  "canned tomatoes": {
+    "agb": "20048",
+    "typicalGrams": 796,
+    "storage": "pantry"
+  },
+  "tomato paste can": {
+    "agb": "20068",
+    "typicalGrams": 156,
+    "storage": "pantry"
+  },
+  "baked beans": {
+    "agb": "20194",
+    "typicalGrams": 398,
+    "storage": "pantry"
+  },
+  "kidney beans": {
+    "agb": "20524",
+    "typicalGrams": 398,
+    "storage": "pantry"
+  },
+  "lentils": {
+    "agb": "20586",
+    "typicalGrams": 900,
+    "storage": "pantry"
+  },
+  "canned corn": {
+    "agb": "20066",
+    "typicalGrams": 341,
+    "storage": "pantry"
+  },
+  "canned peas": {
+    "agb": "20036",
+    "typicalGrams": 341,
+    "storage": "pantry"
+  },
+  "canned peaches": {
+    "agb": "13731",
+    "typicalGrams": 398,
+    "storage": "pantry"
+  },
+  "canned pineapple": {
+    "agb": "13717",
+    "typicalGrams": 432,
+    "storage": "pantry"
+  },
+  "coconut milk": {
+    "agb": "18041",
+    "typicalGrams": 400,
+    "storage": "pantry"
+  },
+  "evaporated milk": {
+    "agb": "19023",
+    "typicalGrams": 354,
+    "storage": "pantry"
+  },
+  "cola": {
+    "agb": "18018",
+    "typicalGrams": 2000,
+    "storage": "pantry"
+  },
+  "diet cola": {
+    "agb": "18060",
+    "typicalGrams": 2000,
+    "storage": "pantry"
+  },
+  "orange soda": {
+    "agb": "18019",
+    "typicalGrams": 2000,
+    "storage": "pantry"
+  },
+  "root beer": {
+    "agb": "18026",
+    "typicalGrams": 2000,
+    "storage": "pantry"
+  },
+  "sparkling water can": {
+    "agb": "18430",
+    "typicalGrams": 4260,
+    "storage": "pantry"
+  },
+  "energy drink": {
+    "agb": "18352",
+    "typicalGrams": 473,
+    "storage": "pantry"
+  },
+  "iced coffee can": {
+    "agb": "18151",
+    "typicalGrams": 355,
+    "storage": "fridge-milk"
+  },
+  "beer can": {
+    "agb": "5001",
+    "typicalGrams": 2130,
+    "storage": "pantry"
+  },
+  "hard seltzer": {
+    "agb": "5001",
+    "typicalGrams": 2130,
+    "storage": "pantry"
+  },
+  "plain yogurt": {
+    "agb": "19546",
+    "typicalGrams": 500,
+    "storage": "fridge-yogurt"
+  },
+  "greek yogurt": {
+    "agb": "19550",
+    "typicalGrams": 650,
+    "storage": "fridge-yogurt"
+  },
+  "vanilla yogurt": {
+    "agb": "19575",
+    "typicalGrams": 500,
+    "storage": "fridge-yogurt"
+  },
+  "cottage cheese": {
+    "agb": "19644",
+    "typicalGrams": 500,
+    "storage": "fridge-soft-cheese"
+  },
+  "sour cream": {
+    "agb": "19431",
+    "typicalGrams": 500,
+    "storage": "fridge-milk"
+  },
+  "ricotta": {
+    "agb": "19649",
+    "typicalGrams": 425,
+    "storage": "fridge-soft-cheese"
+  },
+  "kimchi tub": {
+    "agb": "20167",
+    "typicalGrams": 500,
+    "storage": "fridge-yogurt"
+  },
+  "ice cream tub": {
+    "agb": "39515",
+    "typicalGrams": 1000,
+    "storage": "freezer"
+  },
+  "margarine": {
+    "agb": "16614",
+    "typicalGrams": 454,
+    "storage": "fridge-butter"
+  },
+  "hummus": {
+    "agb": "25621",
+    "typicalGrams": 227,
+    "storage": "fridge-yogurt"
+  },
+  "cream cheese": {
+    "agb": "19649",
+    "typicalGrams": 250,
+    "storage": "fridge-soft-cheese"
+  },
+  "tzatziki": {
+    "agb": "11166",
+    "typicalGrams": 227,
+    "storage": "fridge-yogurt"
+  },
+  "guacamole": {
+    "agb": "25620",
+    "typicalGrams": 227,
+    "storage": "fridge-raw-ground-meat"
+  },
+  "whipped topping": {
+    "agb": "19420",
+    "typicalGrams": 500,
+    "storage": "fridge-milk"
+  },
+  "feta cheese": {
+    "agb": "12060",
+    "typicalGrams": 200,
+    "storage": "fridge-soft-cheese"
+  },
+  "tofu": {
+    "agb": "20904",
+    "typicalGrams": 400,
+    "storage": "fridge-milk"
+  },
+  "yogurt cup": {
+    "agb": "19575",
+    "typicalGrams": 150,
+    "storage": "fridge-yogurt"
+  },
+  "pudding cup": {
+    "agb": "39229",
+    "typicalGrams": 400,
+    "storage": "fridge-yogurt"
+  },
+  "applesauce cup": {
+    "agb": "13038",
+    "typicalGrams": 452,
+    "storage": "pantry"
+  },
+  "fruit cup": {
+    "agb": "13708",
+    "typicalGrams": 453,
+    "storage": "pantry"
+  },
+  "instant noodle cup": {
+    "agb": "9863",
+    "typicalGrams": 256,
+    "storage": "pantry"
+  },
+  "corn flakes cereal": {
+    "agb": "32030",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "bran cereal": {
+    "agb": "32002",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "oat ring cereal": {
+    "agb": "32135",
+    "typicalGrams": 450,
+    "storage": "pantry"
+  },
+  "granola cereal": {
+    "agb": "32123",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "chocolate cereal": {
+    "agb": "32013",
+    "typicalGrams": 450,
+    "storage": "pantry"
+  },
+  "pancake mix": {
+    "agb": "9435",
+    "typicalGrams": 907,
+    "storage": "pantry"
+  },
+  "crackers": {
+    "agb": "38402",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "cereal": {
+    "agb": "32030",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "frozen pizza": {
+    "agb": "25404",
+    "typicalGrams": 500,
+    "storage": "freezer"
+  },
+  "fish sticks": {
+    "agb": "26029",
+    "typicalGrams": 700,
+    "storage": "freezer"
+  },
+  "frozen dinner": {
+    "agb": null,
+    "why": "Frozen dinners differ by recipe; no single Agribalyse entry is a fair match",
+    "typicalGrams": 400,
+    "storage": "freezer"
+  },
+  "pizza snacks": {
+    "agb": "25404",
+    "typicalGrams": 400,
+    "storage": "freezer"
+  },
+  "tea": {
+    "agb": null,
+    "why": "Agribalyse has only brewed tea, not dried tea leaves or bags; brewed tea per kg would understate the dry product",
+    "typicalGrams": 100,
+    "storage": "pantry"
+  },
+  "butter cookies box": {
+    "agb": "24015",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "macaroni and cheese": {
+    "agb": "9810",
+    "typicalGrams": 225,
+    "storage": "pantry"
+  },
+  "gelatin dessert": {
+    "agb": "11007",
+    "typicalGrams": 85,
+    "storage": "pantry"
+  },
+  "baking soda": {
+    "agb": "11507",
+    "typicalGrams": 454,
+    "storage": "pantry"
+  },
+  "granola bars": {
+    "agb": "31114",
+    "typicalGrams": 252,
+    "storage": "pantry"
+  },
+  "cake mix": {
+    "agb": "9440",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "potato chips": {
+    "agb": "4004",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "ketchup chips": {
+    "agb": "4004",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "tortilla chips": {
+    "agb": "38400",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "cheese puffs": {
+    "agb": "38400",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "pretzels": {
+    "agb": "38107",
+    "typicalGrams": 300,
+    "storage": "pantry"
+  },
+  "popcorn": {
+    "agb": "9230",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "frozen vegetables": {
+    "agb": "20267",
+    "typicalGrams": 750,
+    "storage": "freezer"
+  },
+  "frozen fries": {
+    "agb": "4044",
+    "typicalGrams": 750,
+    "storage": "freezer"
+  },
+  "salad mix": {
+    "agb": "20031",
+    "typicalGrams": 350,
+    "storage": "fridge-leafy"
+  },
+  "marshmallows": {
+    "agb": "31060",
+    "typicalGrams": 300,
+    "storage": "pantry"
+  },
+  "all purpose flour": {
+    "agb": "9435",
+    "typicalGrams": 2500,
+    "storage": "pantry"
+  },
+  "whole wheat flour": {
+    "agb": "9410",
+    "typicalGrams": 2500,
+    "storage": "pantry"
+  },
+  "white sugar": {
+    "agb": "31016",
+    "typicalGrams": 2000,
+    "storage": "pantry"
+  },
+  "brown sugar": {
+    "agb": "31017",
+    "typicalGrams": 900,
+    "storage": "pantry"
+  },
+  "icing sugar": {
+    "agb": "31016",
+    "typicalGrams": 454,
+    "storage": "pantry"
+  },
+  "coffee beans": {
+    "agb": "18003",
+    "typicalGrams": 340,
+    "storage": "pantry"
+  },
+  "ground coffee": {
+    "agb": "18003",
+    "typicalGrams": 340,
+    "storage": "pantry"
+  },
+  "white rice": {
+    "agb": "9100",
+    "typicalGrams": 1000,
+    "storage": "pantry"
+  },
+  "brown rice": {
+    "agb": "9102",
+    "typicalGrams": 1000,
+    "storage": "pantry"
+  },
+  "bag of potatoes": {
+    "agb": "4008",
+    "typicalGrams": 2270,
+    "storage": "counter-root"
+  },
+  "bag of onions": {
+    "agb": "20034",
+    "typicalGrams": 1000,
+    "storage": "counter-root"
+  },
+  "dried beans": {
+    "agb": "20501",
+    "typicalGrams": 900,
+    "storage": "pantry"
+  },
+  "salt": {
+    "agb": "11017",
+    "typicalGrams": 1000,
+    "storage": "pantry"
+  },
+  "trail mix": {
+    "agb": "15049",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "dried cranberries": {
+    "agb": "13046",
+    "typicalGrams": 400,
+    "storage": "pantry"
+  },
+  "raisins": {
+    "agb": "13046",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "baby food": {
+    "agb": "20249",
+    "typicalGrams": 128,
+    "storage": "pantry"
+  },
+  "chia seeds": {
+    "agb": "15047",
+    "typicalGrams": 400,
+    "storage": "pantry"
+  },
+  "ground flax": {
+    "agb": "15034",
+    "typicalGrams": 400,
+    "storage": "pantry"
+  },
+  "protein powder": {
+    "agb": "22004",
+    "typicalGrams": 900,
+    "storage": "pantry"
+  },
+  "frozen berries": {
+    "agb": "13136",
+    "typicalGrams": 750,
+    "storage": "freezer"
+  },
+  "chocolate wafer bar": {
+    "agb": "24311",
+    "typicalGrams": 40,
+    "storage": "pantry"
+  },
+  "granola bar": {
+    "agb": "31114",
+    "typicalGrams": 42,
+    "storage": "pantry"
+  },
+  "protein bar": {
+    "agb": "31102",
+    "typicalGrams": 60,
+    "storage": "pantry"
+  },
+  "energy bar": {
+    "agb": "31102",
+    "typicalGrams": 60,
+    "storage": "pantry"
+  },
+  "fruit bar": {
+    "agb": null,
+    "why": "Agribalyse has no fruit bar or fruit leather entry; fruit paste biscuits are not a fair match",
+    "typicalGrams": 40,
+    "storage": "pantry"
+  },
+  "apples": {
+    "agb": "13039",
+    "typicalGrams": 1000,
+    "storage": "fridge-produce"
+  },
+  "green apples": {
+    "agb": "13039",
+    "typicalGrams": 1000,
+    "storage": "fridge-produce"
+  },
+  "pears": {
+    "agb": "13037",
+    "typicalGrams": 1000,
+    "storage": "fridge-produce"
+  },
+  "bananas": {
+    "agb": "13005",
+    "typicalGrams": 1000,
+    "storage": "fridge-produce"
+  },
+  "plantains": {
+    "agb": "13005",
+    "typicalGrams": 1000,
+    "storage": "fridge-produce"
+  },
+  "oranges": {
+    "agb": "13034",
+    "typicalGrams": 1000,
+    "storage": "fridge-produce"
+  },
+  "grapefruit": {
+    "agb": "13040",
+    "typicalGrams": 1000,
+    "storage": "fridge-produce"
+  },
+  "mandarins": {
+    "agb": "13034",
+    "typicalGrams": 900,
+    "storage": "fridge-produce"
+  },
+  "lemons": {
+    "agb": "13009",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "limes": {
+    "agb": "13067",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "grapes": {
+    "agb": "13044",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "green grapes": {
+    "agb": "13044",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "strawberries": {
+    "agb": "13014_1",
+    "typicalGrams": 454,
+    "storage": "fridge-produce"
+  },
+  "blueberries": {
+    "agb": "13028",
+    "typicalGrams": 300,
+    "storage": "fridge-produce"
+  },
+  "raspberries": {
+    "agb": "13015",
+    "typicalGrams": 170,
+    "storage": "fridge-produce"
+  },
+  "blackberries": {
+    "agb": "13029",
+    "typicalGrams": 170,
+    "storage": "fridge-produce"
+  },
+  "cranberries": {
+    "agb": "13113",
+    "typicalGrams": 340,
+    "storage": "fridge-produce"
+  },
+  "cherries": {
+    "agb": "13008",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "peaches": {
+    "agb": "13043",
+    "typicalGrams": 600,
+    "storage": "fridge-produce"
+  },
+  "nectarines": {
+    "agb": "13030",
+    "typicalGrams": 600,
+    "storage": "fridge-produce"
+  },
+  "apricots": {
+    "agb": "13000",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "plums": {
+    "agb": "13100",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "dates": {
+    "agb": "13011",
+    "typicalGrams": 250,
+    "storage": "pantry"
+  },
+  "figs": {
+    "agb": "13012",
+    "typicalGrams": 250,
+    "storage": "fridge-produce"
+  },
+  "mangoes": {
+    "agb": "13035",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "papaya": {
+    "agb": "13035",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "pineapple": {
+    "agb": "13002",
+    "typicalGrams": 1000,
+    "storage": "fridge-produce"
+  },
+  "watermelon": {
+    "agb": "13036",
+    "typicalGrams": 3000,
+    "storage": "fridge-produce"
+  },
+  "cantaloupe": {
+    "agb": "13026",
+    "typicalGrams": 1500,
+    "storage": "fridge-produce"
+  },
+  "honeydew melon": {
+    "agb": "13742",
+    "typicalGrams": 1500,
+    "storage": "fridge-produce"
+  },
+  "kiwis": {
+    "agb": "13021",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "avocados": {
+    "agb": "13004",
+    "typicalGrams": 600,
+    "storage": "fridge-produce"
+  },
+  "coconut": {
+    "agb": "15006",
+    "typicalGrams": 800,
+    "storage": "fridge-produce"
+  },
+  "tomatoes": {
+    "agb": "20172",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "cherry tomatoes": {
+    "agb": "20172",
+    "typicalGrams": 250,
+    "storage": "fridge-produce"
+  },
+  "tomatillos": {
+    "agb": null,
+    "why": "Agribalyse has no tomatillo entry",
+    "typicalGrams": 300,
+    "storage": "fridge-produce"
+  },
+  "cucumbers": {
+    "agb": "20210",
+    "typicalGrams": 350,
+    "storage": "fridge-produce"
+  },
+  "zucchini": {
+    "agb": "20020",
+    "typicalGrams": 700,
+    "storage": "fridge-produce"
+  },
+  "carrots": {
+    "agb": "20009",
+    "typicalGrams": 1000,
+    "storage": "fridge-produce"
+  },
+  "parsnips": {
+    "agb": "20181",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "potatoes": {
+    "agb": "4008",
+    "typicalGrams": 2270,
+    "storage": "counter-root"
+  },
+  "red potatoes": {
+    "agb": "4023",
+    "typicalGrams": 1000,
+    "storage": "counter-root"
+  },
+  "ginger root": {
+    "agb": "11074",
+    "typicalGrams": 100,
+    "storage": "fridge-produce"
+  },
+  "sweet potatoes": {
+    "agb": "4101",
+    "typicalGrams": 1000,
+    "storage": "counter-root"
+  },
+  "yams": {
+    "agb": "53502",
+    "typicalGrams": 1000,
+    "storage": "counter-root"
+  },
+  "yellow onions": {
+    "agb": "20034",
+    "typicalGrams": 1000,
+    "storage": "counter-root"
+  },
+  "red onions": {
+    "agb": "20034",
+    "typicalGrams": 1000,
+    "storage": "counter-root"
+  },
+  "shallots": {
+    "agb": "20097",
+    "typicalGrams": 200,
+    "storage": "counter-root"
+  },
+  "garlic": {
+    "agb": "11000",
+    "typicalGrams": 100,
+    "storage": "counter-root"
+  },
+  "red peppers": {
+    "agb": "20087",
+    "typicalGrams": 450,
+    "storage": "fridge-produce"
+  },
+  "green peppers": {
+    "agb": "20085",
+    "typicalGrams": 450,
+    "storage": "fridge-produce"
+  },
+  "yellow peppers": {
+    "agb": "20168",
+    "typicalGrams": 450,
+    "storage": "fridge-produce"
+  },
+  "chili peppers": {
+    "agb": "20151",
+    "typicalGrams": 100,
+    "storage": "fridge-produce"
+  },
+  "jalapenos": {
+    "agb": "20151",
+    "typicalGrams": 100,
+    "storage": "fridge-produce"
+  },
+  "broccoli": {
+    "agb": "20057",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "cauliflower": {
+    "agb": "20016",
+    "typicalGrams": 700,
+    "storage": "fridge-produce"
+  },
+  "cabbage": {
+    "agb": "20116",
+    "typicalGrams": 1000,
+    "storage": "fridge-produce"
+  },
+  "red cabbage": {
+    "agb": "20014",
+    "typicalGrams": 1000,
+    "storage": "fridge-produce"
+  },
+  "brussels sprouts": {
+    "agb": "20058",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "lettuce": {
+    "agb": "20031",
+    "typicalGrams": 300,
+    "storage": "fridge-leafy"
+  },
+  "romaine lettuce": {
+    "agb": "20171",
+    "typicalGrams": 500,
+    "storage": "fridge-leafy"
+  },
+  "spinach": {
+    "agb": "20059",
+    "typicalGrams": 300,
+    "storage": "fridge-leafy"
+  },
+  "kale": {
+    "agb": "20069",
+    "typicalGrams": 200,
+    "storage": "fridge-leafy"
+  },
+  "swiss chard": {
+    "agb": "20004",
+    "typicalGrams": 300,
+    "storage": "fridge-leafy"
+  },
+  "fresh herbs": {
+    "agb": "11014",
+    "typicalGrams": 50,
+    "storage": "fridge-leafy"
+  },
+  "bok choy": {
+    "agb": "20167",
+    "typicalGrams": 500,
+    "storage": "fridge-leafy"
+  },
+  "celery": {
+    "agb": "20023",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "leeks": {
+    "agb": "20039",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "green onions": {
+    "agb": "20034",
+    "typicalGrams": 100,
+    "storage": "fridge-produce"
+  },
+  "sweet corn": {
+    "agb": "20108",
+    "typicalGrams": 800,
+    "storage": "fridge-produce"
+  },
+  "green peas": {
+    "agb": "20036",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "edamame": {
+    "agb": null,
+    "why": "Agribalyse has no green soybean entry",
+    "typicalGrams": 450,
+    "storage": "freezer"
+  },
+  "green beans": {
+    "agb": "20070",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "eggplant": {
+    "agb": "20053",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "butternut squash": {
+    "agb": "20138",
+    "typicalGrams": 1000,
+    "storage": "fridge-produce"
+  },
+  "pumpkin": {
+    "agb": "20044",
+    "typicalGrams": 1500,
+    "storage": "fridge-produce"
+  },
+  "acorn squash": {
+    "agb": "20139",
+    "typicalGrams": 800,
+    "storage": "fridge-produce"
+  },
+  "beets": {
+    "agb": "20091",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "radishes": {
+    "agb": "20045",
+    "typicalGrams": 200,
+    "storage": "fridge-produce"
+  },
+  "turnips": {
+    "agb": "20064",
+    "typicalGrams": 500,
+    "storage": "fridge-produce"
+  },
+  "asparagus": {
+    "agb": "20279",
+    "typicalGrams": 450,
+    "storage": "fridge-produce"
+  },
+  "beef steak": {
+    "agb": "6201",
+    "typicalGrams": 450,
+    "storage": "fridge-raw-meat"
+  },
+  "veal cutlet": {
+    "agb": "6521",
+    "typicalGrams": 400,
+    "storage": "fridge-raw-meat"
+  },
+  "ground beef": {
+    "agb": "6254",
+    "typicalGrams": 454,
+    "storage": "fridge-raw-ground-meat"
+  },
+  "beef roast": {
+    "agb": "6160",
+    "typicalGrams": 1000,
+    "storage": "fridge-raw-meat"
+  },
+  "pork roast": {
+    "agb": "28300",
+    "typicalGrams": 1000,
+    "storage": "fridge-raw-meat"
+  },
+  "pork ribs": {
+    "agb": "28400",
+    "typicalGrams": 1000,
+    "storage": "fridge-raw-meat"
+  },
+  "bacon": {
+    "agb": "28727",
+    "typicalGrams": 375,
+    "storage": "fridge-deli-meat"
+  },
+  "turkey bacon": {
+    "agb": "36301",
+    "typicalGrams": 300,
+    "storage": "fridge-deli-meat"
+  },
+  "sausages": {
+    "agb": "30115",
+    "typicalGrams": 450,
+    "storage": "fridge-raw-ground-meat"
+  },
+  "hot dogs": {
+    "agb": "30750",
+    "typicalGrams": 450,
+    "storage": "fridge-deli-meat"
+  },
+  "pepperoni sticks": {
+    "agb": "30351",
+    "typicalGrams": 200,
+    "storage": "fridge-deli-meat"
+  },
+  "ham": {
+    "agb": "28700",
+    "typicalGrams": 1000,
+    "storage": "fridge-deli-meat"
+  },
+  "chicken drumsticks": {
+    "agb": "36022",
+    "typicalGrams": 1000,
+    "storage": "fridge-raw-poultry"
+  },
+  "chicken legs": {
+    "agb": "36002",
+    "typicalGrams": 1000,
+    "storage": "fridge-raw-poultry"
+  },
+  "chicken breast": {
+    "agb": "36017",
+    "typicalGrams": 700,
+    "storage": "fridge-raw-poultry"
+  },
+  "turkey breast": {
+    "agb": "36304",
+    "typicalGrams": 1000,
+    "storage": "fridge-raw-poultry"
+  },
+  "pork tenderloin": {
+    "agb": "28201",
+    "typicalGrams": 500,
+    "storage": "fridge-raw-meat"
+  },
+  "whole chicken": {
+    "agb": "36020",
+    "typicalGrams": 1500,
+    "storage": "fridge-raw-poultry"
+  },
+  "whole turkey": {
+    "agb": "36300",
+    "typicalGrams": 5000,
+    "storage": "fridge-raw-poultry"
+  },
+  "duck": {
+    "agb": "36204",
+    "typicalGrams": 1800,
+    "storage": "fridge-raw-poultry"
+  },
+  "whole trout": {
+    "agb": "27008",
+    "typicalGrams": 400,
+    "storage": "fridge-raw-fish"
+  },
+  "whole tilapia": {
+    "agb": "27008",
+    "typicalGrams": 400,
+    "storage": "fridge-raw-fish"
+  },
+  "salmon fillet": {
+    "agb": "26036",
+    "typicalGrams": 454,
+    "storage": "fridge-raw-fish"
+  },
+  "white fish fillet": {
+    "agb": "26043",
+    "typicalGrams": 454,
+    "storage": "fridge-raw-fish"
+  },
+  "tuna steak": {
+    "agb": "26053",
+    "typicalGrams": 300,
+    "storage": "fridge-raw-fish"
+  },
+  "shrimp": {
+    "agb": "10021",
+    "typicalGrams": 454,
+    "storage": "fridge-raw-fish"
+  },
+  "eggs": {
+    "agb": "22000",
+    "typicalGrams": 600,
+    "storage": "fridge-eggs"
+  },
+  "quail eggs": {
+    "agb": "22000",
+    "typicalGrams": 300,
+    "storage": "fridge-eggs"
+  },
+  "swiss cheese": {
+    "agb": "12115",
+    "typicalGrams": 200,
+    "storage": "fridge-firm-cheese"
+  },
+  "parmesan": {
+    "agb": "12120",
+    "typicalGrams": 200,
+    "storage": "fridge-firm-cheese"
+  },
+  "cheddar": {
+    "agb": "12726",
+    "typicalGrams": 500,
+    "storage": "fridge-firm-cheese"
+  },
+  "mozzarella": {
+    "agb": "19590",
+    "typicalGrams": 250,
+    "storage": "fridge-soft-cheese"
+  },
+  "marble cheese": {
+    "agb": "12726",
+    "typicalGrams": 500,
+    "storage": "fridge-firm-cheese"
+  },
+  "gouda": {
+    "agb": "12736",
+    "typicalGrams": 200,
+    "storage": "fridge-firm-cheese"
+  },
+  "brie": {
+    "agb": "12020",
+    "typicalGrams": 200,
+    "storage": "fridge-soft-cheese"
+  },
+  "camembert": {
+    "agb": "12001",
+    "typicalGrams": 250,
+    "storage": "fridge-soft-cheese"
+  },
+  "butter": {
+    "agb": "16400",
+    "typicalGrams": 454,
+    "storage": "fridge-butter"
+  },
+  "salted butter": {
+    "agb": "16403",
+    "typicalGrams": 454,
+    "storage": "fridge-butter"
+  },
+  "lard": {
+    "agb": "16520",
+    "typicalGrams": 454,
+    "storage": "pantry"
+  },
+  "cheese slices": {
+    "agb": "12300",
+    "typicalGrams": 200,
+    "storage": "fridge-processed-cheese"
+  },
+  "swiss cheese slices": {
+    "agb": "12115",
+    "typicalGrams": 200,
+    "storage": "fridge-processed-cheese"
+  },
+  "ice cream": {
+    "agb": "39515",
+    "typicalGrams": 946,
+    "storage": "freezer"
+  },
+  "frozen yogurt": {
+    "agb": "39517",
+    "typicalGrams": 946,
+    "storage": "freezer"
+  },
+  "gelato": {
+    "agb": "39515",
+    "typicalGrams": 500,
+    "storage": "freezer"
+  },
+  "white bread": {
+    "agb": "7025",
+    "typicalGrams": 675,
+    "storage": "counter-bread"
+  },
+  "whole wheat bread": {
+    "agb": "7110",
+    "typicalGrams": 675,
+    "storage": "counter-bread"
+  },
+  "rye bread": {
+    "agb": "7110",
+    "typicalGrams": 675,
+    "storage": "counter-bread"
+  },
+  "baguette": {
+    "agb": "7002",
+    "typicalGrams": 250,
+    "storage": "counter-bread"
+  },
+  "garlic bread": {
+    "agb": "38500",
+    "typicalGrams": 300,
+    "storage": "freezer"
+  },
+  "hamburger buns": {
+    "agb": "7025",
+    "typicalGrams": 400,
+    "storage": "counter-bread"
+  },
+  "hot dog buns": {
+    "agb": "7025",
+    "typicalGrams": 400,
+    "storage": "counter-bread"
+  },
+  "dinner rolls": {
+    "agb": "7025",
+    "typicalGrams": 450,
+    "storage": "counter-bread"
+  },
+  "bagels": {
+    "agb": "7025",
+    "typicalGrams": 330,
+    "storage": "counter-bread"
+  },
+  "flour tortillas": {
+    "agb": "7025",
+    "typicalGrams": 450,
+    "storage": "counter-bread"
+  },
+  "corn tortillas": {
+    "agb": "7025",
+    "typicalGrams": 300,
+    "storage": "counter-bread"
+  },
+  "wraps": {
+    "agb": "7025",
+    "typicalGrams": 400,
+    "storage": "counter-bread"
+  },
+  "naan": {
+    "agb": "7025",
+    "typicalGrams": 400,
+    "storage": "counter-bread"
+  },
+  "pita bread": {
+    "agb": "7025",
+    "typicalGrams": 400,
+    "storage": "counter-bread"
+  },
+  "crepes": {
+    "agb": "23799",
+    "typicalGrams": 300,
+    "storage": "fridge-milk"
+  },
+  "chocolate syrup": {
+    "agb": "11300",
+    "typicalGrams": 680,
+    "storage": "pantry"
+  },
+  "canned chicken": {
+    "agb": "36018",
+    "typicalGrams": 170,
+    "storage": "pantry"
+  },
+  "canned ham": {
+    "agb": "28917",
+    "typicalGrams": 340,
+    "storage": "pantry"
+  },
+  "tomato soup": {
+    "agb": "25914",
+    "typicalGrams": 398,
+    "storage": "pantry"
+  },
+  "cream of mushroom soup": {
+    "agb": "25912",
+    "typicalGrams": 398,
+    "storage": "pantry"
+  },
+  "chicken noodle soup": {
+    "agb": "25908",
+    "typicalGrams": 398,
+    "storage": "pantry"
+  },
+  "chickpeas": {
+    "agb": "20516",
+    "typicalGrams": 900,
+    "storage": "pantry"
+  },
+  "black beans": {
+    "agb": "20501",
+    "typicalGrams": 900,
+    "storage": "pantry"
+  },
+  "chocolates box": {
+    "agb": "31079",
+    "typicalGrams": 300,
+    "storage": "pantry"
+  },
+  "beef jerky": {
+    "agb": null,
+    "why": "Agribalyse has no dried beef entry",
+    "typicalGrams": 100,
+    "storage": "pantry"
+  },
+  "chocolate chips": {
+    "agb": "31005",
+    "typicalGrams": 300,
+    "storage": "pantry"
+  },
+  "pork chops": {
+    "agb": "28100",
+    "typicalGrams": 450,
+    "storage": "fridge-raw-meat"
+  },
+  "stewing beef": {
+    "agb": "6231",
+    "typicalGrams": 500,
+    "storage": "fridge-raw-meat"
+  },
+  "chicken thighs": {
+    "agb": "36019",
+    "typicalGrams": 700,
+    "storage": "fridge-raw-poultry"
+  },
+  "chicken wings": {
+    "agb": "36023",
+    "typicalGrams": 1000,
+    "storage": "fridge-raw-poultry"
+  },
+  "turkey slices": {
+    "agb": "28964",
+    "typicalGrams": 150,
+    "storage": "fridge-deli-meat"
+  },
+  "deli ham slices": {
+    "agb": "28917",
+    "typicalGrams": 150,
+    "storage": "fridge-deli-meat"
+  },
+  "lamb chops": {
+    "agb": "21516",
+    "typicalGrams": 450,
+    "storage": "fridge-raw-meat"
+  },
+  "dozen eggs": {
+    "agb": "22000",
+    "typicalGrams": 600,
+    "storage": "fridge-eggs"
+  },
+  "brown eggs": {
+    "agb": "22000",
+    "typicalGrams": 600,
+    "storage": "fridge-eggs"
+  },
+  "free range eggs": {
+    "agb": "22000",
+    "typicalGrams": 600,
+    "storage": "fridge-eggs"
+  },
+  "caramel bar": {
+    "agb": "31081",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "milk chocolate": {
+    "agb": "31001",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "dark chocolate": {
+    "agb": "31005",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "white chocolate": {
+    "agb": "31010",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "baking chocolate": {
+    "agb": "31085",
+    "typicalGrams": 250,
+    "storage": "pantry"
+  },
+  "sardines": {
+    "agb": "26040",
+    "typicalGrams": 106,
+    "storage": "pantry"
+  },
+  "anchovies": {
+    "agb": "26079",
+    "typicalGrams": 50,
+    "storage": "pantry"
+  },
+  "smoked oysters": {
+    "agb": "10011",
+    "typicalGrams": 85,
+    "storage": "pantry"
+  },
+  "black pepper": {
+    "agb": "11056",
+    "typicalGrams": 50,
+    "storage": "pantry"
+  },
+  "cinnamon": {
+    "agb": "11025",
+    "typicalGrams": 50,
+    "storage": "pantry"
+  },
+  "paprika": {
+    "agb": "11049",
+    "typicalGrams": 50,
+    "storage": "pantry"
+  },
+  "dried oregano": {
+    "agb": "11035",
+    "typicalGrams": 20,
+    "storage": "pantry"
+  },
+  "garlic powder": {
+    "agb": "11023",
+    "typicalGrams": 50,
+    "storage": "pantry"
+  },
+  "chili powder": {
+    "agb": "11049",
+    "typicalGrams": 50,
+    "storage": "pantry"
+  },
+  "curry powder": {
+    "agb": "11005",
+    "typicalGrams": 50,
+    "storage": "pantry"
+  },
+  "table salt shaker": {
+    "agb": "11058",
+    "typicalGrams": 737,
+    "storage": "pantry"
+  },
+  "tomato paste": {
+    "agb": "20068",
+    "typicalGrams": 156,
+    "storage": "pantry"
+  },
+  "wasabi": {
+    "agb": "11016",
+    "typicalGrams": 50,
+    "storage": "pantry"
+  },
+  "garlic paste": {
+    "agb": "11000",
+    "typicalGrams": 200,
+    "storage": "fridge-yogurt"
+  },
+  "pop multipack": {
+    "agb": "18018",
+    "typicalGrams": 4260,
+    "storage": "pantry"
+  },
+  "beer case": {
+    "agb": "5001",
+    "typicalGrams": 8520,
+    "storage": "pantry"
+  },
+  "sparkling water multipack": {
+    "agb": "18430",
+    "typicalGrams": 4260,
+    "storage": "pantry"
+  },
+  "spaghetti": {
+    "agb": "9810",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "penne": {
+    "agb": "9810",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "macaroni": {
+    "agb": "9810",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "whole wheat pasta": {
+    "agb": "9870",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "instant ramen": {
+    "agb": "9863",
+    "typicalGrams": 340,
+    "storage": "pantry"
+  },
+  "egg noodles": {
+    "agb": "9821",
+    "typicalGrams": 340,
+    "storage": "pantry"
+  },
+  "rice noodles": {
+    "agb": "9900",
+    "typicalGrams": 400,
+    "storage": "pantry"
+  },
+  "cooked rice": {
+    "agb": "9104",
+    "typicalGrams": 500,
+    "storage": "fridge-cooked"
+  },
+  "quinoa": {
+    "agb": "9321",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "couscous": {
+    "agb": "9681",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "fried rice": {
+    "agb": "9104",
+    "typicalGrams": 400,
+    "storage": "fridge-cooked"
+  },
+  "rolled oats": {
+    "agb": "32140",
+    "typicalGrams": 900,
+    "storage": "pantry"
+  },
+  "instant oatmeal": {
+    "agb": "32140",
+    "typicalGrams": 400,
+    "storage": "pantry"
+  },
+  "muesli": {
+    "agb": "32128",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "pizza": {
+    "agb": "25404",
+    "typicalGrams": 400,
+    "storage": "freezer"
+  },
+  "hamburger": {
+    "agb": "6254",
+    "typicalGrams": 454,
+    "storage": "fridge-raw-ground-meat"
+  },
+  "veggie burger": {
+    "agb": "25591",
+    "typicalGrams": 340,
+    "storage": "freezer"
+  },
+  "beef burger patties": {
+    "agb": "6254",
+    "typicalGrams": 454,
+    "storage": "fridge-raw-ground-meat"
+  },
+  "sandwich": {
+    "agb": "25530",
+    "typicalGrams": 250,
+    "storage": "fridge-cooked"
+  },
+  "sub sandwich": {
+    "agb": "25530",
+    "typicalGrams": 350,
+    "storage": "fridge-cooked"
+  },
+  "ready made soup": {
+    "agb": "25901",
+    "typicalGrams": 500,
+    "storage": "pantry"
+  },
+  "chili con carne": {
+    "agb": "25111",
+    "typicalGrams": 425,
+    "storage": "pantry"
+  },
+  "curry": {
+    "agb": "11132",
+    "typicalGrams": 250,
+    "storage": "pantry"
+  },
+  "stew": {
+    "agb": "25065",
+    "typicalGrams": 400,
+    "storage": "pantry"
+  },
+  "garden salad": {
+    "agb": "20031",
+    "typicalGrams": 250,
+    "storage": "fridge-leafy"
+  },
+  "coleslaw": {
+    "agb": "26259",
+    "typicalGrams": 500,
+    "storage": "fridge-cooked"
+  },
+  "caesar salad": {
+    "agb": "25628",
+    "typicalGrams": 300,
+    "storage": "fridge-cooked"
+  },
+  "poutine gravy bowl": {
+    "agb": "11160",
+    "typicalGrams": 250,
+    "storage": "fridge-cooked"
+  },
+  "sushi": {
+    "agb": "25456",
+    "typicalGrams": 250,
+    "storage": "fridge-cooked"
+  },
+  "french fries": {
+    "agb": "4032",
+    "typicalGrams": 750,
+    "storage": "freezer"
+  },
+  "poutine": {
+    "agb": "4032",
+    "typicalGrams": 500,
+    "storage": "fridge-cooked"
+  },
+  "chocolate chip cookies": {
+    "agb": "24036",
+    "typicalGrams": 300,
+    "storage": "pantry"
+  },
+  "oatmeal cookies": {
+    "agb": "24001",
+    "typicalGrams": 300,
+    "storage": "pantry"
+  },
+  "sandwich cookies": {
+    "agb": "24036",
+    "typicalGrams": 300,
+    "storage": "pantry"
+  },
+  "donuts": {
+    "agb": "23880",
+    "typicalGrams": 300,
+    "storage": "counter-bread"
+  },
+  "chocolate donuts": {
+    "agb": "23885",
+    "typicalGrams": 300,
+    "storage": "counter-bread"
+  },
+  "cake": {
+    "agb": "23594",
+    "typicalGrams": 500,
+    "storage": "counter-bread"
+  },
+  "chocolate cake": {
+    "agb": "23586",
+    "typicalGrams": 500,
+    "storage": "counter-bread"
+  },
+  "cheesecake": {
+    "agb": "19689",
+    "typicalGrams": 500,
+    "storage": "fridge-cooked"
+  },
+  "pie": {
+    "agb": "23481",
+    "typicalGrams": 800,
+    "storage": "counter-bread"
+  },
+  "butter tarts": {
+    "agb": "23496",
+    "typicalGrams": 200,
+    "storage": "counter-bread"
+  },
+  "nanaimo bar": {
+    "agb": "24016",
+    "typicalGrams": 60,
+    "storage": "pantry"
+  },
+  "candy": {
+    "agb": "31060",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "gummies": {
+    "agb": "31060",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "mints": {
+    "agb": "31060",
+    "typicalGrams": 50,
+    "storage": "pantry"
+  },
+  "caramels": {
+    "agb": "31081",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "mixed nuts": {
+    "agb": "15042",
+    "typicalGrams": 340,
+    "storage": "pantry"
+  },
+  "almonds": {
+    "agb": "15041",
+    "typicalGrams": 340,
+    "storage": "pantry"
+  },
+  "peanuts": {
+    "agb": "15001",
+    "typicalGrams": 340,
+    "storage": "pantry"
+  },
+  "cashews": {
+    "agb": "15019",
+    "typicalGrams": 340,
+    "storage": "pantry"
+  },
+  "walnuts": {
+    "agb": "15005",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "pistachios": {
+    "agb": "15044",
+    "typicalGrams": 200,
+    "storage": "pantry"
+  },
+  "frozen waffles": {
+    "agb": "23851",
+    "typicalGrams": 300,
+    "storage": "freezer"
+  },
+  "fresh waffles": {
+    "agb": "23851",
+    "typicalGrams": 300,
+    "storage": "counter-bread"
+  },
+  "pancakes": {
+    "agb": "23799",
+    "typicalGrams": 300,
+    "storage": "fridge-cooked"
+  },
+  "muffins": {
+    "agb": "23950",
+    "typicalGrams": 300,
+    "storage": "counter-bread"
+  },
+  "cupcakes": {
+    "agb": "23950",
+    "typicalGrams": 150,
+    "storage": "counter-bread"
+  },
+  "chocolate muffins": {
+    "agb": "23950",
+    "typicalGrams": 300,
+    "storage": "counter-bread"
+  },
+  "banana bread": {
+    "agb": "23081",
+    "typicalGrams": 500,
+    "storage": "counter-bread"
+  },
+  "mushrooms": {
+    "agb": null,
+    "why": "Agribalyse has no raw mushroom entry; only mushroom sauces, soups and dishes",
+    "typicalGrams": 227,
+    "storage": "fridge-produce"
+  },
+  "white mushrooms": {
+    "agb": null,
+    "why": "Agribalyse has no raw mushroom entry; only mushroom sauces, soups and dishes",
+    "typicalGrams": 227,
+    "storage": "fridge-produce"
+  },
+  "ground pork": {
+    "agb": "30051",
+    "typicalGrams": 454,
+    "storage": "fridge-raw-ground-meat"
+  },
+  "ground chicken": {
+    "agb": "36003",
+    "typicalGrams": 454,
+    "storage": "fridge-raw-ground-meat"
+  },
+  "ground turkey": {
+    "agb": "36301",
+    "typicalGrams": 454,
+    "storage": "fridge-raw-ground-meat"
+  },
+  "plant based ground": {
+    "agb": "25591",
+    "typicalGrams": 340,
+    "storage": "freezer"
+  },
+  "smoked salmon": {
+    "agb": "27029",
+    "typicalGrams": 150,
+    "storage": "fridge-raw-fish"
+  },
+  "lobster": {
+    "agb": "10009",
+    "typicalGrams": 680,
+    "storage": "fridge-raw-fish"
+  },
+  "croissants": {
+    "agb": "7602",
+    "typicalGrams": 300,
+    "storage": "counter-bread"
+  }
+}
