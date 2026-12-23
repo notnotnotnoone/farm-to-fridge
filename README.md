@@ -1,27 +1,25 @@
 # Farm to Fridge
 
-Farm to Fridge shows the greenhouse gas emissions of a grocery basket. This repo has the backend: the emissions maths, the food and product data, a phone web app and a small API for Vercel. The receipt, fridge and owner screens are not built yet.
+Farm to Fridge shows the greenhouse gas emissions of a grocery basket, from the farm to your fridge. It is a phone web app with a small API, hosted on Vercel.
 
 The emissions are averages for a kind of food in France. They are not the footprint of one exact brand or product.
 
 ## What works
 
-- Barcode lookup from a local file of 117,248 products (Open Food Facts). The file holds only products sold in Canada; the build keeps only those.
-- Store-printed codes are recognised and not looked up. These are the codes shops print on weighed and deli items: 12-digit UPC-A starting with 2, 13-digit codes starting with 02 or 20 to 29, and 8-digit codes starting with 2.
-- Exact food names match a food in the emissions table, for example "Peanut Butter".
-- Brand lookup: 5 checked brands, then about 590 AI guesses with the ownership chain to the top. Replies say `verified: true` or `false`.
-- Storage times, swap groups and company ratings are in data files. The app does not show them yet.
+- Add food by barcode (camera or typed), by search, or from a receipt photo. A sample basket needs nothing.
+- One total for the basket, split into six stages, with a 3D view where the device has WebGL.
+- A fridge: what to eat first, meal ideas, and the emissions of food you toss. Past shops are kept.
+- Who owns each brand: a few checked brands, then AI guesses that are labelled as such.
+- Lower-emission options, Nutri-Score where the product has one, and company ratings for checked brands.
+- Everything you add stays on your device.
+- Barcode lookup from 117,248 products sold in Canada (Open Food Facts). Store-printed codes are not looked up.
 
 ## What doesn't work yet
 
-- AI matching. A scanned product whose name is not an exact food name, or whose category disagrees with that food, answers `no-match` with reason `ai-off`. A product with no category and an exact food name shows that food as a closest guess.
-- Receipts.
-- Meal ideas.
-- Live owner guesses for brands in neither file.
-- The receipt, fridge and owner screens.
-- The full brand table. It has 5 brands. The 3,000-brand table is its own plan.
-- A production deploy. It needs the Upstash Redis add-on; without it the API refuses to start in production.
-- Products that are not in the local file are looked up live on Open Food Facts. The unit tests cover this with a stand-in for Open Food Facts. The smoke test does not use it.
+- AI needs an OpenRouter key: matching unfamiliar products, reading receipts and meal ideas are off without one. None of them has been run against the real service yet.
+- A production setup. The API needs the Upstash Redis add-on and refuses to start in production without it.
+- Testing on a real phone and with real receipts.
+- The full brand table. 5 brands are checked against sources.
 
 ## Setup
 
@@ -62,7 +60,7 @@ You need Node 22.18 or newer (tested on 22.19.0).
 
 `DAILY_CAP_USD` is the cap for AI calls in US dollars per UTC day. It is `2` unless the environment variable sets it. When the cap is reached, AI calls stop until the next UTC day.
 
-AI is off, so nothing spends yet.
+Without a key, AI is off and nothing is spent.
 
 Each visitor may make 15 paid-call requests a minute. The limit also covers live Open Food Facts lookups.
 
@@ -72,6 +70,8 @@ Each visitor may make 15 paid-call requests a minute. The limit also covers live
 - `POST /api/product` with JSON `{ "code": "...", "format": "..." }`. `format` is optional: `ean_13`, `ean_8`, `upc_a` or `upc_e`. The barcode is in the body so hosting logs do not record it. A visitor over the limit gets `no-match` with reason `slow-down` for a product in the local file, and 429 for one that needs Open Food Facts.
 - `POST /api/match` with JSON `{ "name": "..." }`
 - `GET /api/brand?name=...`
+- `POST /api/receipt` with a JPEG of at most 1,500,000 bytes
+- `POST /api/meals` with JSON `{ "foods": ["food-id", ...] }`, 1 to 30 ids
 
 ## Data
 
@@ -82,7 +82,7 @@ The files the app reads are in `public/data/`:
 - `brands.json` and `company-ratings.json`: copied from `data/`.
 - `brand-owners-unverified.json`: owners from AI memory, not fact-checked. Also kept in `data/`.
 
-`storage.json` and `swap-groups.json` are only in `data/` for now. The API does not serve them.
+`storage.json`, `swap-groups.json` and `canadian-owners.json` are only in `data/`. The API does not serve them.
 
 The source files are in `data/`. Its own `README.md` lists the sources and the foods left out.
 
