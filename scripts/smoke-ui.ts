@@ -86,6 +86,13 @@ try {
   if (gl) await page.getByRole('img', { name: /tower/ }).waitFor({ timeout: 20_000 });
   if (shot) await page.screenshot({ path: shot.replace('.png', '-owners.png'), fullPage: true });
 
+  await page.getByRole('button', { name: 'About Nestlé' }).click();
+  await see(/Ranked .*of 346/);
+  await see('CC BY 4.0');
+  await page.goto(`${base}/#item/peanut-butter`);
+  await see('Lower CO2e options');
+  if (shot) await page.screenshot({ path: shot.replace('.png', '-item.png'), fullPage: true });
+
   if (shot) await page.screenshot({ path: shot, fullPage: true });
 } finally {
   await context.close();

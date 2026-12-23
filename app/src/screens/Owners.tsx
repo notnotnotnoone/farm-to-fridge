@@ -55,6 +55,9 @@ export function Owners({ store, go }: { store: Store; go: Nav['go'] }) {
               <b>{group.kg > 0 ? `${formatKg(group.kg)} kg` : ''}</b>
             </div>
             {group.brands.map((b) => <BrandChain key={b.brand} {...b} />)}
+            {group.owner !== 'Unknown' && (
+              <button className="link" onClick={() => go('company', group.owner)}>About {group.owner}</button>
+            )}
           </section>
         ))}
         <section>

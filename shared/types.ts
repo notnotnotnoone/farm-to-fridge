@@ -22,6 +22,7 @@ export interface BasketItem {
   grams: number;
   gramsFrom: 'receipt' | 'listing' | 'typical' | 'user';
   local: boolean;
+  nutriScore?: 'a' | 'b' | 'c' | 'd' | 'e' | null;
   price?: number | null;
 }
 

@@ -14,7 +14,7 @@ describe('itemFromProduct', () => {
 
   it('turns a matched product into an item with its listed weight', () => {
     const reply = { ...base, status: 'found', foodId: 'peanut-butter', closest: false, grams: 750, gramsFrom: 'listing', nutriScore: 'c' } as const;
-    expect(itemFromProduct(reply)).toEqual({ foodId: 'peanut-butter', name: 'Smooth PB', brand: 'Kraft', grams: 750, gramsFrom: 'listing', local: false });
+    expect(itemFromProduct(reply)).toEqual({ foodId: 'peanut-butter', name: 'Smooth PB', brand: 'Kraft', grams: 750, gramsFrom: 'listing', local: false, nutriScore: 'c' });
   });
 
   it('keeps an unmatched product as an item with no food', () => {

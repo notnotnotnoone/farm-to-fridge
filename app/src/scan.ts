@@ -14,8 +14,8 @@ export function createScanGate(cooldownMs = 4000) {
 
 export function itemFromProduct(reply: ProductReply): Omit<BasketItem, 'key'> | null {
   if (reply.status === 'found') {
-    const { foodId, name, brand, grams, gramsFrom } = reply;
-    return { foodId, name, brand, grams, gramsFrom, local: false };
+    const { foodId, name, brand, grams, gramsFrom, nutriScore } = reply;
+    return { foodId, name, brand, grams, gramsFrom, local: false, nutriScore };
   }
   if (reply.status === 'no-match') {
     return { foodId: null, name: reply.name, brand: reply.brand, grams: 0, gramsFrom: 'typical', local: false };
