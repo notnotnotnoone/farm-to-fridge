@@ -157,7 +157,6 @@ test('ids in the food map match the ids in the built file', () => {
 test.each([
   ['ice-cream', 510],
   ['frozen-yogurt', 510],
-  ['ice-cream-tub', 810],
 ])('%s typical weight', (id, grams) => {
   expect(byId(id).typicalGrams).toBe(grams);
   expect(foodMap[id.replaceAll('-', ' ')]!.typicalGrams).toBe(grams);

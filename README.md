@@ -9,7 +9,7 @@ The emissions are averages for a kind of food in France. They are not the footpr
 - Barcode lookup from a local file of 117,248 products (Open Food Facts). The file holds only products sold in Canada; the build keeps only those.
 - Store-printed codes are recognised and not looked up. These are the codes shops print on weighed and deli items: 12-digit UPC-A starting with 2, 13-digit codes starting with 02 or 20 to 29, and 8-digit codes starting with 2.
 - Exact food names match a food in the emissions table, for example "Peanut Butter".
-- Brand lookup for the 5 brands in the brand table.
+- Brand lookup: 5 checked brands, then about 590 AI guesses with the ownership chain to the top. Replies say `verified: true` or `false`.
 - Storage times, swap groups and company ratings are in data files. The app does not show them yet.
 
 ## What doesn't work yet
@@ -17,7 +17,7 @@ The emissions are averages for a kind of food in France. They are not the footpr
 - AI matching. A scanned product whose name is not an exact food name, or whose category disagrees with that food, answers `no-match` with reason `ai-off`. A product with no category and an exact food name shows that food as a closest guess.
 - Receipts.
 - Meal ideas.
-- Owner guesses for brands outside the table.
+- Live owner guesses for brands in neither file.
 - The screens.
 - The full brand table. It has 5 brands. The 3,000-brand table is its own plan.
 - Deploying. Nothing is deployed. The `database_id` in `wrangler.jsonc` is a placeholder.
@@ -84,9 +84,10 @@ Each visitor may make 15 paid-call requests a minute. The limit also covers live
 
 The files the app reads are in `public/data/`:
 
-- `foods.json`: 434 foods with emissions for each stage, from Agribalyse. Built from `data/`.
+- `foods.json`: 443 foods with emissions for each stage, from Agribalyse. Built from `data/`.
 - `products/`: barcode lookups, split into 1,000 shard files by the last three digits of the barcode, plus `about.json`. This folder is not in git. Build it with the steps below.
 - `brands.json` and `company-ratings.json`: copied from `data/`.
+- `brand-owners-unverified.json`: owners from AI memory, not fact-checked. Also kept in `data/`.
 
 `storage.json` and `swap-groups.json` are only in `data/` for now. The Worker does not serve them.
 

@@ -22,7 +22,6 @@
     "molasses"
   ],
   "milks": [
-    "4-litre-milk",
     "homogenized-milk",
     "2-milk",
     "1-milk",
@@ -61,7 +60,8 @@
     "cheese-spread",
     "swiss-cheese-slices",
     "cheddar",
-    "gouda"
+    "gouda",
+    "provolone"
   ],
   "butter-fats": [
     "butter",
@@ -172,7 +172,6 @@
   ],
   "snack-bars": [
     "fruit-bar",
-    "granola-bar",
     "granola-bars",
     "protein-bar",
     "energy-bar"
@@ -192,7 +191,8 @@
     "white-rice",
     "brown-rice",
     "quinoa",
-    "couscous"
+    "couscous",
+    "barley"
   ],
   "baking-staples": [
     "all-purpose-flour",
@@ -201,7 +201,8 @@
     "brown-sugar",
     "icing-sugar",
     "baking-soda",
-    "cake-mix"
+    "cake-mix",
+    "cornmeal"
   ],
   "pancakes": [
     "pancake-mix",
@@ -215,23 +216,17 @@
     "iced-coffee-can"
   ],
   "sodas-and-water": [
-    "cola-bottle",
     "cola",
-    "pop-multipack",
     "diet-cola",
     "root-beer",
     "lemon-lime-soda",
     "ginger-ale",
     "orange-soda",
     "sparkling-water",
-    "bottled-water",
-    "sparkling-water-can",
-    "sparkling-water-multipack"
+    "bottled-water"
   ],
   "drinks-alcohol": [
     "beer",
-    "beer-can",
-    "beer-case",
     "hard-seltzer",
     "red-wine",
     "white-wine"
@@ -247,7 +242,6 @@
   "juices": [
     "orange-juice",
     "apple-juice",
-    "apple-juice-bottle",
     "apple-cider",
     "juice-box",
     "tomato-juice"
@@ -287,7 +281,8 @@
     "pineapple",
     "kiwis",
     "coconut",
-    "avocados"
+    "avocados",
+    "lychee"
   ],
   "melons": [
     "cantaloupe",
@@ -318,18 +313,15 @@
   ],
   "tomato-products": [
     "canned-tomatoes",
-    "tomato-paste",
-    "tomato-paste-can"
+    "tomato-paste"
   ],
   "potatoes": [
     "potatoes",
     "red-potatoes",
-    "bag-of-potatoes",
     "sweet-potatoes",
     "yams"
   ],
   "alliums": [
-    "bag-of-onions",
     "yellow-onions",
     "red-onions",
     "shallots",
@@ -344,7 +336,8 @@
     "beets",
     "radishes",
     "turnips",
-    "parsnips"
+    "parsnips",
+    "rutabaga"
   ],
   "cabbages": [
     "cabbage",
@@ -359,7 +352,8 @@
     "spinach",
     "swiss-chard",
     "kale",
-    "bok-choy"
+    "bok-choy",
+    "arugula"
   ],
   "fresh-vegetables": [
     "broccoli",
@@ -367,7 +361,9 @@
     "asparagus",
     "green-beans",
     "cucumbers",
-    "eggplant"
+    "eggplant",
+    "snow-peas",
+    "okra"
   ],
   "peppers": [
     "red-peppers",
@@ -401,7 +397,8 @@
     "hamburger-buns",
     "hot-dog-buns",
     "dinner-rolls",
-    "bagels"
+    "bagels",
+    "english-muffins"
   ],
   "flatbreads": [
     "naan",
@@ -456,13 +453,16 @@
   "fries-and-poutine": [
     "french-fries",
     "poutine",
-    "poutine-gravy-bowl",
-    "frozen-fries"
+    "gravy",
+    "frozen-fries",
+    "hash-browns"
   ],
   "shellfish": [
     "shrimp",
     "lobster",
-    "smoked-oysters"
+    "smoked-oysters",
+    "crab",
+    "mussels"
   ],
   "canned-fish": [
     "canned-salmon",
@@ -473,7 +473,8 @@
     "turkey-slices",
     "pepperoni-sticks",
     "hummus",
-    "canned-tuna"
+    "canned-tuna",
+    "bologna"
   ],
   "breakfast-and-ham": [
     "bacon",
@@ -505,7 +506,9 @@
     "white-fish-fillet",
     "whole-trout",
     "whole-tilapia",
-    "tofu"
+    "tofu",
+    "haddock",
+    "tempeh"
   ],
   "burgers-and-mince": [
     "ground-beef",
@@ -521,6 +524,8 @@
     "pizza",
     "garlic-bread",
     "fish-sticks",
-    "frozen-waffles"
+    "frozen-waffles",
+    "chicken-nuggets",
+    "spring-rolls"
   ]
 }

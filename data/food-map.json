@@ -291,11 +291,6 @@
     "typicalGrams": 1500,
     "storage": "no-time-cupboard"
   },
-  "cola bottle": {
-    "agb": "18018",
-    "typicalGrams": 2000,
-    "storage": "no-time-cupboard"
-  },
   "lemon lime soda": {
     "agb": "18026",
     "typicalGrams": 2000,
@@ -331,16 +326,6 @@
     "typicalGrams": 600,
     "storage": "opened-dairy"
   },
-  "apple juice bottle": {
-    "agb": "2074",
-    "typicalGrams": 1500,
-    "storage": "no-time-cupboard"
-  },
-  "4 litre milk": {
-    "agb": "19024",
-    "typicalGrams": 4000,
-    "storage": "opened-dairy"
-  },
   "apple juice": {
     "agb": "2074",
     "typicalGrams": 1500,
@@ -355,12 +340,6 @@
     "agb": "17700",
     "typicalGrams": 1000,
     "storage": "oils"
-  },
-  "windshield jug water": {
-    "agb": null,
-    "why": "Windshield washer fluid is not a food",
-    "typicalGrams": 4000,
-    "storage": "no-time-cupboard"
   },
   "orange drink": {
     "agb": "18339",
@@ -482,20 +461,9 @@
     "typicalGrams": 213,
     "storage": "canned-fish"
   },
-  "cat food": {
-    "agb": null,
-    "why": "Pet food is not a food for people",
-    "typicalGrams": 390,
-    "storage": "no-time-cupboard"
-  },
   "canned tomatoes": {
     "agb": "20048",
     "typicalGrams": 796,
-    "storage": "twelve-months"
-  },
-  "tomato paste can": {
-    "agb": "20068",
-    "typicalGrams": 156,
     "storage": "twelve-months"
   },
   "baked beans": {
@@ -563,11 +531,6 @@
     "typicalGrams": 2000,
     "storage": "no-time-cupboard"
   },
-  "sparkling water can": {
-    "agb": "18430",
-    "typicalGrams": 4260,
-    "storage": "no-time-cupboard"
-  },
   "energy drink": {
     "agb": "18352",
     "typicalGrams": 473,
@@ -577,11 +540,6 @@
     "agb": "18151",
     "typicalGrams": 355,
     "storage": "no-time-fridge"
-  },
-  "beer can": {
-    "agb": "5001",
-    "typicalGrams": 2130,
-    "storage": "no-time-cupboard"
   },
   "hard seltzer": {
     "agb": "5001",
@@ -617,16 +575,6 @@
     "agb": "19649",
     "typicalGrams": 425,
     "storage": "one-week-hc"
-  },
-  "kimchi tub": {
-    "agb": "20167",
-    "typicalGrams": 500,
-    "storage": "no-time-fridge"
-  },
-  "ice cream tub": {
-    "agb": "39515",
-    "typicalGrams": 810,
-    "storage": "ice-cream"
   },
   "margarine": {
     "agb": "16614",
@@ -885,16 +833,6 @@
     "typicalGrams": 1000,
     "storage": "rice"
   },
-  "bag of potatoes": {
-    "agb": "4008",
-    "typicalGrams": 2270,
-    "storage": "potatoes-onions"
-  },
-  "bag of onions": {
-    "agb": "20034",
-    "typicalGrams": 1000,
-    "storage": "potatoes-onions"
-  },
   "dried beans": {
     "agb": "20501",
     "typicalGrams": 900,
@@ -949,11 +887,6 @@
   "chocolate wafer bar": {
     "agb": "24311",
     "typicalGrams": 40,
-    "storage": "no-time-cupboard"
-  },
-  "granola bar": {
-    "agb": "31114",
-    "typicalGrams": 42,
     "storage": "no-time-cupboard"
   },
   "protein bar": {
@@ -1762,21 +1695,6 @@
     "typicalGrams": 450,
     "storage": "raw-meat"
   },
-  "dozen eggs": {
-    "agb": "22000",
-    "typicalGrams": 600,
-    "storage": "eggs"
-  },
-  "brown eggs": {
-    "agb": "22000",
-    "typicalGrams": 600,
-    "storage": "eggs"
-  },
-  "free range eggs": {
-    "agb": "22000",
-    "typicalGrams": 600,
-    "storage": "eggs"
-  },
   "caramel bar": {
     "agb": "31081",
     "typicalGrams": 200,
@@ -1852,11 +1770,6 @@
     "typicalGrams": 50,
     "storage": "two-years-spices"
   },
-  "table salt shaker": {
-    "agb": "11058",
-    "typicalGrams": 737,
-    "storage": "no-time-cupboard"
-  },
   "tomato paste": {
     "agb": "20068",
     "typicalGrams": 156,
@@ -1871,21 +1784,6 @@
     "agb": "11000",
     "typicalGrams": 200,
     "storage": "no-time-fridge"
-  },
-  "pop multipack": {
-    "agb": "18018",
-    "typicalGrams": 4260,
-    "storage": "no-time-cupboard"
-  },
-  "beer case": {
-    "agb": "5001",
-    "typicalGrams": 8520,
-    "storage": "no-time-cupboard"
-  },
-  "sparkling water multipack": {
-    "agb": "18430",
-    "typicalGrams": 4260,
-    "storage": "no-time-cupboard"
   },
   "spaghetti": {
     "agb": "9810",
@@ -2022,7 +1920,7 @@
     "typicalGrams": 300,
     "storage": "deli-salads"
   },
-  "poutine gravy bowl": {
+  "gravy": {
     "agb": "11160",
     "typicalGrams": 250,
     "storage": "leftovers-cooked"
@@ -2228,5 +2126,140 @@
     "agb": "7602",
     "typicalGrams": 300,
     "storage": "counter-pastries"
+  },
+  "chicken nuggets": {
+    "agb": "36027",
+    "typicalGrams": 800,
+    "storage": "no-time-freezer"
+  },
+  "bologna": {
+    "agb": "30789",
+    "typicalGrams": 375,
+    "storage": "deli-meat"
+  },
+  "crab": {
+    "agb": "10025",
+    "typicalGrams": 450,
+    "storage": "raw-shellfish"
+  },
+  "imitation crab": {
+    "agb": "26046",
+    "typicalGrams": 227,
+    "storage": "no-time-fridge"
+  },
+  "mussels": {
+    "agb": "10013",
+    "typicalGrams": 900,
+    "storage": "raw-shellfish"
+  },
+  "haddock": {
+    "agb": "26122",
+    "typicalGrams": 454,
+    "storage": "raw-fish"
+  },
+  "pomegranate": {
+    "agb": "13018",
+    "typicalGrams": 350,
+    "storage": "no-time-fridge"
+  },
+  "rhubarb": {
+    "agb": "13047",
+    "typicalGrams": 500,
+    "storage": "no-time-fridge"
+  },
+  "lychee": {
+    "agb": "13023",
+    "typicalGrams": 400,
+    "storage": "no-time-fridge"
+  },
+  "snow peas": {
+    "agb": "20173",
+    "typicalGrams": 250,
+    "storage": "no-time-fridge"
+  },
+  "okra": {
+    "agb": "58103",
+    "typicalGrams": 300,
+    "storage": "no-time-fridge"
+  },
+  "rutabaga": {
+    "agb": "20201",
+    "typicalGrams": 900,
+    "storage": "no-time-fridge"
+  },
+  "fennel": {
+    "agb": "20028",
+    "typicalGrams": 300,
+    "storage": "no-time-fridge"
+  },
+  "arugula": {
+    "agb": "20217",
+    "typicalGrams": 142,
+    "storage": "leaf-lettuce"
+  },
+  "frozen lasagna": {
+    "agb": "25081",
+    "typicalGrams": 900,
+    "storage": "no-time-freezer"
+  },
+  "dumplings": {
+    "agb": "25169",
+    "typicalGrams": 600,
+    "storage": "no-time-freezer"
+  },
+  "spring rolls": {
+    "agb": "25419",
+    "typicalGrams": 400,
+    "storage": "no-time-freezer"
+  },
+  "hash browns": {
+    "agb": "25199",
+    "typicalGrams": 750,
+    "storage": "no-time-freezer"
+  },
+  "popsicles": {
+    "agb": "39526",
+    "typicalGrams": 600,
+    "storage": "no-time-freezer"
+  },
+  "english muffins": {
+    "agb": "7257",
+    "typicalGrams": 340,
+    "storage": "counter-bread"
+  },
+  "barley": {
+    "agb": "9320",
+    "typicalGrams": 900,
+    "storage": "no-time-cupboard"
+  },
+  "cornmeal": {
+    "agb": "9545",
+    "typicalGrams": 1000,
+    "storage": "no-time-cupboard"
+  },
+  "baking powder": {
+    "agb": "11046",
+    "typicalGrams": 225,
+    "storage": "no-time-cupboard"
+  },
+  "cocoa powder": {
+    "agb": "18100",
+    "typicalGrams": 227,
+    "storage": "no-time-cupboard"
+  },
+  "miso": {
+    "agb": "20916",
+    "typicalGrams": 400,
+    "storage": "no-time-fridge"
+  },
+  "tempeh": {
+    "agb": "20917",
+    "typicalGrams": 240,
+    "storage": "no-time-fridge"
+  },
+  "provolone": {
+    "agb": "12716",
+    "typicalGrams": 200,
+    "storage": "firm-cheese"
   }
 }

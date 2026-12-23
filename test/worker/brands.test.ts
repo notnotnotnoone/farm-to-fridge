@@ -13,12 +13,15 @@ const table = {
   ],
 };
 
+const ai = { brands: [{ name: 'Ruffles', chain: ['Frito-Lay', 'PepsiCo'] }, { name: "Lay's", chain: ['Wrong Co'] }] };
+
 function standIn() {
   const asked: string[] = [];
   const ASSETS = {
     fetch: async (input: RequestInfo | URL) => {
       const url = new URL(input instanceof Request ? input.url : String(input));
       asked.push(url.pathname);
+      if (url.pathname === '/data/brand-owners-unverified.json') return Response.json(ai);
       return url.pathname === '/data/brands.json' ? Response.json(table) : new Response('no', { status: 404 });
     },
   };
@@ -42,6 +45,15 @@ describe('GET /api/brand', () => {
     }
   });
 
+  it('falls back to the AI list with the whole chain, marked unverified', async () => {
+    const { body } = await ask('ruffles');
+    expect(body).toMatchObject({ status: 'found', verified: false, brand: { id: 'ruffles', chain: [{ company: 'Frito-Lay' }, { company: 'PepsiCo' }] } });
+  });
+
+  it('prefers the checked table over the AI list', async () => {
+    expect((await ask("Lay's")).body).toMatchObject({ verified: true, brand: { chain: [{ company: 'PepsiCo' }] } });
+  });
+
   it('finds a brand by alias', async () => {
     expect((await ask('lays chips')).body.status).toBe('found');
   });
@@ -59,7 +71,7 @@ describe('GET /api/brand', () => {
     } finally {
       globalThis.fetch = real;
     }
-    expect(stand.asked).toEqual(['/data/brands.json']);
+    expect(stand.asked).toEqual(['/data/brands.json', '/data/brand-owners-unverified.json']);
   });
 
   it('rejects an empty name, a name over 80 characters, and a name with no letters', async () => {
