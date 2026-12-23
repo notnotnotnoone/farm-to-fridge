@@ -13,7 +13,7 @@ const context = await chromium.launchPersistentContext('C:\\Users\\Linqi\\Chrome
 const errors: string[] = [];
 try {
   const page = await context.newPage();
-  // The faked 503 from the first receipt is expected.
+  // The faked 503 replies are expected.
   page.on('console', (m) => void (m.type() === 'error' && !m.text().includes('503') && errors.push(m.text())));
   page.on('pageerror', (e) => void errors.push(e.message));
   await page.goto(base);
@@ -71,6 +71,7 @@ try {
   await see(/These emissions happened/);
   if (gl) await page.getByRole('img', { name: /fridge/ }).waitFor({ timeout: 20_000 });
   if (shot) await page.screenshot({ path: shot.replace('.png', '-fridge.png') });
+  await page.route('**/api/meals', (route) => route.fulfill({ status: 503, json: { error: 'ai-off' } }));
   await page.getByRole('button', { name: 'Suggest a meal' }).click();
   await see('Meal ideas are switched off right now.');
   await page.route('**/api/meals', (route) => route.fulfill({ json: { meal: { title: 'Fruit toast', uses: ['bananas'], steps: ['Slice the banana.'] } } }));
