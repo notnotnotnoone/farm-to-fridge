@@ -77,6 +77,15 @@ try {
   await see('AI suggestion');
   await see('Slice the banana.');
 
+  await page.goto(`${base}/#add`);
+  await page.getByRole('button', { name: /sample/i }).click();
+  await page.goto(`${base}/#owners`);
+  await see(/owners? in your basket/);
+  await see('1 step from Nestlé');
+  await see('AI guess');
+  if (gl) await page.getByRole('img', { name: /tower/ }).waitFor({ timeout: 20_000 });
+  if (shot) await page.screenshot({ path: shot.replace('.png', '-owners.png'), fullPage: true });
+
   if (shot) await page.screenshot({ path: shot, fullPage: true });
 } finally {
   await context.close();

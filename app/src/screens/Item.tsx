@@ -1,12 +1,28 @@
 import { footprint, formatKg } from '../../../shared/emissions.ts';
 import { BigNumber } from '../components/BigNumber.tsx';
+import { BrandChain, useBrandReplies } from '../components/Ownership.tsx';
 import { Scene } from '../components/Scene.tsx';
 import { StageList } from '../components/StageList.tsx';
 import { useToast } from '../components/Toast.tsx';
 import { TopBar } from '../components/TopBar.tsx';
 import { FOOD_BY_ID } from '../data.ts';
+import { groupByOwner } from '../owners.ts';
 import type { Nav } from '../router.ts';
 import { addItem, removeItem, updateItem, type Store } from '../store.ts';
+
+function Owner({ brand }: { brand: string }) {
+  const { replies, waiting, failed } = useBrandReplies([brand]);
+  const reply = replies.get(brand);
+  const owned = reply ? groupByOwner([{ brand, kg: 0, reply }])[0]!.brands[0]! : null;
+  return (
+    <section>
+      <h2>Who owns it</h2>
+      {waiting && <p className="dim">Looking up</p>}
+      {failed && <p className="dim">{failed}</p>}
+      {owned && <BrandChain {...owned} />}
+    </section>
+  );
+}
 
 // `id` is a basket item's key, or a food id for a food that is not in the basket.
 export function Item({ store, go, back, id }: { store: Store; go: Nav['go']; back: Nav['back']; id: string | null }) {
@@ -65,6 +81,7 @@ export function Item({ store, go, back, id }: { store: Store; go: Nav['go']; bac
           <StageList stages={own.stages} />
           <p className="dim">{formatKg(footprint(food, 1000, item?.local).total)} kg CO2e for one kilo. This is an average for this kind of food, not a measurement of this exact product.</p>
         </section>
+        {item?.brand?.trim() && <Owner brand={item.brand.trim()} />}
         <div className="btns">
           {item ? (
             <button className="btn full" onClick={() => { store.set((s) => removeItem(s, item.key)); back(); }}>Remove from basket</button>

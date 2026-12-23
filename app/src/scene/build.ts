@@ -10,7 +10,8 @@ export type Spec =
   | { kind: 'trail'; food: Food; stages: PerStage }
   | { kind: 'basket'; items: { key: string; food: Food; kg: number }[] }
   | { kind: 'thumb'; food: Food }
-  | { kind: 'fridge'; foods: Food[] };
+  | { kind: 'fridge'; foods: Food[] }
+  | { kind: 'owners'; towers: { key: string; kg: number }[] };
 
 export type Built = {
   scene: T.Scene;
@@ -131,6 +132,24 @@ function fridge(scene: T.Scene, foods: Food[]) {
   });
 }
 
+// One striped tower for each owner, its height by emissions.
+function towers(scene: T.Scene, built: Built, list: { key: string; kg: number }[]) {
+  const most = Math.max(...list.map((t) => t.kg));
+  slab(scene, 0, 0, 11, 8, '#2433c9', -0.1);
+  list.forEach((tower, i) => {
+    const [x, z] = [-3.4 + (i % 3) * 3.4, i < 3 ? -1.6 : 1.8];
+    const height = Math.max(0.5, (5.5 * tower.kg) / most);
+    const floors = Math.max(1, Math.round(height / 0.6));
+    for (let f = 0; f < floors; f++) {
+      const colour = STAGE_COLOURS[(f + i) % STAGE_COLOURS.length]!;
+      add(scene, new T.Mesh(box(2, height / floors, 2, 0.12), material(colour)), x, ((f + 0.5) * height) / floors, z);
+    }
+    built.tags.push({ key: tower.key, point: new T.Vector3(x, height + 0.4, z) });
+    const corner = (dx: number, y: number, dz: number) => new T.Vector3(x + dx, y, z + dz);
+    built.hits.push({ key: tower.key, points: [corner(-1, height, -1), corner(1, height, -1), corner(1, height, 1), corner(1, 0, 1), corner(-1, 0, 1), corner(-1, height, 1)] });
+  });
+}
+
 export function buildScene(spec: Spec): Built {
   const scene = new T.Scene();
   const built: Built = { scene, tags: [], hits: [] };
@@ -140,6 +159,10 @@ export function buildScene(spec: Spec): Built {
     return built;
   }
   ground(scene);
+  if (spec.kind === 'owners') {
+    towers(scene, built, spec.towers);
+    return built;
+  }
   if (spec.kind === 'fridge') {
     fridge(scene, spec.foods);
     return built;

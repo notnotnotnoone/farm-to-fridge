@@ -7,6 +7,7 @@ import { Icon } from '../components/Icon.tsx';
 import { StageList } from '../components/StageList.tsx';
 import { useToast } from '../components/Toast.tsx';
 import { TopBar } from '../components/TopBar.tsx';
+import { ViewSwitch } from './Owners.tsx';
 import { FOOD_BY_ID } from '../data.ts';
 import type { Nav } from '../router.ts';
 import { doneShopping, loadSample, localDate, removeItem, type Store } from '../store.ts';
@@ -77,6 +78,7 @@ export function Basket({ store, go }: { store: Store; go: Nav['go'] }) {
     <>
       <section id="stage">
         <TopBar title="Basket" right={addFood} />
+        <ViewSwitch current="basket" go={go} />
         <BigNumber kg={total.total} notIncluded={total.notIncluded} />
         <Scene id={plots.map((p) => `${p.key}:${p.kg}`).join()} spec={{ kind: 'basket', items: plots }} onPick={(key) => go('item', key)}
           label="Each food as a piece of land, sized by its emissions" />

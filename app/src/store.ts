@@ -92,15 +92,15 @@ export const markItem = (state: State, key: string, to: FridgeItem['state']): St
 export const wastedDollars = (fridge: FridgeItem[]) =>
   fridge.reduce((sum, i) => sum + (i.state === 'tossed' ? (i.price ?? 0) : 0), 0);
 
-const SAMPLE: [foodId: string, grams: number][] = [
-  ['peanut-butter', 1000], ['chocolate-hazelnut-spread', 400], ['chicken-breast', 500], ['cheddar', 400],
-  ['2-milk', 2060], ['chocolate-wafer-bar', 180], ['frozen-waffles', 560], ['eggs', 600], ['bananas', 1000],
+const SAMPLE: [foodId: string, grams: number, brand?: string][] = [
+  ['peanut-butter', 1000, 'Kraft'], ['chocolate-hazelnut-spread', 400, 'Nutella'], ['chicken-breast', 500], ['cheddar', 400, 'Black Diamond'],
+  ['2-milk', 2060, 'Natrel'], ['chocolate-wafer-bar', 180, 'KitKat'], ['frozen-waffles', 560], ['eggs', 600], ['bananas', 1000],
 ];
 
 export const loadSample = (state: State): State => ({
   ...state,
-  basket: SAMPLE.map(([foodId, grams]) => ({
-    key: newKey(), foodId, name: FOOD_BY_ID.get(foodId)?.name ?? foodId, brand: null, grams, gramsFrom: 'typical', local: false,
+  basket: SAMPLE.map(([foodId, grams, brand]) => ({
+    key: newKey(), foodId, name: FOOD_BY_ID.get(foodId)?.name ?? foodId, brand: brand ?? null, grams, gramsFrom: 'typical', local: false,
   })),
 });
 

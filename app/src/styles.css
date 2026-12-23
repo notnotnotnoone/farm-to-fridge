@@ -80,3 +80,9 @@ button.row{text-align:left}
 .upload{display:grid;place-items:center;margin-top:14px;cursor:pointer}.upload input{position:absolute;opacity:0;width:1px;height:1px}.upload:focus-within{outline:3px solid var(--deep);outline-offset:2px}
 .steps { margin: 8px 0 0; padding-left: 20px; }
 .steps li { margin: 4px 0; }
+.holding { margin-top: 12px; }
+.holding ul { list-style: none; margin: 4px 0; padding: 0; }
+.holding li { border-left: 3px solid var(--deep); padding: 3px 0 3px 10px; }
+.holding li.part-owned { border-left-style: dashed; }
+.holding li.licensed { border-left-style: dotted; }
+.tagline { display: inline-block; background: var(--sun); border-radius: 12px; padding: 2px 9px; font-size: 13px; font-weight: 700; }
