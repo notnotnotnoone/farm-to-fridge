@@ -86,10 +86,40 @@ test('swap groups hold 2+ known ids and no food is in two', () => {
 
 test('storage classes have a source', () => {
   for (const [name, s] of Object.entries(storage)) {
+    // The only class allowed without a source: no published time was found for it.
+    if (s.text === 'No published time found') {
+      expect(s.days, name).toBeNull();
+      expect(s.sourceUrl, name).toBe('');
+      continue;
+    }
     expect(s.sourceUrl, name).toMatch(/^https:\/\//);
     if (s.days === null) expect(['cupboard', 'freezer'], name).toContain(s.place);
     else expect(s.days, name).toBeGreaterThan(0);
   }
+});
+
+test.each([
+  ['greek yogurt', 'Yogurt, Greek-style, plain'],
+  ['milk chocolate', 'Milk chocolate bar'],
+  ['flour tortillas', 'Wheat tortilla wrap, to be filled'],
+  ['mangoes', 'Mango, pulp, raw'],
+  ['quinoa', 'Quinoa, raw'],
+  ['kale', 'Curly kale, raw'],
+])('%s maps to its Agribalyse entry', (name, agbName) => {
+  expect(byId(toId(name)).agbName).toBe(agbName);
+});
+
+test('swap groups have a food at least 10% below another in the group', () => {
+  for (const [group, members] of Object.entries(swapGroups)) {
+    const totals = members.map(total);
+    expect(Math.min(...totals), group).toBeLessThanOrEqual(0.9 * Math.max(...totals));
+  }
+});
+
+test('there are 40 to 80 swap groups', () => {
+  const n = Object.keys(swapGroups).length;
+  expect(n).toBeGreaterThanOrEqual(40);
+  expect(n).toBeLessThanOrEqual(80);
 });
 
 test('raw poultry and eggs', () => {

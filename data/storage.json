@@ -1,122 +1,242 @@
 {
-  "pantry": {
-    "place": "cupboard",
-    "days": null,
-    "text": "6 months to 2 years unopened, depending on the food",
-    "sourceUrl": "https://pubs.nmsu.edu/_e/E118/"
-  },
-  "fridge-condiment": {
+  "apples": {
     "place": "fridge",
     "days": 30,
-    "text": "1 to 3 months once opened (pickles, mayonnaise and similar)",
-    "sourceUrl": "https://pubs.nmsu.edu/_e/E118/"
+    "text": "1 month (apples)",
+    "sourceUrl": "https://hgic.clemson.edu/factsheet/food-storage-refrigerator-freezer/"
   },
-  "fridge-raw-poultry": {
-    "place": "fridge",
-    "days": 2,
-    "text": "2 to 3 days (raw chicken or turkey pieces)",
-    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
-  },
-  "fridge-raw-meat": {
-    "place": "fridge",
-    "days": 2,
-    "text": "2 to 4 days (raw beef, pork or lamb)",
-    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
-  },
-  "fridge-raw-ground-meat": {
-    "place": "fridge",
-    "days": 1,
-    "text": "1 to 2 days (ground meat)",
-    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
-  },
-  "fridge-raw-fish": {
-    "place": "fridge",
-    "days": 1,
-    "text": "12 to 24 hours (shellfish); 3 to 4 days (fish fillets)",
-    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
-  },
-  "fridge-deli-meat": {
+  "bananas": {
     "place": "fridge",
     "days": 3,
-    "text": "3 to 5 days once opened (lunch meat, cooked ham, bacon about a week)",
+    "text": "3 days (bananas and plantains)",
+    "sourceUrl": "https://hgic.clemson.edu/factsheet/food-storage-refrigerator-freezer/"
+  },
+  "berries": {
+    "place": "fridge",
+    "days": 2,
+    "text": "2 to 3 days (berries and cherries)",
+    "sourceUrl": "https://hgic.clemson.edu/factsheet/food-storage-refrigerator-freezer/"
+  },
+  "bread": {
+    "place": "counter",
+    "days": 14,
+    "text": "14 to 18 days at room temperature (bread and rolls)",
+    "sourceUrl": "https://pubs.nmsu.edu/_e/E118/"
+  },
+  "butter": {
+    "place": "fridge",
+    "days": 21,
+    "text": "3 weeks once opened; 8 weeks unopened (butter)",
     "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
   },
-  "fridge-eggs": {
+  "cakes-pastries": {
+    "place": "counter",
+    "days": 3,
+    "text": "3 to 7 days at room temperature (cakes and cupcakes)",
+    "sourceUrl": "https://hgic.clemson.edu/factsheet/food-storage/"
+  },
+  "cheesecake": {
+    "place": "fridge",
+    "days": 21,
+    "text": "3 to 4 weeks (cheesecake)",
+    "sourceUrl": "https://hgic.clemson.edu/factsheet/food-storage-refrigerator-freezer/"
+  },
+  "chocolate-raisins-beans-spices": {
+    "place": "cupboard",
+    "days": null,
+    "text": "2 years (chocolate); 9 months (raisins); 1 year (dried beans and lentils); 2 to 3 years (ground spices and dried herbs)",
+    "sourceUrl": "https://hgic.clemson.edu/factsheet/food-storage/"
+  },
+  "citrus": {
+    "place": "fridge",
+    "days": 14,
+    "text": "2 weeks (oranges, mandarins, lemons, limes, grapefruit)",
+    "sourceUrl": "https://hgic.clemson.edu/factsheet/food-storage-refrigerator-freezer/"
+  },
+  "cooked-dishes": {
+    "place": "fridge",
+    "days": 2,
+    "text": "2 to 5 days (soups, cooked meat, fish, rice, gravy, stews and deli salads)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "cured-meat": {
+    "place": "fridge",
+    "days": 3,
+    "text": "3 to 7 days once opened (lunch meat, cooked ham, bacon, hot dogs)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "eggs": {
     "place": "fridge",
     "days": 21,
     "text": "3 to 4 weeks in the shell",
     "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
   },
-  "fridge-milk": {
-    "place": "fridge",
-    "days": 3,
-    "text": "3 days once opened; until the best-before date unopened",
-    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
-  },
-  "fridge-butter": {
-    "place": "fridge",
-    "days": 21,
-    "text": "3 weeks once opened; 8 weeks unopened",
-    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
-  },
-  "fridge-yogurt": {
-    "place": "fridge",
-    "days": 3,
-    "text": "3 days once opened; until the best-before date unopened",
-    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
-  },
-  "fridge-soft-cheese": {
-    "place": "fridge",
-    "days": 7,
-    "text": "1 week",
-    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
-  },
-  "fridge-firm-cheese": {
+  "firm-cheese": {
     "place": "fridge",
     "days": 35,
     "text": "5 weeks (firm cheese)",
     "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
   },
-  "fridge-processed-cheese": {
+  "frozen-produce": {
+    "place": "freezer",
+    "days": null,
+    "text": "8 to 12 months frozen (fruit and vegetables)",
+    "sourceUrl": "https://hgic.clemson.edu/factsheet/food-storage-refrigerator-freezer/"
+  },
+  "ground-meat": {
     "place": "fridge",
-    "days": 150,
-    "text": "5 months (processed cheese)",
+    "days": 1,
+    "text": "1 to 2 days (ground meat and raw sausage)",
     "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
   },
-  "fridge-leafy": {
+  "hard-cheese": {
+    "place": "fridge",
+    "days": 300,
+    "text": "10 months (hard cheese such as Parmesan)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "hard-vegetables": {
+    "place": "fridge",
+    "days": 7,
+    "text": "1 to 2 weeks (carrots, beets, cabbage, radishes)",
+    "sourceUrl": "https://hgic.clemson.edu/factsheet/food-storage-refrigerator-freezer/"
+  },
+  "herbs": {
+    "place": "fridge",
+    "days": 14,
+    "text": "2 to 3 weeks (parsley, cilantro)",
+    "sourceUrl": "https://hgic.clemson.edu/factsheet/food-storage-refrigerator-freezer/"
+  },
+  "ice-cream": {
+    "place": "freezer",
+    "days": null,
+    "text": "2 months frozen (ice cream)",
+    "sourceUrl": "https://hgic.clemson.edu/factsheet/food-storage-refrigerator-freezer/"
+  },
+  "leaf-lettuce": {
     "place": "fridge",
     "days": 3,
     "text": "3 to 7 days (leaf lettuce)",
     "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
   },
-  "fridge-produce": {
+  "melons": {
     "place": "fridge",
-    "days": 5,
-    "text": "5 days (green beans) to 2 weeks (carrots, celery, winter squash)",
-    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+    "days": 7,
+    "text": "1 week (melons)",
+    "sourceUrl": "https://hgic.clemson.edu/factsheet/food-storage-refrigerator-freezer/"
   },
-  "fridge-cooked": {
-    "place": "fridge",
-    "days": 3,
-    "text": "3 to 4 days (cooked meat, rice and dishes)",
-    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  "no-time-cupboard": {
+    "place": "cupboard",
+    "days": null,
+    "text": "No published time found",
+    "sourceUrl": ""
   },
-  "freezer": {
+  "no-time-freezer": {
     "place": "freezer",
     "days": null,
-    "text": "2 to 12 months frozen, depending on the food",
+    "text": "No published time found",
+    "sourceUrl": ""
+  },
+  "no-time-fridge": {
+    "place": "fridge",
+    "days": null,
+    "text": "No published time found",
+    "sourceUrl": ""
+  },
+  "opened-condiments": {
+    "place": "fridge",
+    "days": 30,
+    "text": "1 to 3 months once opened (mayonnaise, pickles, relish, olives)",
+    "sourceUrl": "https://pubs.nmsu.edu/_e/E118/"
+  },
+  "opened-dairy": {
+    "place": "fridge",
+    "days": 3,
+    "text": "3 days once opened (milk, yogurt, cottage cheese, liquid egg whites)",
     "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
   },
-  "counter-bread": {
-    "place": "counter",
-    "days": 14,
-    "text": "14 to 18 days at room temperature",
+  "pantry": {
+    "place": "cupboard",
+    "days": null,
+    "text": "6 months to 2 years unopened (flour, sugar, rice, pasta, cooking oil, honey, jams, ketchup, mustard, barbecue sauce, baking soda, canned goods); 2 to 5 years unopened (canned fish)",
     "sourceUrl": "https://pubs.nmsu.edu/_e/E118/"
   },
-  "counter-root": {
-    "place": "counter",
+  "pie": {
+    "place": "fridge",
+    "days": 1,
+    "text": "1 to 2 days (baked fruit and chiffon pies)",
+    "sourceUrl": "https://hgic.clemson.edu/factsheet/food-storage-refrigerator-freezer/"
+  },
+  "potatoes-onions": {
+    "place": "cupboard",
     "days": 7,
-    "text": "1 to 2 weeks at room temperature (potatoes); 2 to 4 weeks (onions)",
+    "text": "1 to 4 weeks at room temperature (potatoes and onions)",
     "sourceUrl": "https://pubs.nmsu.edu/_e/E118/"
+  },
+  "processed-cheese": {
+    "place": "fridge",
+    "days": 150,
+    "text": "5 months (processed cheese)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "raw-fish": {
+    "place": "fridge",
+    "days": 3,
+    "text": "3 to 4 days (raw fish)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "raw-meat": {
+    "place": "fridge",
+    "days": 2,
+    "text": "2 to 4 days (raw poultry, beef, pork, lamb, veal)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "raw-shellfish": {
+    "place": "fridge",
+    "days": 1,
+    "text": "12 hours to 2 days (lobster, shrimp)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "soft-cheese": {
+    "place": "fridge",
+    "days": 7,
+    "text": "1 week (soft cheese)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "spinach": {
+    "place": "fridge",
+    "days": 14,
+    "text": "2 to 4 weeks (spinach)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "stone-fruit-grapes-pears": {
+    "place": "fridge",
+    "days": 3,
+    "text": "3 to 5 days (apricots, grapes, nectarines, peaches, pears, plums)",
+    "sourceUrl": "https://hgic.clemson.edu/factsheet/food-storage-refrigerator-freezer/"
+  },
+  "tender-vegetables": {
+    "place": "fridge",
+    "days": 2,
+    "text": "2 to 7 days (asparagus, broccoli, peppers, cauliflower)",
+    "sourceUrl": "https://hgic.clemson.edu/factsheet/food-storage-refrigerator-freezer/"
+  },
+  "tofu": {
+    "place": "fridge",
+    "days": 3,
+    "text": "3 to 4 days once opened, covered in fresh water",
+    "sourceUrl": "https://extension.oregonstate.edu/ask-extension/featured/does-tofu-expire"
+  },
+  "tomatoes": {
+    "place": "cupboard",
+    "days": null,
+    "text": "Keep out of the fridge (Health Canada); no shelf life published",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "winter-squash": {
+    "place": "fridge",
+    "days": 14,
+    "text": "2 weeks (winter squash)",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
   }
 }
