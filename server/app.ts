@@ -1,5 +1,6 @@
 import { Hono, type ErrorHandler } from 'hono';
 import { z } from 'zod';
+import type { Env } from './env.ts';
 import { ApiError } from './limits.ts';
 import { lookupBrand } from './brands.ts';
 import { isBarcodeFormat, lookupProduct, matchName } from './products.ts';
@@ -8,10 +9,15 @@ const app = new Hono<{ Bindings: Env }>();
 
 app.get('/api/health', (c) => c.json({ ok: true }));
 
-app.get('/api/product/:code', async (c) => {
-  const format = c.req.query('format');
+const productBody = z.object({ code: z.string().max(20), format: z.string().optional() });
+
+// The barcode is in the body, not the address: hosting logs record addresses.
+app.post('/api/product', async (c) => {
+  const body = productBody.safeParse(await c.req.json().catch(() => null));
+  if (!body.success) throw new ApiError(400, 'bad-barcode');
+  const { code, format } = body.data;
   if (format !== undefined && !isBarcodeFormat(format)) throw new ApiError(400, 'bad-barcode');
-  return c.json(await lookupProduct(c.env, c.req.raw, c.req.param('code'), format, null));
+  return c.json(await lookupProduct(c.env, c.req.raw, code, format, null));
 });
 
 app.get('/api/brand', async (c) => c.json(await lookupBrand(c.env, c.req.query('name'))));

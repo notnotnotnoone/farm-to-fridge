@@ -1,5 +1,5 @@
-import { env } from 'cloudflare:workers';
 import { describe, expect, it } from 'vitest';
+import { testEnv } from './helpers.ts';
 
 const table = {
   brands: [
@@ -17,19 +17,16 @@ const ai = { brands: [{ name: 'Ruffles', chain: ['Frito-Lay', 'PepsiCo'] }, { na
 
 function standIn() {
   const asked: string[] = [];
-  const ASSETS = {
-    fetch: async (input: RequestInfo | URL) => {
-      const url = new URL(input instanceof Request ? input.url : String(input));
-      asked.push(url.pathname);
-      if (url.pathname === '/data/brand-owners-unverified.json') return Response.json(ai);
-      return url.pathname === '/data/brands.json' ? Response.json(table) : new Response('no', { status: 404 });
-    },
+  const readData = async (path: string) => {
+    asked.push(path);
+    if (path === 'brand-owners-unverified.json') return JSON.stringify(ai);
+    return path === 'brands.json' ? JSON.stringify(table) : null;
   };
-  return { env: { ...env, ASSETS } as unknown as Env, asked };
+  return { env: testEnv({ readData }), asked };
 }
 
 async function ask(name: string, stand = standIn()) {
-  const { default: app } = await import('../../worker/index.ts');
+  const { default: app } = await import('../../server/app.ts');
   const res = await app.request(`/api/brand?name=${encodeURIComponent(name)}`, {}, stand.env);
   return { res, body: (await res.json()) as Record<string, unknown>, stand };
 }
@@ -71,7 +68,7 @@ describe('GET /api/brand', () => {
     } finally {
       globalThis.fetch = real;
     }
-    expect(stand.asked).toEqual(['/data/brands.json', '/data/brand-owners-unverified.json']);
+    expect(stand.asked).toEqual(['brands.json', 'brand-owners-unverified.json']);
   });
 
   it('rejects an empty name, a name over 80 characters, and a name with no letters', async () => {
@@ -83,7 +80,7 @@ describe('GET /api/brand', () => {
   });
 
   it('rejects a missing name', async () => {
-    const { default: app } = await import('../../worker/index.ts');
+    const { default: app } = await import('../../server/app.ts');
     const res = await app.request('/api/brand', {}, standIn().env);
     expect(res.status).toBe(400);
   });

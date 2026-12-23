@@ -3,25 +3,22 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "npm run test:node && npm run test:worker",
-    "test:node": "vitest run --config vitest.node.config.ts",
-    "test:worker": "vitest run",
-    "types": "tsc && tsc -p tsconfig.worker.json",
+    "test": "vitest run --config vitest.node.config.ts",
+    "types": "tsc",
     "data:foods": "node scripts/build-foods.ts",
     "data:products": "node scripts/build-products.ts",
     "data:brands": "node scripts/check-brands.ts",
-    "dev": "wrangler dev",
-    "cf-typegen": "wrangler types"
+    "dev:api": "node server/dev.ts"
   },
   "dependencies": {
+    "@hono/node-server": "2.1.13",
+    "@upstash/redis": "1.41.1",
     "hono": "5.0.5",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "1.13.2",
     "@types/node": "22.20.8",
     "typescript": "7.1.2",
-    "vitest": "5.1.2",
-    "wrangler": "4.177.0"
+    "vitest": "5.1.2"
   }
 }

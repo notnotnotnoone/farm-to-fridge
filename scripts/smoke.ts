@@ -1,4 +1,4 @@
-// Checks a running server (npm run dev) end to end. Usage: node scripts/smoke.ts [base-address]
+// Checks a running server (npm run dev:api) end to end. Usage: node scripts/smoke.ts [base-address]
 // It prints one line per check and exits 1 if any check fails.
 
 export {};
@@ -33,7 +33,7 @@ function productCheck(label: string, code: string, expectedCode: string, name: s
   return {
     name: label,
     run: async () => {
-      const { status, body } = await getJson(`/api/product/${code}`);
+      const { status, body } = await postJson('/api/product', { code });
       const ok =
         status === 200 &&
         body.code === expectedCode &&
@@ -62,7 +62,7 @@ const checks: Check[] = [
   {
     name: `store-printed code ${STORE_CODE}`,
     run: async () => {
-      const { status, body } = await getJson(`/api/product/${STORE_CODE}`);
+      const { status, body } = await postJson('/api/product', { code: STORE_CODE });
       return {
         ok: status === 200 && body.status === 'in-store' && body.code === '0' + STORE_CODE,
         detail: `HTTP ${status} ${JSON.stringify(body)}`,

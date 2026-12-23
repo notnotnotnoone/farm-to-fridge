@@ -2,6 +2,7 @@ import { barcodeForms, shardOf, type BarcodeFormat, type ProductRow } from '../s
 import { cleanNutriScore, firstBrand, lastEnglishCategory, listedGrams } from '../shared/product-fields.ts';
 import { singularWords } from '../shared/names.ts';
 import type { Food } from '../shared/types.ts';
+import type { Env } from './env.ts';
 import { ApiError, checkVisitor } from './limits.ts';
 
 export type ProductReply =
@@ -34,32 +35,32 @@ export const isBarcodeFormat = (value: string): value is BarcodeFormat => FORMAT
 const unavailable = () => new ApiError(503, 'lookup-unavailable');
 
 // Product names and web replies are data. They are only compared and passed to the matcher.
-const foodLists = new WeakMap<Fetcher, Promise<FoodList>>();
+const foodLists = new WeakMap<Env['readData'], Promise<FoodList>>();
 
 export function loadFoods(env: Env): Promise<FoodList> {
-  let loaded = foodLists.get(env.ASSETS);
+  let loaded = foodLists.get(env.readData);
   if (!loaded) {
     loaded = (async () => {
-      const res = await env.ASSETS.fetch('https://assets.local/data/foods.json');
-      if (!res.ok) throw unavailable();
-      const file = (await res.json()) as { version: string; foods: Food[] };
+      const text = await env.readData('foods.json');
+      if (text === null) throw unavailable();
+      const file = JSON.parse(text) as { version: string; foods: Food[] };
       const idByName = new Map<string, string>();
       for (const food of file.foods) idByName.set(normalizeName(food.name), food.id);
       const words = new Map(file.foods.map((f) => [f.id, new Set(singularWords(f.name))]));
       return { version: file.version, byId: new Map(file.foods.map((f) => [f.id, f])), idByName, words };
     })();
-    foodLists.set(env.ASSETS, loaded);
-    loaded.catch(() => foodLists.delete(env.ASSETS));
+    foodLists.set(env.readData, loaded);
+    loaded.catch(() => foodLists.delete(env.readData));
   }
   return loaded;
 }
 
-// A missing shard, a non-200 or a reply that is not JSON all mean "not in our file".
+// A missing shard or one that is not JSON both mean "not in our file".
 async function staticRow(env: Env, code: string): Promise<ProductRow | null> {
   try {
-    const res = await env.ASSETS.fetch(`https://assets.local/data/products/${shardOf(code)}.json`);
-    if (!res.ok) return null;
-    const row = ((await res.json()) as Record<string, unknown>)[code];
+    const text = await env.readData(`products/${shardOf(code)}.json`);
+    if (text === null) return null;
+    const row = (JSON.parse(text) as Record<string, unknown>)[code];
     return Array.isArray(row) && typeof row[0] === 'string' ? (row as ProductRow) : null;
   } catch {
     return null;
@@ -126,24 +127,21 @@ async function fetchFromOpenFoodFacts(env: Env, code: string): Promise<ProductRo
 }
 
 async function readCache(env: Env, foods: FoodList, key: string): Promise<Match | null> {
-  let row: { food_id: string | null; closest: number } | null;
+  let match: Match;
   try {
-    row = await env.DB.prepare('SELECT food_id, closest FROM matches WHERE key = ?1')
-      .bind(key)
-      .first<{ food_id: string | null; closest: number }>();
+    const text = await env.store.get(`match:${key}`);
+    if (text === null) return null;
+    match = JSON.parse(text) as Match;
   } catch {
     return null; // A database that cannot be read is a cache miss.
   }
-  if (!row) return null;
-  if (row.food_id !== null && !foods.byId.has(row.food_id)) return null;
-  return { foodId: row.food_id, closest: row.closest === 1 };
+  if (match.foodId !== null && !foods.byId.has(match.foodId)) return null;
+  return { foodId: match.foodId, closest: match.closest };
 }
 
 async function writeCache(env: Env, key: string, match: Match): Promise<void> {
   try {
-    await env.DB.prepare('INSERT OR REPLACE INTO matches(key, food_id, closest, created_at) VALUES (?1, ?2, ?3, ?4)')
-      .bind(key, match.foodId, match.closest ? 1 : 0, new Date().toISOString().slice(0, 10))
-      .run();
+    await env.store.set(`match:${key}`, JSON.stringify({ foodId: match.foodId, closest: match.closest }));
   } catch {
     // A missed cache write only costs a repeat call.
   }

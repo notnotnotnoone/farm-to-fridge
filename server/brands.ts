@@ -1,5 +1,6 @@
 import type { Brand } from '../shared/brandCheck.ts';
 import { toId } from '../shared/names.ts';
+import type { Env } from './env.ts';
 import { ApiError } from './limits.ts';
 
 export type BrandReply = { status: 'found'; verified: boolean; brand: Brand } | { status: 'unknown' };
@@ -10,16 +11,16 @@ type Tables = { checked: Map<string, Brand>; guessed: Map<string, Guess> };
 const MAX_NAME_LENGTH = 80;
 
 // The two files are the only sources: a brand in neither is "unknown", with no outside request.
-const tables = new WeakMap<Fetcher, Promise<Tables>>();
+const tables = new WeakMap<Env['readData'], Promise<Tables>>();
 
 async function readBrandFile<T>(env: Env, file: string): Promise<T[]> {
-  const res = await env.ASSETS.fetch(`https://assets.local/data/${file}`);
-  if (!res.ok) throw new ApiError(503, 'lookup-unavailable');
-  return ((await res.json()) as { brands: T[] }).brands;
+  const text = await env.readData(file);
+  if (text === null) throw new ApiError(503, 'lookup-unavailable');
+  return (JSON.parse(text) as { brands: T[] }).brands;
 }
 
 function loadBrands(env: Env): Promise<Tables> {
-  let loaded = tables.get(env.ASSETS);
+  let loaded = tables.get(env.readData);
   if (!loaded) {
     loaded = (async () => {
       const checked = new Map<string, Brand>();
@@ -29,8 +30,8 @@ function loadBrands(env: Env): Promise<Tables> {
       const guesses = await readBrandFile<Guess>(env, 'brand-owners-unverified.json');
       return { checked, guessed: new Map(guesses.map((g) => [toId(g.name), g])) };
     })();
-    tables.set(env.ASSETS, loaded);
-    loaded.catch(() => tables.delete(env.ASSETS));
+    tables.set(env.readData, loaded);
+    loaded.catch(() => tables.delete(env.readData));
   }
   return loaded;
 }

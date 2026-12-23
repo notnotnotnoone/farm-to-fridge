@@ -1,7 +1,9 @@
-import { env, exports } from 'cloudflare:workers';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '../../worker/limits.ts';
-import { lookupProduct, matchName, type FoodMatcher } from '../../worker/products.ts';
+import app from '../../server/app.ts';
+import type { Env } from '../../server/env.ts';
+import { refusing, testEnv, testStore } from './helpers.ts';
+import { ApiError } from '../../server/limits.ts';
+import { lookupProduct, matchName, type FoodMatcher } from '../../server/products.ts';
 
 // Codes with valid check digits; IN_STORE starts with 2.
 const CODE = '0057858072352';
@@ -29,37 +31,32 @@ const foods = {
 type Rows = Record<string, unknown[]>;
 
 // A stand-in for the static files, so tests do not need public/data/products.
-function standIn(rows: Rows, shardReply?: () => Response) {
+let db = testStore();
+let env = testEnv();
+function standIn(rows: Rows, shardReply?: () => string | null) {
   const asked: string[] = [];
-  const ASSETS = {
-    fetch: async (input: RequestInfo | URL) => {
-      const url = new URL(input instanceof Request ? input.url : String(input));
-      asked.push(url.pathname);
-      if (url.pathname === '/data/foods.json') return Response.json(foods);
-      const shard = /^\/data\/products\/(\d{3})\.json$/.exec(url.pathname)?.[1];
-      if (shard && shardReply) return shardReply();
-      const inShard = Object.fromEntries(Object.entries(rows).filter(([code]) => code.endsWith(shard ?? 'x')));
-      if (shard && Object.keys(inShard).length) return Response.json(inShard);
-      return new Response('not found', { status: 404 });
-    },
+  const readData = async (path: string) => {
+    asked.push(path);
+    if (path === 'foods.json') return JSON.stringify(foods);
+    const shard = /^products\/(\d{3})\.json$/.exec(path)?.[1];
+    if (shard && shardReply) return shardReply();
+    const inShard = Object.fromEntries(Object.entries(rows).filter(([code]) => code.endsWith(shard ?? 'x')));
+    return shard && Object.keys(inShard).length ? JSON.stringify(inShard) : null;
   };
-  const AI_LIMIT = { limit: async () => ({ success: true }) };
-  return { env: { ...env, ASSETS, AI_LIMIT } as unknown as Env, asked };
+  return { env: testEnv({ store: db.store, readData }), asked };
 }
+const remember = (value: object) => db.store.set(`match:v1:code:${CODE}`, JSON.stringify(value));
 
-const request = (ip = '10.7.0.1') => new Request('http://a/', { headers: { 'CF-Connecting-IP': ip } });
-const limiter = () => {
-  const calls = { n: 0 };
-  return { calls, AI_LIMIT: { limit: async () => ({ success: ++calls.n <= 15 }) } };
-};
+const request = (ip = '10.7.0.1') => new Request('http://a/', { headers: { 'x-real-ip': ip } });
 const jam: FoodMatcher = async () => ({ foodId: 'jam', closest: true });
 
 const offReply = (product: Record<string, unknown> | null) =>
   Response.json(product ? { status: 1, product } : { status: 0 });
 
 const fetchMock = vi.fn<typeof fetch>();
-beforeEach(async () => {
-  await env.DB.exec('DELETE FROM matches');
+beforeEach(() => {
+  db = testStore();
+  env = testEnv({ store: db.store });
   fetchMock.mockReset();
   vi.stubGlobal('fetch', fetchMock);
 });
@@ -98,7 +95,7 @@ describe('lookupProduct with a product in the static file', () => {
 
   it('prefers a cached answer over the matcher', async () => {
     const { env: e } = standIn(rows);
-    await env.DB.prepare("INSERT INTO matches VALUES ('v1:code:' || ?1, 'plain-rice', 0, 'x')").bind(CODE).run();
+    await remember({ foodId: 'plain-rice', closest: false });
     const matcher = vi.fn(jam);
     const reply = await lookupProduct(e, request(), CODE, undefined, matcher);
     expect(reply).toMatchObject({ foodId: 'plain-rice', closest: false });
@@ -107,7 +104,7 @@ describe('lookupProduct with a product in the static file', () => {
 
   it('treats a cached food that is no longer in the list as not cached', async () => {
     const { env: e } = standIn(rows);
-    await env.DB.prepare("INSERT INTO matches VALUES ('v1:code:' || ?1, 'gone-food', 0, 'x')").bind(CODE).run();
+    await remember({ foodId: 'gone-food', closest: false });
     const reply = await lookupProduct(e, request(), CODE, undefined, jam);
     expect(reply).toMatchObject({ foodId: 'jam' });
   });
@@ -124,7 +121,7 @@ describe('lookupProduct with a product in the static file', () => {
       const reply = await lookupProduct(e, request(), CODE, undefined, matcher);
       expect(reply).toEqual({ status: 'no-match', code: CODE, name: 'Hard Bread', brand: 'Purity', reason: 'ai-off' });
     }
-    expect((await env.DB.prepare('SELECT COUNT(*) AS n FROM matches').first<{ n: number }>())!.n).toBe(0);
+    expect(db.matches()).toEqual([]);
   });
 
   it('gives no-match none and caches it when the matcher answers null', async () => {
@@ -139,20 +136,18 @@ describe('lookupProduct with a product in the static file', () => {
     const { env: e } = standIn(rows);
     const reply = await lookupProduct(e, request(), CODE, undefined, async () => ({ foodId: 'made-up', closest: true }));
     expect(reply).toMatchObject({ status: 'no-match', reason: 'ai-off' });
-    expect((await env.DB.prepare('SELECT COUNT(*) AS n FROM matches').first<{ n: number }>())!.n).toBe(0);
+    expect(db.matches()).toEqual([]);
     const fixed = await lookupProduct(e, request(), CODE, undefined, jam);
     expect(fixed).toMatchObject({ status: 'found', foodId: 'jam' });
   });
 
-  it('keeps a cached answer when the database cannot be read, and stores only the day', async () => {
+  it('still answers when the database cannot be read or written', async () => {
     const { env: e } = standIn(rows);
-    const broken = { ...e, DB: { prepare: () => { throw new Error('db down'); } } } as unknown as Env;
+    const down = () => Promise.reject(new Error('db down'));
+    const broken: Env = { ...e, store: { get: down, set: down, incrBy: down } };
     const matcher = vi.fn(jam);
     expect(await lookupProduct(broken, request(), CODE, undefined, matcher)).toMatchObject({ status: 'found', foodId: 'jam' });
     expect(await lookupProduct(broken, request(), CODE, undefined, null)).toMatchObject({ status: 'no-match', reason: 'ai-off' });
-    await lookupProduct(e, request(), CODE, undefined, jam);
-    const row = await env.DB.prepare('SELECT created_at FROM matches').first<{ created_at: string }>();
-    expect(row!.created_at).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });
 
@@ -161,27 +156,24 @@ describe('lookupProduct and the visitor limit', () => {
 
   it('checks once per request even when both Open Food Facts and the matcher run', async () => {
     const { env: e } = standIn({});
-    const lim = limiter();
     fetchMock.mockResolvedValue(offReply({ product_name: 'Hard Bread' }));
-    await lookupProduct({ ...e, AI_LIMIT: lim.AI_LIMIT } as unknown as Env, request(), CODE, undefined, jam);
-    expect(lim.calls.n).toBe(1);
+    await lookupProduct(e, request(), CODE, undefined, jam);
+    expect(db.visits.n).toBe(1);
   });
 
   it('does not use up the limit when the matcher is null or the answer is cached', async () => {
     const { env: e } = standIn(rows);
-    const lim = limiter();
-    const limited = { ...e, AI_LIMIT: lim.AI_LIMIT } as unknown as Env;
-    await lookupProduct(limited, request(), CODE, undefined, null);
-    expect(lim.calls.n).toBe(0);
-    await lookupProduct(limited, request(), CODE, undefined, jam);
-    expect(lim.calls.n).toBe(1);
-    await lookupProduct(limited, request(), CODE, undefined, jam);
-    expect(lim.calls.n).toBe(1);
+    await lookupProduct(e, request(), CODE, undefined, null);
+    expect(db.visits.n).toBe(0);
+    await lookupProduct(e, request(), CODE, undefined, jam);
+    expect(db.visits.n).toBe(1);
+    await lookupProduct(e, request(), CODE, undefined, jam);
+    expect(db.visits.n).toBe(1);
   });
 
   it('answers no-match slow-down with the name, before calling the matcher, but never for a cached lookup', async () => {
     const { env: e } = standIn(rows);
-    const refuse = { ...e, AI_LIMIT: { limit: async () => ({ success: false }) } } as unknown as Env;
+    const refuse = { ...e, store: refusing(e.store) };
     const matcher = vi.fn(jam);
     const reply = await lookupProduct(refuse, request(), CODE, undefined, matcher);
     expect(reply).toEqual({ status: 'no-match', code: CODE, name: 'Hard Bread', brand: null, reason: 'slow-down' });
@@ -192,7 +184,7 @@ describe('lookupProduct and the visitor limit', () => {
 
   it('still answers 429 slow-down when the product needs Open Food Facts', async () => {
     const { env: e } = standIn({});
-    const refuse = { ...e, AI_LIMIT: { limit: async () => ({ success: false }) } } as unknown as Env;
+    const refuse = { ...e, store: refusing(e.store) };
     const err = await lookupProduct(refuse, request(), CODE, undefined, jam).catch((x) => x);
     expect(err).toMatchObject({ status: 429, code: 'slow-down' });
     expect(fetchMock).not.toHaveBeenCalled();
@@ -238,9 +230,9 @@ describe('lookupProduct and Open Food Facts', () => {
 
   it('carries on to Open Food Facts when a shard is missing, not 200, or not JSON', async () => {
     for (const shardReply of [
-      () => new Response('nope', { status: 404 }),
-      () => new Response('oops', { status: 500 }),
-      () => new Response('<html>app</html>', { status: 200, headers: { 'Content-Type': 'text/html' } }),
+      () => null,
+      () => 'oops',
+      () => '<html>app</html>',
     ]) {
       const { env: e } = standIn({}, shardReply);
       fetchMock.mockReset();
@@ -274,7 +266,7 @@ describe('lookupProduct and Open Food Facts', () => {
       const err = await lookupProduct(e, request(), CODE, undefined, jam).catch((x) => x);
       expect(err).toMatchObject({ status: 503, code: 'lookup-unavailable' });
     }
-    expect((await env.DB.prepare('SELECT COUNT(*) AS n FROM matches').first<{ n: number }>())!.n).toBe(0);
+    expect(db.matches()).toEqual([]);
   });
 
   it('follows a redirect within openfoodfacts.org but not off it', async () => {
@@ -307,7 +299,7 @@ describe('lookupProduct codes', () => {
 
 describe('lookupProduct with a scanned name that is also a food name', () => {
   const ask = async (name: string, category: string | null, matcher: FoodMatcher | null, clear = true) => {
-    if (clear) await env.DB.exec('DELETE FROM matches');
+    if (clear) db.map.clear();
     return lookupProduct(standIn({ [CODE]: [name, null, null, null, category] }).env, request(), CODE, undefined, matcher);
   };
 
@@ -343,7 +335,7 @@ describe('lookupProduct with a scanned name that is also a food name', () => {
   });
 
   it('uses a cached answer before the exact name when there is no category or the category disagrees', async () => {
-    await env.DB.prepare("INSERT INTO matches VALUES ('v1:code:' || ?1, 'plain-rice', 0, 'x')").bind(CODE).run();
+    await remember({ foodId: 'plain-rice', closest: false });
     expect(await ask('Butter', null, null, false)).toMatchObject({ foodId: 'plain-rice', closest: false });
     expect(await ask('Butter', 'margarines', null, false)).toMatchObject({ foodId: 'plain-rice', closest: false });
   });
@@ -398,8 +390,7 @@ describe('matchName', () => {
     expect(await matchName(e, request(), '  Bakeapple JAM ', matcher)).toEqual({ foodId: 'jam', closest: true });
     await matchName(e, request(), 'bakeapple   jam', matcher);
     expect(matcher).toHaveBeenCalledTimes(1);
-    const key = (await env.DB.prepare('SELECT key FROM matches').first<{ key: string }>())!.key;
-    expect(key).toBe('v1:name:bakeapple jam');
+    expect(db.matches()).toEqual(['match:v1:name:bakeapple jam']);
   });
 
   it('returns an exact food name without the matcher, even when the matcher is null', async () => {
@@ -409,11 +400,9 @@ describe('matchName', () => {
 
   it('gives 503 ai-off for an uncached name when the matcher is null or fails, without using the visitor limit', async () => {
     const { env: e } = standIn({});
-    const lim = limiter();
-    const limited = { ...e, AI_LIMIT: lim.AI_LIMIT } as unknown as Env;
-    const err = await matchName(limited, request(), 'something else', null).catch((x) => x);
+    const err = await matchName(e, request(), 'something else', null).catch((x) => x);
     expect(err).toMatchObject({ status: 503, code: 'ai-off' });
-    expect(lim.calls.n).toBe(0);
+    expect(db.visits.n).toBe(0);
     const failing = await matchName(e, request(), 'something else', async () => {
       throw new Error('boom');
     }).catch((x) => x);
@@ -426,7 +415,7 @@ describe('matchName', () => {
     expect(await matchName(e, request(), 'mystery', matcher)).toEqual({ foodId: null, closest: false });
     await matchName(e, request(), 'mystery', matcher);
     expect(matcher).toHaveBeenCalledTimes(1);
-    await env.DB.prepare("INSERT INTO matches VALUES ('v1:name:old', 'gone-food', 0, 'x')").run();
+    await db.store.set('match:v1:name:old', JSON.stringify({ foodId: 'gone-food', closest: false }));
     expect(await matchName(e, request(), 'old', jam)).toEqual({ foodId: 'jam', closest: true });
   });
 });
@@ -434,7 +423,8 @@ describe('matchName', () => {
 describe('matchName and the database', () => {
   it('treats a database error on read as a cache miss', async () => {
     const { env: e } = standIn({});
-    const broken = { ...e, DB: { prepare: () => { throw new Error('db down'); } } } as unknown as Env;
+    const down = () => Promise.reject(new Error('db down'));
+    const broken: Env = { ...e, store: { get: down, set: down, incrBy: down } };
     expect(await matchName(broken, request(), 'something', jam)).toEqual({ foodId: 'jam', closest: true });
     const err = await matchName(broken, request(), 'something', null).catch((x) => x);
     expect(err).toMatchObject({ status: 503, code: 'ai-off' });
@@ -444,34 +434,38 @@ describe('matchName and the database', () => {
     const { env: e } = standIn({});
     const err = await matchName(e, request(), 'something', async () => ({ foodId: 'made-up', closest: true })).catch((x) => x);
     expect(err).toMatchObject({ status: 503, code: 'ai-off' });
-    expect((await env.DB.prepare('SELECT COUNT(*) AS n FROM matches').first<{ n: number }>())!.n).toBe(0);
+    expect(db.matches()).toEqual([]);
   });
 });
 
 describe('routes', () => {
-  const get = (path: string) => exports.default.fetch(`http://a${path}`);
-  const post = (body: BodyInit) => exports.default.fetch('http://a/api/match', { method: 'POST', body });
+  const call = (path: string, body: string) => app.request(path, { method: 'POST', body }, env);
+  const product = (code: string, format?: string) => call('/api/product', JSON.stringify({ code, format }));
+  const post = (body: string) => call('/api/match', body);
 
   it('answers a bad barcode and an unknown format with 400 bad-barcode', async () => {
-    for (const path of ['/api/product/123', `/api/product/${CODE}?format=nope`]) {
-      const res = await get(path);
+    for (const res of [await product('123'), await product(CODE, 'nope'), await call('/api/product', 'not json'), await call('/api/product', '{}')]) {
       expect(res.status).toBe(400);
       expect(await res.json()).toEqual({ error: 'bad-barcode' });
     }
   });
 
+  it('no longer takes a barcode in the address, which hosting logs would record', async () => {
+    const res = await app.request(`/api/product/${CODE}`, {}, env);
+    expect(res.status).toBe(404);
+  });
+
   it('answers an in-store code', async () => {
-    const res = await get(`/api/product/${IN_STORE}`);
+    const res = await product(IN_STORE);
     expect(await res.json()).toEqual({ status: 'in-store', code: IN_STORE });
   });
 
   it('shows the product name with ai-off when the matcher is off, and 503 when Open Food Facts is down', async () => {
-    // Built inside the call: a body made outside the request cannot be read by the Worker.
     fetchMock.mockImplementationOnce(async () => offReply({ product_name: 'Hard Bread' }));
-    const res = await get(`/api/product/${ABSENT}?format=ean_13`);
+    const res = await product(ABSENT, 'ean_13');
     expect(await res.json()).toMatchObject({ status: 'no-match', name: 'Hard Bread', reason: 'ai-off' });
     fetchMock.mockImplementationOnce(async () => new Response('down', { status: 503 }));
-    const down = await get(`/api/product/${ABSENT}`);
+    const down = await product(ABSENT);
     expect(down.status).toBe(503);
     expect(await down.json()).toEqual({ error: 'lookup-unavailable' });
   });

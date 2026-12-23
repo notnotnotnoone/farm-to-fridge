@@ -1,6 +1,6 @@
 # Farm to Fridge
 
-Farm to Fridge shows the greenhouse gas emissions of a grocery basket. This repo has the backend: the emissions maths, the food and product data, and a small Cloudflare Worker. The screens are not built yet.
+Farm to Fridge shows the greenhouse gas emissions of a grocery basket. This repo has the backend: the emissions maths, the food and product data, and a small API for Vercel. The screens are not built yet.
 
 The emissions are averages for a kind of food in France. They are not the footprint of one exact brand or product.
 
@@ -20,7 +20,7 @@ The emissions are averages for a kind of food in France. They are not the footpr
 - Live owner guesses for brands in neither file.
 - The screens.
 - The full brand table. It has 5 brands. The 3,000-brand table is its own plan.
-- Deploying. Nothing is deployed. The `database_id` in `wrangler.jsonc` is a placeholder.
+- A production deploy. It needs the Upstash Redis add-on; without it the API refuses to start in production.
 - Products that are not in the local file are looked up live on Open Food Facts. The unit tests cover this with a stand-in for Open Food Facts. The smoke test does not use it.
 
 ## Setup
@@ -33,19 +33,13 @@ You need Node 22.18 or newer (tested on 22.19.0).
    npm ci
    ```
 
-2. Create the local database tables:
+2. Start the API. It listens on http://127.0.0.1:8787. Without Redis variables it keeps the cache and counters in memory.
 
    ```
-   npx wrangler d1 migrations apply DB --local
+   npm run dev:api
    ```
 
-3. Start the server. It listens on http://127.0.0.1:8787.
-
-   ```
-   npm run dev
-   ```
-
-4. In a second terminal, check the running server:
+3. In a second terminal, check the running server:
 
    ```
    node scripts/smoke.ts
@@ -57,26 +51,23 @@ You need Node 22.18 or newer (tested on 22.19.0).
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Start the local server |
-| `npx wrangler d1 migrations apply DB --local` | Create the local database tables |
+| `npm run dev:api` | Start the local API |
 | `node scripts/smoke.ts` | Check a running server |
 | `npm test` | Run the tests |
 | `npm run types` | Check the types |
 
-Everything runs locally. Wrangler is used in local mode only.
-
 ## Daily spending cap
 
-`DAILY_CAP_USD` in `wrangler.jsonc`, under `vars`, is the cap for AI calls in US dollars per UTC day. It is `"2"` now. To change it, edit the value and restart `npm run dev`. When the cap is reached, AI calls stop until the next UTC day.
+`DAILY_CAP_USD` is the cap for AI calls in US dollars per UTC day. It is `2` unless the environment variable sets it. When the cap is reached, AI calls stop until the next UTC day.
 
 AI is off, so nothing spends yet.
 
-Each visitor may make 15 paid-call requests a minute. The limit also covers live Open Food Facts lookups. It is set in `wrangler.jsonc` under `ratelimits`.
+Each visitor may make 15 paid-call requests a minute. The limit also covers live Open Food Facts lookups.
 
 ## Routes
 
 - `GET /api/health`
-- `GET /api/product/:code` with an optional `?format=` of `ean_13`, `ean_8`, `upc_a` or `upc_e`. A visitor over the limit gets `no-match` with reason `slow-down` for a product in the local file, and 429 for one that needs Open Food Facts.
+- `POST /api/product` with JSON `{ "code": "...", "format": "..." }`. `format` is optional: `ean_13`, `ean_8`, `upc_a` or `upc_e`. The barcode is in the body so hosting logs do not record it. A visitor over the limit gets `no-match` with reason `slow-down` for a product in the local file, and 429 for one that needs Open Food Facts.
 - `POST /api/match` with JSON `{ "name": "..." }`
 - `GET /api/brand?name=...`
 
@@ -89,7 +80,7 @@ The files the app reads are in `public/data/`:
 - `brands.json` and `company-ratings.json`: copied from `data/`.
 - `brand-owners-unverified.json`: owners from AI memory, not fact-checked. Also kept in `data/`.
 
-`storage.json` and `swap-groups.json` are only in `data/` for now. The Worker does not serve them.
+`storage.json` and `swap-groups.json` are only in `data/` for now. The API does not serve them.
 
 The source files are in `data/`. Its own `README.md` lists the sources and the foods left out.
 
