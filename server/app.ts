@@ -3,6 +3,7 @@ import { z } from 'zod';
 import type { Env } from './env.ts';
 import { ApiError } from './limits.ts';
 import { lookupBrand } from './brands.ts';
+import { foodMatcher } from './matcher.ts';
 import { isBarcodeFormat, lookupProduct, matchName } from './products.ts';
 
 const app = new Hono<{ Bindings: Env }>();
@@ -17,7 +18,7 @@ app.post('/api/product', async (c) => {
   if (!body.success) throw new ApiError(400, 'bad-barcode');
   const { code, format } = body.data;
   if (format !== undefined && !isBarcodeFormat(format)) throw new ApiError(400, 'bad-barcode');
-  return c.json(await lookupProduct(c.env, c.req.raw, code, format, null));
+  return c.json(await lookupProduct(c.env, c.req.raw, code, format, foodMatcher(c.env)));
 });
 
 app.get('/api/brand', async (c) => c.json(await lookupBrand(c.env, c.req.query('name'))));
@@ -27,7 +28,7 @@ const matchBody = z.object({ name: z.string().min(1).max(120) });
 app.post('/api/match', async (c) => {
   const body = matchBody.safeParse(await c.req.json().catch(() => null));
   if (!body.success || !body.data.name.trim()) throw new ApiError(400, 'bad-request');
-  return c.json(await matchName(c.env, c.req.raw, body.data.name, null));
+  return c.json(await matchName(c.env, c.req.raw, body.data.name, foodMatcher(c.env)));
 });
 
 app.notFound((c) => c.json({ error: 'not-found' }, 404));
