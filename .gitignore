@@ -1,0 +1,8 @@
+node_modules
+.dev.vars
+.env
+.wrangler
+.superpowers
+.impeccable
+public/data/products
+*.log
