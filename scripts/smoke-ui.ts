@@ -13,7 +13,7 @@ const context = await chromium.launchPersistentContext('C:\\Users\\Linqi\\Chrome
 const errors: string[] = [];
 try {
   const page = await context.newPage();
-  // The 503 from a receipt with AI off is expected.
+  // The faked 503 from the first receipt is expected.
   page.on('console', (m) => void (m.type() === 'error' && !m.text().includes('503') && errors.push(m.text())));
   page.on('pageerror', (e) => void errors.push(e.message));
   await page.goto(base);
@@ -49,6 +49,7 @@ try {
 
   await page.goto(base + '/#receipt');
   const png = Buffer.from((await page.evaluate("(() => { const c = document.createElement('canvas'); c.width = 40; c.height = 60; c.getContext('2d').fillRect(5, 5, 20, 2); return c.toDataURL('image/png') })()") as string).split(',')[1]!, 'base64');
+  await page.route('**/api/receipt', (route) => route.fulfill({ status: 503, json: { error: 'ai-off' } }));
   await page.setInputFiles('input[type=file]', { name: 'r.png', mimeType: 'image/png', buffer: png });
   await see(/isn't available right now/);
   const line = { brand: null, closest: false, unsure: false, price: 3, gramsFrom: 'receipt', grams: 600 };
