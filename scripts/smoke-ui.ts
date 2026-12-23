@@ -13,7 +13,8 @@ const context = await chromium.launchPersistentContext('C:\\Users\\Linqi\\Chrome
 const errors: string[] = [];
 try {
   const page = await context.newPage();
-  page.on('console', (m) => void (m.type() === 'error' && errors.push(m.text())));
+  // The 503 from a receipt with AI off is expected.
+  page.on('console', (m) => void (m.type() === 'error' && !m.text().includes('503') && errors.push(m.text())));
   page.on('pageerror', (e) => void errors.push(e.message));
   await page.goto(base);
   await page.evaluate('localStorage.clear()');
@@ -45,6 +46,23 @@ try {
   await page.getByRole('heading', { name: row[0] }).waitFor({ timeout: 5000 });
   await page.getByRole('button', { name: 'Scan with the camera' }).click();
   await see('No camera. Type the number under the bars, or search below.');
+
+  await page.goto(base + '/#receipt');
+  const png = Buffer.from((await page.evaluate("(() => { const c = document.createElement('canvas'); c.width = 40; c.height = 60; c.getContext('2d').fillRect(5, 5, 20, 2); return c.toDataURL('image/png') })()") as string).split(',')[1]!, 'base64');
+  await page.setInputFiles('input[type=file]', { name: 'r.png', mimeType: 'image/png', buffer: png });
+  await see(/isn't available right now/);
+  const line = { brand: null, closest: false, unsure: false, price: 3, gramsFrom: 'receipt', grams: 600 };
+  await page.route('**/api/receipt', (route) => route.fulfill({ json: { lines: [
+    { ...line, raw: 'GALA APPLES', name: 'Apples', foodId: 'apples' },
+    { ...line, raw: 'ORG CRRTS', name: 'Organic carrots', foodId: null, unsure: true },
+  ] } }));
+  await page.setInputFiles('input[type=file]', { name: 'r.png', mimeType: 'image/png', buffer: png });
+  await see('Which food is this?');
+  await page.getByRole('button', { name: 'carrots', exact: true }).click();
+  if (shot) await page.screenshot({ path: shot.replace('.png', '-receipt.png') });
+  await page.getByRole('button', { name: /^Add \d/ }).click();
+  await see(/foods, biggest first/);
+  await page.unroute('**/api/receipt');
 
   if (shot) await page.screenshot({ path: shot, fullPage: true });
 } finally {

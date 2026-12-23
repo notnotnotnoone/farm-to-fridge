@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { FridgeItem } from '../../shared/fridge.ts';
+import { mergeReceipt, type ReceiptLine } from '../../shared/receipt.ts';
 import type { BasketItem } from '../../shared/types.ts';
 import { FOOD_BY_ID } from './data.ts';
 
@@ -55,6 +56,20 @@ export const removeItem = (state: State, key: string): State => ({
   ...state,
   basket: state.basket.filter((i) => i.key !== key),
 });
+
+// Scanned items stand for their receipt lines, and take the price printed there.
+export function addReceipt(state: State, lines: ReceiptLine[]): State {
+  const { added, already } = mergeReceipt(state.basket, lines);
+  const basket = [...state.basket];
+  for (const line of already) {
+    const at = basket.findIndex((i) => i.foodId === line.foodId && i.price == null);
+    if (at >= 0) basket[at] = { ...basket[at]!, price: line.price };
+  }
+  for (const { name, brand, foodId, grams, gramsFrom, price } of added) {
+    basket.push({ key: newKey(), foodId, name, brand, grams, gramsFrom, local: false, price });
+  }
+  return { ...state, basket };
+}
 
 const SAMPLE: [foodId: string, grams: number][] = [
   ['peanut-butter', 1000], ['chocolate-hazelnut-spread', 400], ['chicken-breast', 500], ['cheddar', 400],

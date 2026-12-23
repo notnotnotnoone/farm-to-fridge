@@ -22,6 +22,7 @@ export interface BasketItem {
   grams: number;
   gramsFrom: 'receipt' | 'listing' | 'typical' | 'user';
   local: boolean;
+  price?: number | null;
 }
 
 export interface Footprint {

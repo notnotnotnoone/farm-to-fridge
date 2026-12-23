@@ -65,6 +65,7 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
             ) : (
               <button className="btn go full" onClick={() => { store.set(loadSample); go('basket'); }}>Try a sample basket</button>
             )}
+            <button className="btn full" onClick={() => go('receipt')}>Add a receipt</button>
           </div>
         </section>
         <ScanPanel store={store} go={go} onPick={pick} />

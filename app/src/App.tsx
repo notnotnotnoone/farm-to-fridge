@@ -6,6 +6,7 @@ import { About } from './screens/About.tsx';
 import { Add } from './screens/Add.tsx';
 import { Basket } from './screens/Basket.tsx';
 import { Item } from './screens/Item.tsx';
+import { Receipt } from './screens/Receipt.tsx';
 import { useStore } from './store.ts';
 
 const HAS_TABS: Screen[] = ['add', 'basket', 'fridge', 'owners'];
@@ -26,6 +27,7 @@ export default function App() {
           {route.screen === 'basket' ? <Basket store={store} go={go} />
             : route.screen === 'item' ? <Item store={store} go={go} back={back} id={route.id} />
             : route.screen === 'about' ? <About back={back} />
+            : route.screen === 'receipt' ? <Receipt store={store} go={go} back={back} />
             : <Add store={store} go={go} />}
         </main>
       </div>
