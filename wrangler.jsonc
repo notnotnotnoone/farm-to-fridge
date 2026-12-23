@@ -1,0 +1,26 @@
+{
+  "name": "farm-to-fridge",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "farm-to-fridge",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ratelimits": [
+    { "name": "AI_LIMIT", "namespace_id": "1001", "simple": { "limit": 15, "period": 60 } }
+  ],
+  "vars": {
+    "DAILY_CAP_USD": "2",
+    "OFF_USER_AGENT": "grocery-emissions-app/0.1"
+  }
+}

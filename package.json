@@ -3,13 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "npm run test:node",
+    "test": "npm run test:node && npm run test:worker",
     "test:node": "vitest run --config vitest.node.config.ts",
     "test:worker": "vitest run",
-    "types": "tsc",
+    "types": "tsc && tsc -p tsconfig.worker.json",
     "data:foods": "node scripts/build-foods.ts",
     "data:products": "node scripts/build-products.ts",
-    "dev": "wrangler dev"
+    "dev": "wrangler dev",
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
     "hono": "5.0.5",
