@@ -1,4 +1,5 @@
 // Drives the built app in real Chrome. Usage: node scripts/smoke-ui.ts <address> [screenshot.png]
+import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const base = process.argv[2] ?? 'http://127.0.0.1:8787';
@@ -24,6 +25,14 @@ try {
   await see('peanut butter');
   await page.reload();
   await see('9 foods, biggest first');
+
+  await page.getByRole('button', { name: 'Add', exact: true }).first().click();
+  const [code, row] = Object.entries(JSON.parse(readFileSync('public/data/products/000.json', 'utf8')) as Record<string, [string]>)[0]!;
+  await page.getByLabel('Type the barcode').fill(code);
+  await page.getByRole('button', { name: 'Look up' }).click();
+  await page.getByRole('heading', { name: row[0] }).waitFor({ timeout: 5000 });
+  await page.getByRole('button', { name: 'Scan with the camera' }).click();
+  await see('No camera. Type the number under the bars, or search below.');
 
   if (shot) await page.screenshot({ path: shot, fullPage: true });
 } finally {

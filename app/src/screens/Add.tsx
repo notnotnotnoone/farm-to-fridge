@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { basketTotal, footprint, formatKg } from '../../../shared/emissions.ts';
 import type { Food } from '../../../shared/types.ts';
 import { FoodRow } from '../components/FoodRow.tsx';
 import { Icon } from '../components/Icon.tsx';
+import { ScanPanel, type Pending } from '../components/ScanPanel.tsx';
 import { useToast } from '../components/Toast.tsx';
 import { TopBar } from '../components/TopBar.tsx';
 import { FOOD_BY_ID, FOODS } from '../data.ts';
@@ -13,6 +14,8 @@ import { addItem, loadSample, removeItem, type Store } from '../store.ts';
 export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
   const [query, setQuery] = useState('');
   const [local, setLocal] = useState<ReadonlySet<string>>(new Set());
+  const [pending, setPending] = useState<Pending | null>(null);
+  const search = useRef<HTMLInputElement>(null);
   const toast = useToast();
   const { basket } = store.state;
   const total = basketTotal(basket, FOOD_BY_ID);
@@ -21,12 +24,14 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
     let added = '';
     store.set((s) => {
       const next = addItem(s, {
-        foodId: food.id, name: food.name, brand: null, grams: food.typicalGrams, gramsFrom: 'typical', local: local.has(food.id),
+        foodId: food.id, name: pending?.name ?? food.name, brand: pending?.brand ?? null,
+        grams: food.typicalGrams, gramsFrom: 'typical', local: local.has(food.id),
       });
       added = next.basket.at(-1)!.key;
       return next;
     });
-    toast(`${food.name} added`, () => store.set((s) => removeItem(s, added)));
+    setPending(null);
+    toast(`${pending?.name ?? food.name} added`, () => store.set((s) => removeItem(s, added)));
   };
   const flip = (id: string) => {
     const next = new Set(local);
@@ -34,6 +39,12 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
     setLocal(next);
   };
   const results = searchFoods(query, FOODS);
+  // A scanned product we couldn't match: search starts with the last word of its name.
+  const pick = (product: Pending) => {
+    setPending(product);
+    setQuery(product.name.split(/\s+/).at(-1) ?? '');
+    search.current?.focus();
+  };
 
   return (
     <>
@@ -56,11 +67,13 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
             )}
           </div>
         </section>
+        <ScanPanel store={store} go={go} onPick={pick} />
         <section>
           <h2>Search for a food</h2>
+          {pending && <p className="notice">Which food is {pending.name}?</p>}
           <label className="find">
             <Icon name="find" />
-            <input type="search" placeholder="Bananas, eggs, cheese" aria-label="Search foods" autoComplete="off"
+            <input ref={search} type="search" placeholder="Bananas, eggs, cheese" aria-label="Search foods" autoComplete="off"
               value={query} onChange={(e) => setQuery(e.target.value)} />
           </label>
           <div className="list">
