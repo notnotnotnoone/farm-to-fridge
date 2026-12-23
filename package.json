@@ -9,6 +9,7 @@
     "types": "tsc && tsc -p tsconfig.worker.json",
     "data:foods": "node scripts/build-foods.ts",
     "data:products": "node scripts/build-products.ts",
+    "data:brands": "node scripts/check-brands.ts",
     "dev": "wrangler dev",
     "cf-typegen": "wrangler types"
   },

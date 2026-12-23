@@ -1,0 +1,68 @@
+{
+  "brands": [
+    {
+      "id": "labatt-blue",
+      "name": "Labatt Blue",
+      "aliases": [],
+      "category": "beer",
+      "chain": [
+        { "company": "Labatt", "country": "Canada", "relation": "owned", "percent": null, "sourceUrl": "https://www.chowhound.com/2047915/where-is-labatt-blue-beer-brewed-canada" },
+        { "company": "Ambev", "country": "Brazil", "relation": "owned", "percent": null, "sourceUrl": "https://ri.ambev.com.br/en/overview/history/" },
+        { "company": "AB InBev", "country": "Belgium", "relation": "part-owned", "percent": null, "sourceUrl": "https://ri.ambev.com.br/en/overview/history/" }
+      ],
+      "owners": [
+        { "company": "Interbrew International GmbH", "country": "", "percent": 54.53, "partOf": "AB InBev" },
+        { "company": "Ambrew S.A.R.L.", "country": "", "percent": 8.32, "partOf": "AB InBev" },
+        { "company": "Fundação Zerrenner", "country": "", "percent": 10.4, "partOf": null },
+        { "company": "Stock market", "country": "", "percent": 26.32, "partOf": null }
+      ],
+      "ratingName": null,
+      "checkedOn": "2026-12-22"
+    },
+    {
+      "id": "nutella",
+      "name": "Nutella",
+      "aliases": [],
+      "category": "spread",
+      "chain": [
+        { "company": "Ferrero", "country": "Italy", "relation": "owned", "percent": null, "sourceUrl": "https://www.ferrero.com/int/en/our-brands/nutella" }
+      ],
+      "ratingName": "Ferrero",
+      "checkedOn": "2026-12-22"
+    },
+    {
+      "id": "kit-kat",
+      "name": "Kit Kat",
+      "aliases": ["KitKat"],
+      "category": "chocolate",
+      "chain": [
+        { "company": "Nestlé", "country": "Switzerland", "relation": "owned", "percent": null, "sourceUrl": "https://www.madewithnestle.ca/kit-kat/kit-kat-4-x-45-g" }
+      ],
+      "ratingName": null,
+      "checkedOn": "2026-12-22"
+    },
+    {
+      "id": "kraft-peanut-butter",
+      "name": "Kraft peanut butter",
+      "aliases": [],
+      "category": "spread",
+      "chain": [
+        { "company": "Kraft Heinz", "country": "United States", "relation": "owned", "percent": null, "sourceUrl": "https://kraftheinz.com/en-CA/kraft-peanut-butter" }
+      ],
+      "ratingName": "Kraft Heinz",
+      "checkedOn": "2026-12-22"
+    },
+    {
+      "id": "eggo",
+      "name": "Eggo",
+      "aliases": [],
+      "category": "frozen breakfast",
+      "chain": [
+        { "company": "Kellanova", "country": "United States", "relation": "owned", "percent": null, "sourceUrl": "https://seekingalpha.com/pr/20213555-eggo-unveils-three-new-protein-waffle-and-pancake-flavors-expanding-its-line-with-the-same" },
+        { "company": "Mars", "country": "United States", "relation": "owned", "percent": null, "sourceUrl": "https://www.foodbusinessnews.net/articles/29495-mars-completes-acquisition-of-kellanova" }
+      ],
+      "ratingName": "Mars",
+      "checkedOn": "2026-12-22"
+    }
+  ]
+}

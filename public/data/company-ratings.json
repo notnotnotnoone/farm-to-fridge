@@ -1,0 +1,3476 @@
+{
+ "source": "World Benchmarking Alliance, 2026 Food and Agriculture Benchmark",
+ "url": "https://www.worldbenchmarkingalliance.org/benchmark/food-and-agriculture-benchmark",
+ "licence": "CC BY 4.0",
+ "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+ "copied": "2026-12-22",
+ "outOf": 100,
+ "notScored": [
+  "Aurora Alimentos",
+  "Bright Food Group",
+  "Lingyunhai Sugar Group",
+  "Yonghui Superstores"
+ ],
+ "companies": [
+  {
+   "rank": "1",
+   "company": "Bayer",
+   "total": 61.2,
+   "governance": 75,
+   "sustainable": 41.7,
+   "healthy": 75,
+   "inclusive": 50,
+   "coreSocial": 68.5
+  },
+  {
+   "rank": "2",
+   "company": "BASF",
+   "total": 57,
+   "governance": 58.3,
+   "sustainable": 54.2,
+   "healthy": 62.5,
+   "inclusive": 29,
+   "coreSocial": 66.2
+  },
+  {
+   "rank": "3",
+   "company": "Danone",
+   "total": 53.7,
+   "governance": 50,
+   "sustainable": 50,
+   "healthy": 58.3,
+   "inclusive": 33,
+   "coreSocial": 64.4
+  },
+  {
+   "rank": "4",
+   "company": "Nestle",
+   "total": 53.2,
+   "governance": 66.7,
+   "sustainable": 50,
+   "healthy": 37.5,
+   "inclusive": 57,
+   "coreSocial": 73.2
+  },
+  {
+   "rank": "5",
+   "company": "Unilever",
+   "total": 50.2,
+   "governance": 91.7,
+   "sustainable": 50,
+   "healthy": 29.2,
+   "inclusive": 24,
+   "coreSocial": 74.5
+  },
+  {
+   "rank": "6",
+   "company": "Kerry Group",
+   "total": 45.4,
+   "governance": 91.7,
+   "sustainable": 42.9,
+   "healthy": 33.3,
+   "inclusive": 4,
+   "coreSocial": 64.8
+  },
+  {
+   "rank": "7",
+   "company": "Ajinomoto Group",
+   "total": 43.2,
+   "governance": 75,
+   "sustainable": 57.1,
+   "healthy": 25,
+   "inclusive": 5,
+   "coreSocial": 52.8
+  },
+  {
+   "rank": "8",
+   "company": "Mowi",
+   "total": 42.7,
+   "governance": 83.3,
+   "sustainable": 42.9,
+   "healthy": 29.2,
+   "inclusive": 9,
+   "coreSocial": 59.3
+  },
+  {
+   "rank": "9",
+   "company": "Arla Foods",
+   "total": 42.3,
+   "governance": 66.7,
+   "sustainable": 42.9,
+   "healthy": 33.3,
+   "inclusive": 10,
+   "coreSocial": 58.8
+  },
+  {
+   "rank": "10",
+   "company": "Carlsberg",
+   "total": 41.7,
+   "governance": 91.7,
+   "sustainable": 28.6,
+   "healthy": 30.6,
+   "inclusive": 4,
+   "coreSocial": 71.8
+  },
+  {
+   "rank": "11",
+   "company": "Kellanova",
+   "total": 40.8,
+   "governance": 25,
+   "sustainable": 42.9,
+   "healthy": 40,
+   "inclusive": 19,
+   "coreSocial": 57.9
+  },
+  {
+   "rank": "12",
+   "company": "OCP",
+   "total": 40.6,
+   "governance": 58.3,
+   "sustainable": 45.8,
+   "healthy": 25,
+   "inclusive": 20,
+   "coreSocial": 57.4
+  },
+  {
+   "rank": "13",
+   "company": "Diageo",
+   "total": 40.2,
+   "governance": 58.3,
+   "sustainable": 28.6,
+   "healthy": 38.9,
+   "inclusive": 22,
+   "coreSocial": 59.7
+  },
+  {
+   "rank": "14",
+   "company": "Mondelez International",
+   "total": 38.2,
+   "governance": 41.7,
+   "sustainable": 46.4,
+   "healthy": 25,
+   "inclusive": 23,
+   "coreSocial": 51.4
+  },
+  {
+   "rank": "15",
+   "company": "Yara",
+   "total": 38,
+   "governance": 41.7,
+   "sustainable": 37.5,
+   "healthy": 25,
+   "inclusive": 17,
+   "coreSocial": 66.7
+  },
+  {
+   "rank": "16",
+   "company": "JDE Peet’s",
+   "total": 36.9,
+   "governance": 66.7,
+   "sustainable": 32.1,
+   "healthy": 18.8,
+   "inclusive": 24,
+   "coreSocial": 63
+  },
+  {
+   "rank": "17",
+   "company": "Heineken",
+   "total": 36.5,
+   "governance": 91.7,
+   "sustainable": 21.4,
+   "healthy": 19.4,
+   "inclusive": 22,
+   "coreSocial": 64.4
+  },
+  {
+   "rank": "18",
+   "company": "Nueva Pescanova",
+   "total": 36,
+   "governance": 50,
+   "sustainable": 35.7,
+   "healthy": 41.7,
+   "inclusive": 0,
+   "coreSocial": 38.9
+  },
+  {
+   "rank": "=19",
+   "company": "Givaudan",
+   "total": 35.9,
+   "governance": 58.3,
+   "sustainable": 32.1,
+   "healthy": 16.7,
+   "inclusive": 22,
+   "coreSocial": 66.2
+  },
+  {
+   "rank": "=19",
+   "company": "McCain Foods",
+   "total": 35.9,
+   "governance": 33.3,
+   "sustainable": 42.9,
+   "healthy": 37.5,
+   "inclusive": 19,
+   "coreSocial": 32.9
+  },
+  {
+   "rank": "21",
+   "company": "Greenyard",
+   "total": 35.6,
+   "governance": 33.3,
+   "sustainable": 25,
+   "healthy": 50,
+   "inclusive": 0,
+   "coreSocial": 48.6
+  },
+  {
+   "rank": "22",
+   "company": "dsm-firmenich",
+   "total": 34.3,
+   "governance": 58.3,
+   "sustainable": 25,
+   "healthy": 25,
+   "inclusive": 24,
+   "coreSocial": 55.6
+  },
+  {
+   "rank": "23",
+   "company": "Jeronimo Martins",
+   "total": 34.2,
+   "governance": 66.7,
+   "sustainable": 40.6,
+   "healthy": 20.8,
+   "inclusive": 9,
+   "coreSocial": 40.7
+  },
+  {
+   "rank": "24",
+   "company": "Ahold Delhaize",
+   "total": 34,
+   "governance": 50,
+   "sustainable": 28.1,
+   "healthy": 25,
+   "inclusive": 18,
+   "coreSocial": 56.5
+  },
+  {
+   "rank": "25",
+   "company": "Pernod Ricard",
+   "total": 33.2,
+   "governance": 41.7,
+   "sustainable": 28.6,
+   "healthy": 38.9,
+   "inclusive": 0,
+   "coreSocial": 44
+  },
+  {
+   "rank": "26",
+   "company": "Tesco",
+   "total": 33.1,
+   "governance": 41.7,
+   "sustainable": 21.9,
+   "healthy": 41.7,
+   "inclusive": 5,
+   "coreSocial": 46.8
+  },
+  {
+   "rank": "=27",
+   "company": "Hershey",
+   "total": 33,
+   "governance": 41.7,
+   "sustainable": 28.6,
+   "healthy": 16.7,
+   "inclusive": 48,
+   "coreSocial": 52.3
+  },
+  {
+   "rank": "=27",
+   "company": "Meiji",
+   "total": 33,
+   "governance": 75,
+   "sustainable": 21.4,
+   "healthy": 29.2,
+   "inclusive": 9,
+   "coreSocial": 47.2
+  },
+  {
+   "rank": "29",
+   "company": "Coles Group",
+   "total": 32.8,
+   "governance": 41.7,
+   "sustainable": 12.5,
+   "healthy": 29.2,
+   "inclusive": 28,
+   "coreSocial": 66.7
+  },
+  {
+   "rank": "30",
+   "company": "Olam Group",
+   "total": 32.7,
+   "governance": 50,
+   "sustainable": 25,
+   "healthy": 25,
+   "inclusive": 49,
+   "coreSocial": 38.9
+  },
+  {
+   "rank": "31",
+   "company": "Musim Mas",
+   "total": 32.4,
+   "governance": 83.3,
+   "sustainable": 35.7,
+   "healthy": 16.7,
+   "inclusive": 32,
+   "coreSocial": 25.9
+  },
+  {
+   "rank": "32",
+   "company": "Nomad Foods",
+   "total": 32.3,
+   "governance": 41.7,
+   "sustainable": 43.8,
+   "healthy": 33.3,
+   "inclusive": 0,
+   "coreSocial": 25
+  },
+  {
+   "rank": "33",
+   "company": "Dole",
+   "total": 32.1,
+   "governance": 41.7,
+   "sustainable": 17.9,
+   "healthy": 50,
+   "inclusive": 0,
+   "coreSocial": 38
+  },
+  {
+   "rank": "34",
+   "company": "Sainsbury's",
+   "total": 31.4,
+   "governance": 41.7,
+   "sustainable": 34.4,
+   "healthy": 33.3,
+   "inclusive": 5,
+   "coreSocial": 31.9
+  },
+  {
+   "rank": "35",
+   "company": "KWS",
+   "total": 30,
+   "governance": 58.3,
+   "sustainable": 4.2,
+   "healthy": 50,
+   "inclusive": 5,
+   "coreSocial": 37
+  },
+  {
+   "rank": "36",
+   "company": "General Mills",
+   "total": 29.8,
+   "governance": 41.7,
+   "sustainable": 21.4,
+   "healthy": 29.2,
+   "inclusive": 24,
+   "coreSocial": 40.3
+  },
+  {
+   "rank": "37",
+   "company": "Wm Morrison Supermarkets",
+   "total": 29.7,
+   "governance": 16.7,
+   "sustainable": 31.3,
+   "healthy": 37.5,
+   "inclusive": 9,
+   "coreSocial": 32.4
+  },
+  {
+   "rank": "38",
+   "company": "Fuji Oil Group",
+   "total": 29.6,
+   "governance": 83.3,
+   "sustainable": 25,
+   "healthy": 20,
+   "inclusive": 19,
+   "coreSocial": 29.2
+  },
+  {
+   "rank": "39",
+   "company": "Schwarz Group",
+   "total": 29.5,
+   "governance": 41.7,
+   "sustainable": 25,
+   "healthy": 29.2,
+   "inclusive": 14,
+   "coreSocial": 38.4
+  },
+  {
+   "rank": "40",
+   "company": "Orkla",
+   "total": 29.4,
+   "governance": 50,
+   "sustainable": 18.8,
+   "healthy": 16.7,
+   "inclusive": 8,
+   "coreSocial": 64.8
+  },
+  {
+   "rank": "41",
+   "company": "Wilmar",
+   "total": 29.1,
+   "governance": 50,
+   "sustainable": 21.4,
+   "healthy": 18.8,
+   "inclusive": 20,
+   "coreSocial": 50
+  },
+  {
+   "rank": "42",
+   "company": "Kroger",
+   "total": 29,
+   "governance": 58.3,
+   "sustainable": 21.9,
+   "healthy": 16.7,
+   "inclusive": 9,
+   "coreSocial": 53.7
+  },
+  {
+   "rank": "43",
+   "company": "Cargill",
+   "total": 28.9,
+   "governance": 66.7,
+   "sustainable": 34.4,
+   "healthy": 10,
+   "inclusive": 23,
+   "coreSocial": 33.3
+  },
+  {
+   "rank": "44",
+   "company": "Bonduelle",
+   "total": 27.9,
+   "governance": 33.3,
+   "sustainable": 28.6,
+   "healthy": 33.3,
+   "inclusive": 0,
+   "coreSocial": 30.1
+  },
+  {
+   "rank": "45",
+   "company": "Sodexo",
+   "total": 27.8,
+   "governance": 50,
+   "sustainable": 21.9,
+   "healthy": 20.8,
+   "inclusive": 5,
+   "coreSocial": 47.2
+  },
+  {
+   "rank": "46",
+   "company": "Carrefour",
+   "total": 27.7,
+   "governance": 41.7,
+   "sustainable": 31.3,
+   "healthy": 16.7,
+   "inclusive": 10,
+   "coreSocial": 40.7
+  },
+  {
+   "rank": "47",
+   "company": "IFF",
+   "total": 27.6,
+   "governance": 41.7,
+   "sustainable": 32.1,
+   "healthy": 8.3,
+   "inclusive": 23,
+   "coreSocial": 44.9
+  },
+  {
+   "rank": "48",
+   "company": "Marks & Spencer",
+   "total": 27.5,
+   "governance": 16.7,
+   "sustainable": 18.8,
+   "healthy": 29.2,
+   "inclusive": 9,
+   "coreSocial": 52.8
+  },
+  {
+   "rank": "=49",
+   "company": "Symrise",
+   "total": 27.4,
+   "governance": 41.7,
+   "sustainable": 32.1,
+   "healthy": 15,
+   "inclusive": 33,
+   "coreSocial": 29.2
+  },
+  {
+   "rank": "=49",
+   "company": "SalMar",
+   "total": 27.4,
+   "governance": 50,
+   "sustainable": 37.5,
+   "healthy": 18.8,
+   "inclusive": 0,
+   "coreSocial": 27.8
+  },
+  {
+   "rank": "=51",
+   "company": "Woolworths Group",
+   "total": 27.3,
+   "governance": 33.3,
+   "sustainable": 12.5,
+   "healthy": 29.2,
+   "inclusive": 18,
+   "coreSocial": 48.2
+  },
+  {
+   "rank": "=51",
+   "company": "Lindt & Sprüngli",
+   "total": 27.3,
+   "governance": 50,
+   "sustainable": 35.7,
+   "healthy": 4.2,
+   "inclusive": 14,
+   "coreSocial": 44.4
+  },
+  {
+   "rank": "53",
+   "company": "Campbell's",
+   "total": 27,
+   "governance": 25,
+   "sustainable": 39.3,
+   "healthy": 31.3,
+   "inclusive": 4,
+   "coreSocial": 14.8
+  },
+  {
+   "rank": "54",
+   "company": "Ferrero",
+   "total": 26.7,
+   "governance": 41.7,
+   "sustainable": 25,
+   "healthy": 16.7,
+   "inclusive": 9,
+   "coreSocial": 45.8
+  },
+  {
+   "rank": "55",
+   "company": "Thai Union Group",
+   "total": 26.6,
+   "governance": 41.7,
+   "sustainable": 21.4,
+   "healthy": 12.5,
+   "inclusive": 18,
+   "coreSocial": 52.3
+  },
+  {
+   "rank": "56",
+   "company": "Grupo Bimbo",
+   "total": 26.3,
+   "governance": 33.3,
+   "sustainable": 25,
+   "healthy": 37.5,
+   "inclusive": 4,
+   "coreSocial": 19
+  },
+  {
+   "rank": "=57",
+   "company": "FrieslandCampina",
+   "total": 26,
+   "governance": 66.7,
+   "sustainable": 21.4,
+   "healthy": 8.3,
+   "inclusive": 4,
+   "coreSocial": 50
+  },
+  {
+   "rank": "=57",
+   "company": "Nissui",
+   "total": 26,
+   "governance": 91.7,
+   "sustainable": 6.3,
+   "healthy": 20.8,
+   "inclusive": 0,
+   "coreSocial": 43.5
+  },
+  {
+   "rank": "59",
+   "company": "Barry Callebaut",
+   "total": 25.9,
+   "governance": 41.7,
+   "sustainable": 21.4,
+   "healthy": 0,
+   "inclusive": 51,
+   "coreSocial": 50.9
+  },
+  {
+   "rank": "60",
+   "company": "Zespri",
+   "total": 25.8,
+   "governance": 25,
+   "sustainable": 7.1,
+   "healthy": 58.3,
+   "inclusive": 0,
+   "coreSocial": 18.5
+  },
+  {
+   "rank": "61",
+   "company": "Fonterra",
+   "total": 25.7,
+   "governance": 58.3,
+   "sustainable": 32.1,
+   "healthy": 12.5,
+   "inclusive": 5,
+   "coreSocial": 30.1
+  },
+  {
+   "rank": "62",
+   "company": "Danish Crown",
+   "total": 25.4,
+   "governance": 41.7,
+   "sustainable": 17.9,
+   "healthy": 16.7,
+   "inclusive": 8,
+   "coreSocial": 50.5
+  },
+  {
+   "rank": "63",
+   "company": "Keurig Dr Pepper",
+   "total": 25.2,
+   "governance": 25,
+   "sustainable": 39.3,
+   "healthy": 12.5,
+   "inclusive": 34,
+   "coreSocial": 19
+  },
+  {
+   "rank": "64",
+   "company": "ADM",
+   "total": 25,
+   "governance": 50,
+   "sustainable": 39.3,
+   "healthy": 0,
+   "inclusive": 5,
+   "coreSocial": 38.4
+  },
+  {
+   "rank": "65",
+   "company": "Minerva",
+   "total": 24.9,
+   "governance": 41.7,
+   "sustainable": 21.4,
+   "healthy": 29.2,
+   "inclusive": 5,
+   "coreSocial": 25.5
+  },
+  {
+   "rank": "66",
+   "company": "Compass Group",
+   "total": 24.8,
+   "governance": 33.3,
+   "sustainable": 28.1,
+   "healthy": 16.7,
+   "inclusive": 5,
+   "coreSocial": 37.5
+  },
+  {
+   "rank": "67",
+   "company": "PepsiCo",
+   "total": 24.6,
+   "governance": 16.7,
+   "sustainable": 21.4,
+   "healthy": 25,
+   "inclusive": 37,
+   "coreSocial": 26.4
+  },
+  {
+   "rank": "68",
+   "company": "Kirin Holdings",
+   "total": 24.4,
+   "governance": 41.7,
+   "sustainable": 25,
+   "healthy": 8.3,
+   "inclusive": 10,
+   "coreSocial": 46.3
+  },
+  {
+   "rank": "69",
+   "company": "Suntory",
+   "total": 24.1,
+   "governance": 58.3,
+   "sustainable": 10.7,
+   "healthy": 6.3,
+   "inclusive": 47,
+   "coreSocial": 42.6
+  },
+  {
+   "rank": "70",
+   "company": "Mitr Phol Group",
+   "total": 23.8,
+   "governance": 41.7,
+   "sustainable": 25,
+   "healthy": 16.7,
+   "inclusive": 0,
+   "coreSocial": 35.7
+  },
+  {
+   "rank": "71",
+   "company": "Kesko",
+   "total": 23.5,
+   "governance": 41.7,
+   "sustainable": 21.9,
+   "healthy": 8.3,
+   "inclusive": 9,
+   "coreSocial": 46.8
+  },
+  {
+   "rank": "72",
+   "company": "FMC",
+   "total": 23,
+   "governance": 58.3,
+   "sustainable": 41.7,
+   "healthy": 0,
+   "inclusive": 5,
+   "coreSocial": 20.8
+  },
+  {
+   "rank": "73",
+   "company": "ICL",
+   "total": 22.8,
+   "governance": 41.7,
+   "sustainable": 20.8,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 43.1
+  },
+  {
+   "rank": "74",
+   "company": "Elior Group",
+   "total": 22.6,
+   "governance": 58.3,
+   "sustainable": 15.6,
+   "healthy": 29.2,
+   "inclusive": 0,
+   "coreSocial": 16.7
+  },
+  {
+   "rank": "75",
+   "company": "CPF",
+   "total": 22.2,
+   "governance": 33.3,
+   "sustainable": 25,
+   "healthy": 12.5,
+   "inclusive": 15,
+   "coreSocial": 30.6
+  },
+  {
+   "rank": "=76",
+   "company": "Graincorp",
+   "total": 22.1,
+   "governance": 41.7,
+   "sustainable": 17.9,
+   "healthy": 16.7,
+   "inclusive": 4,
+   "coreSocial": 35.7
+  },
+  {
+   "rank": "=76",
+   "company": "Kraft Heinz",
+   "total": 22.1,
+   "governance": 33.3,
+   "sustainable": 17.9,
+   "healthy": 16.7,
+   "inclusive": 0,
+   "coreSocial": 42.1
+  },
+  {
+   "rank": "78",
+   "company": "ForFarmers",
+   "total": 22,
+   "governance": 41.7,
+   "sustainable": 14.3,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 55.1
+  },
+  {
+   "rank": "=79",
+   "company": "Corteva",
+   "total": 21.9,
+   "governance": 41.7,
+   "sustainable": 12.5,
+   "healthy": 25,
+   "inclusive": 27,
+   "coreSocial": 19
+  },
+  {
+   "rank": "=79",
+   "company": "Seven & I Holdings",
+   "total": 21.9,
+   "governance": 41.7,
+   "sustainable": 15.6,
+   "healthy": 8.3,
+   "inclusive": 13,
+   "coreSocial": 46.3
+  },
+  {
+   "rank": "81",
+   "company": "Umios",
+   "total": 21.7,
+   "governance": 91.7,
+   "sustainable": 15.6,
+   "healthy": 12.5,
+   "inclusive": 9,
+   "coreSocial": 15.7
+  },
+  {
+   "rank": "82",
+   "company": "Aldi Nord",
+   "total": 21.6,
+   "governance": 25,
+   "sustainable": 12.5,
+   "healthy": 33.3,
+   "inclusive": 10,
+   "coreSocial": 21.8
+  },
+  {
+   "rank": "83",
+   "company": "Asahi Group",
+   "total": 21.3,
+   "governance": 50,
+   "sustainable": 14.3,
+   "healthy": 0,
+   "inclusive": 9,
+   "coreSocial": 55.6
+  },
+  {
+   "rank": "=84",
+   "company": "PhosAgro",
+   "total": 21.2,
+   "governance": 33.3,
+   "sustainable": 25,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 32.9
+  },
+  {
+   "rank": "=84",
+   "company": "Mars",
+   "total": 21.2,
+   "governance": 25,
+   "sustainable": 25,
+   "healthy": 8.3,
+   "inclusive": 34,
+   "coreSocial": 26.4
+  },
+  {
+   "rank": "=84",
+   "company": "CF Industries",
+   "total": 21.2,
+   "governance": 66.7,
+   "sustainable": 25,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 35.2
+  },
+  {
+   "rank": "87",
+   "company": "Bolton Group",
+   "total": 21.1,
+   "governance": 50,
+   "sustainable": 12.5,
+   "healthy": 4.2,
+   "inclusive": 13,
+   "coreSocial": 49.1
+  },
+  {
+   "rank": "88",
+   "company": "JM Smucker",
+   "total": 20.9,
+   "governance": 16.7,
+   "sustainable": 14.3,
+   "healthy": 18.8,
+   "inclusive": 19,
+   "coreSocial": 37
+  },
+  {
+   "rank": "89",
+   "company": "Evonik",
+   "total": 20.8,
+   "governance": 50,
+   "sustainable": 14.3,
+   "healthy": 0,
+   "inclusive": 5,
+   "coreSocial": 55.1
+  },
+  {
+   "rank": "90",
+   "company": "Barilla",
+   "total": 20.5,
+   "governance": 66.7,
+   "sustainable": 17.9,
+   "healthy": 18.8,
+   "inclusive": 0,
+   "coreSocial": 14.4
+  },
+  {
+   "rank": "91",
+   "company": "Groupe Casino",
+   "total": 20.3,
+   "governance": 41.7,
+   "sustainable": 12.5,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 49.5
+  },
+  {
+   "rank": "92",
+   "company": "Ebro Foods",
+   "total": 20.1,
+   "governance": 58.3,
+   "sustainable": 7.1,
+   "healthy": 12.5,
+   "inclusive": 5,
+   "coreSocial": 39.4
+  },
+  {
+   "rank": "=93",
+   "company": "Marfrig",
+   "total": 20,
+   "governance": 41.7,
+   "sustainable": 14.3,
+   "healthy": 29.2,
+   "inclusive": 5,
+   "coreSocial": 11.6
+  },
+  {
+   "rank": "=93",
+   "company": "ICA Gruppen",
+   "total": 20,
+   "governance": 25,
+   "sustainable": 21.9,
+   "healthy": 8.3,
+   "inclusive": 5,
+   "coreSocial": 39.8
+  },
+  {
+   "rank": "=95",
+   "company": "China Mengniu Dairy",
+   "total": 19.8,
+   "governance": 41.7,
+   "sustainable": 25,
+   "healthy": 12.5,
+   "inclusive": 5,
+   "coreSocial": 19.4
+  },
+  {
+   "rank": "=95",
+   "company": "BRF",
+   "total": 19.8,
+   "governance": 33.3,
+   "sustainable": 10.7,
+   "healthy": 20.8,
+   "inclusive": 0,
+   "coreSocial": 35.2
+  },
+  {
+   "rank": "=95",
+   "company": "ThaiBev",
+   "total": 19.8,
+   "governance": 50,
+   "sustainable": 18.8,
+   "healthy": 16.7,
+   "inclusive": 0,
+   "coreSocial": 20.8
+  },
+  {
+   "rank": "98",
+   "company": "SSP Group",
+   "total": 19.6,
+   "governance": 41.7,
+   "sustainable": 18.8,
+   "healthy": 16.7,
+   "inclusive": 0,
+   "coreSocial": 24.1
+  },
+  {
+   "rank": "=99",
+   "company": "Roquette",
+   "total": 19.3,
+   "governance": 50,
+   "sustainable": 21.4,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 39.4
+  },
+  {
+   "rank": "=99",
+   "company": "Restaurant Brands International",
+   "total": 19.3,
+   "governance": 58.3,
+   "sustainable": 15.6,
+   "healthy": 16.7,
+   "inclusive": 4,
+   "coreSocial": 16.7
+  },
+  {
+   "rank": "=99",
+   "company": "Nufarm",
+   "total": 19.3,
+   "governance": 50,
+   "sustainable": 12.5,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 33.8
+  },
+  {
+   "rank": "102",
+   "company": "Kewpie Corporation",
+   "total": 19.2,
+   "governance": 50,
+   "sustainable": 17.9,
+   "healthy": 16.7,
+   "inclusive": 0,
+   "coreSocial": 19.4
+  },
+  {
+   "rank": "103",
+   "company": "Bunge",
+   "total": 19,
+   "governance": 33.3,
+   "sustainable": 28.6,
+   "healthy": 8.3,
+   "inclusive": 5,
+   "coreSocial": 20.4
+  },
+  {
+   "rank": "104",
+   "company": "Post Holdings",
+   "total": 18.9,
+   "governance": 25,
+   "sustainable": 14.3,
+   "healthy": 25,
+   "inclusive": 0,
+   "coreSocial": 23.2
+  },
+  {
+   "rank": "=105",
+   "company": "Lotte Wellfood",
+   "total": 18.7,
+   "governance": 41.7,
+   "sustainable": 10.7,
+   "healthy": 25,
+   "inclusive": 0,
+   "coreSocial": 19
+  },
+  {
+   "rank": "=105",
+   "company": "ECOM Agroindustrial",
+   "total": 18.7,
+   "governance": 33.3,
+   "sustainable": 17.9,
+   "healthy": 0,
+   "inclusive": 34,
+   "coreSocial": 32.9
+  },
+  {
+   "rank": "=107",
+   "company": "Nisshin Seifun",
+   "total": 18.6,
+   "governance": 58.3,
+   "sustainable": 7.1,
+   "healthy": 25,
+   "inclusive": 0,
+   "coreSocial": 15.7
+  },
+  {
+   "rank": "=107",
+   "company": "Shoprite Holdings",
+   "total": 18.6,
+   "governance": 41.7,
+   "sustainable": 28.1,
+   "healthy": 4.2,
+   "inclusive": 5,
+   "coreSocial": 21.3
+  },
+  {
+   "rank": "=107",
+   "company": "Nisshin Oillio",
+   "total": 18.6,
+   "governance": 83.3,
+   "sustainable": 14.3,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 17.6
+  },
+  {
+   "rank": "=107",
+   "company": "Lamb Weston",
+   "total": 18.6,
+   "governance": 33.3,
+   "sustainable": 14.3,
+   "healthy": 18.8,
+   "inclusive": 0,
+   "coreSocial": 26.9
+  },
+  {
+   "rank": "111",
+   "company": "Sysco",
+   "total": 18.5,
+   "governance": 33.3,
+   "sustainable": 12.5,
+   "healthy": 8.3,
+   "inclusive": 10,
+   "coreSocial": 39.8
+  },
+  {
+   "rank": "112",
+   "company": "Südzucker",
+   "total": 18.4,
+   "governance": 41.7,
+   "sustainable": 10.7,
+   "healthy": 16.7,
+   "inclusive": 0,
+   "coreSocial": 30.1
+  },
+  {
+   "rank": "=113",
+   "company": "Nichirei",
+   "total": 18.3,
+   "governance": 75,
+   "sustainable": 12.5,
+   "healthy": 8.3,
+   "inclusive": 4,
+   "coreSocial": 20.8
+  },
+  {
+   "rank": "=113",
+   "company": "Parlevliet & Van der Plas",
+   "total": 18.3,
+   "governance": 41.7,
+   "sustainable": 17.9,
+   "healthy": 20,
+   "inclusive": 0,
+   "coreSocial": 13.9
+  },
+  {
+   "rank": "=113",
+   "company": "LDC Groupe",
+   "total": 18.3,
+   "governance": 50,
+   "sustainable": 10.7,
+   "healthy": 20.8,
+   "inclusive": 0,
+   "coreSocial": 19
+  },
+  {
+   "rank": "=113",
+   "company": "Colruyt",
+   "total": 18.3,
+   "governance": 41.7,
+   "sustainable": 15.6,
+   "healthy": 20.8,
+   "inclusive": 0,
+   "coreSocial": 15.7
+  },
+  {
+   "rank": "=117",
+   "company": "Aramark",
+   "total": 18.2,
+   "governance": 25,
+   "sustainable": 18.8,
+   "healthy": 16.7,
+   "inclusive": 4,
+   "coreSocial": 23.6
+  },
+  {
+   "rank": "=117",
+   "company": "McCormick",
+   "total": 18.2,
+   "governance": 33.3,
+   "sustainable": 25,
+   "healthy": 6.3,
+   "inclusive": 10,
+   "coreSocial": 22.2
+  },
+  {
+   "rank": "=117",
+   "company": "Syngenta Group",
+   "total": 18.2,
+   "governance": 75,
+   "sustainable": 12.5,
+   "healthy": 0,
+   "inclusive": 8,
+   "coreSocial": 30.6
+  },
+  {
+   "rank": "=120",
+   "company": "Saputo",
+   "total": 18,
+   "governance": 41.7,
+   "sustainable": 28.6,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 7.4
+  },
+  {
+   "rank": "=120",
+   "company": "Grupo Arcor",
+   "total": 18,
+   "governance": 33.3,
+   "sustainable": 14.3,
+   "healthy": 16.7,
+   "inclusive": 14,
+   "coreSocial": 19.9
+  },
+  {
+   "rank": "=120",
+   "company": "Anheuser-Busch InBev",
+   "total": 18,
+   "governance": 33.3,
+   "sustainable": 10.7,
+   "healthy": 11.1,
+   "inclusive": 18,
+   "coreSocial": 31.5
+  },
+  {
+   "rank": "=120",
+   "company": "Tate & Lyle",
+   "total": 18,
+   "governance": 25,
+   "sustainable": 21.4,
+   "healthy": 8.3,
+   "inclusive": 10,
+   "coreSocial": 27.8
+  },
+  {
+   "rank": "=124",
+   "company": "McDonald's",
+   "total": 17.9,
+   "governance": 16.7,
+   "sustainable": 21.9,
+   "healthy": 4.2,
+   "inclusive": 9,
+   "coreSocial": 37.5
+  },
+  {
+   "rank": "=124",
+   "company": "Cj Cheiljedang",
+   "total": 17.9,
+   "governance": 41.7,
+   "sustainable": 14.3,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 28.2
+  },
+  {
+   "rank": "=126",
+   "company": "Louis Dreyfus",
+   "total": 17.8,
+   "governance": 33.3,
+   "sustainable": 25,
+   "healthy": 0,
+   "inclusive": 24,
+   "coreSocial": 22.7
+  },
+  {
+   "rank": "=126",
+   "company": "Yili",
+   "total": 17.8,
+   "governance": 66.7,
+   "sustainable": 14.3,
+   "healthy": 20.8,
+   "inclusive": 0,
+   "coreSocial": 2.8
+  },
+  {
+   "rank": "=126",
+   "company": "Walmart",
+   "total": 17.8,
+   "governance": 25,
+   "sustainable": 25,
+   "healthy": 4.2,
+   "inclusive": 23,
+   "coreSocial": 21.3
+  },
+  {
+   "rank": "=126",
+   "company": "Mosaic",
+   "total": 17.8,
+   "governance": 41.7,
+   "sustainable": 20.8,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 37
+  },
+  {
+   "rank": "=126",
+   "company": "SD Guthrie",
+   "total": 17.8,
+   "governance": 16.7,
+   "sustainable": 25,
+   "healthy": 8.3,
+   "inclusive": 15,
+   "coreSocial": 23.2
+  },
+  {
+   "rank": "131",
+   "company": "Sumitomo Chemical",
+   "total": 17.5,
+   "governance": 33.3,
+   "sustainable": 16.7,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 27.3
+  },
+  {
+   "rank": "=132",
+   "company": "BioMar",
+   "total": 17.4,
+   "governance": 33.3,
+   "sustainable": 15.6,
+   "healthy": 6.3,
+   "inclusive": 5,
+   "coreSocial": 35.2
+  },
+  {
+   "rank": "=132",
+   "company": "Jollibee",
+   "total": 17.4,
+   "governance": 41.7,
+   "sustainable": 6.3,
+   "healthy": 20.8,
+   "inclusive": 5,
+   "coreSocial": 23.2
+  },
+  {
+   "rank": "=134",
+   "company": "Cencosud",
+   "total": 17.3,
+   "governance": 41.7,
+   "sustainable": 12.5,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 34.3
+  },
+  {
+   "rank": "=134",
+   "company": "Nordzucker",
+   "total": 17.3,
+   "governance": 16.7,
+   "sustainable": 10.7,
+   "healthy": 16.7,
+   "inclusive": 5,
+   "coreSocial": 34.7
+  },
+  {
+   "rank": "=136",
+   "company": "Conagra Brands",
+   "total": 16.9,
+   "governance": 25,
+   "sustainable": 14.3,
+   "healthy": 18.8,
+   "inclusive": 4,
+   "coreSocial": 20.4
+  },
+  {
+   "rank": "=136",
+   "company": "Nutreco",
+   "total": 16.9,
+   "governance": 50,
+   "sustainable": 18.8,
+   "healthy": 0,
+   "inclusive": 10,
+   "coreSocial": 26.4
+  },
+  {
+   "rank": "138",
+   "company": "Grupo Nutresa",
+   "total": 16.8,
+   "governance": 33.3,
+   "sustainable": 14.3,
+   "healthy": 12.5,
+   "inclusive": 10,
+   "coreSocial": 22.2
+  },
+  {
+   "rank": "=139",
+   "company": "Migros",
+   "total": 16.7,
+   "governance": 33.3,
+   "sustainable": 28.1,
+   "healthy": 4.2,
+   "inclusive": 4,
+   "coreSocial": 16.2
+  },
+  {
+   "rank": "=139",
+   "company": "Elo Group",
+   "total": 16.7,
+   "governance": 33.3,
+   "sustainable": 18.8,
+   "healthy": 4.2,
+   "inclusive": 0,
+   "coreSocial": 32.4
+  },
+  {
+   "rank": "141",
+   "company": "Metro AG",
+   "total": 16.6,
+   "governance": 25,
+   "sustainable": 25,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 32.9
+  },
+  {
+   "rank": "=142",
+   "company": "M Dias Branco",
+   "total": 16.5,
+   "governance": 50,
+   "sustainable": 14.3,
+   "healthy": 6.3,
+   "inclusive": 0,
+   "coreSocial": 26.9
+  },
+  {
+   "rank": "=142",
+   "company": "Starbucks",
+   "total": 16.5,
+   "governance": 25,
+   "sustainable": 18.8,
+   "healthy": 4.2,
+   "inclusive": 10,
+   "coreSocial": 30.6
+  },
+  {
+   "rank": "=144",
+   "company": "Haitian",
+   "total": 16.3,
+   "governance": 58.3,
+   "sustainable": 10.7,
+   "healthy": 18.8,
+   "inclusive": 4,
+   "coreSocial": 6
+  },
+  {
+   "rank": "=144",
+   "company": "Novonesis",
+   "total": 16.3,
+   "governance": 41.7,
+   "sustainable": 10.7,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 44.4
+  },
+  {
+   "rank": "=146",
+   "company": "Yildiz Holding",
+   "total": 16.1,
+   "governance": 50,
+   "sustainable": 17.9,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 9.7
+  },
+  {
+   "rank": "=146",
+   "company": "Vion",
+   "total": 16.1,
+   "governance": 58.3,
+   "sustainable": 14.3,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 17.6
+  },
+  {
+   "rank": "=148",
+   "company": "Sobey's",
+   "total": 16,
+   "governance": 25,
+   "sustainable": 12.5,
+   "healthy": 16.7,
+   "inclusive": 4,
+   "coreSocial": 21.8
+  },
+  {
+   "rank": "=148",
+   "company": "Molson Coors",
+   "total": 16,
+   "governance": 25,
+   "sustainable": 14.3,
+   "healthy": 11.1,
+   "inclusive": 0,
+   "coreSocial": 29.2
+  },
+  {
+   "rank": "=150",
+   "company": "Yum! Brands",
+   "total": 15.9,
+   "governance": 33.3,
+   "sustainable": 18.8,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 15.7
+  },
+  {
+   "rank": "=150",
+   "company": "Loblaw",
+   "total": 15.9,
+   "governance": 41.7,
+   "sustainable": 9.4,
+   "healthy": 8.3,
+   "inclusive": 5,
+   "coreSocial": 29.6
+  },
+  {
+   "rank": "=150",
+   "company": "UPL",
+   "total": 15.9,
+   "governance": 25,
+   "sustainable": 12.5,
+   "healthy": 12.5,
+   "inclusive": 5,
+   "coreSocial": 26.9
+  },
+  {
+   "rank": "153",
+   "company": "Indofood",
+   "total": 15.8,
+   "governance": 25,
+   "sustainable": 14.3,
+   "healthy": 20.8,
+   "inclusive": 9,
+   "coreSocial": 9.3
+  },
+  {
+   "rank": "=154",
+   "company": "Nutrien",
+   "total": 15.7,
+   "governance": 50,
+   "sustainable": 20.8,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 22.2
+  },
+  {
+   "rank": "=154",
+   "company": "Viterra",
+   "total": 15.7,
+   "governance": 50,
+   "sustainable": 17.9,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 26.9
+  },
+  {
+   "rank": "=154",
+   "company": "Bumitama Agri",
+   "total": 15.7,
+   "governance": 33.3,
+   "sustainable": 17.9,
+   "healthy": 8.3,
+   "inclusive": 5,
+   "coreSocial": 19.9
+  },
+  {
+   "rank": "157",
+   "company": "FCF",
+   "total": 15.6,
+   "governance": 41.7,
+   "sustainable": 17.9,
+   "healthy": 0,
+   "inclusive": 19,
+   "coreSocial": 20.8
+  },
+  {
+   "rank": "=158",
+   "company": "Alicorp",
+   "total": 15.5,
+   "governance": 33.3,
+   "sustainable": 18.8,
+   "healthy": 4.2,
+   "inclusive": 5,
+   "coreSocial": 24.1
+  },
+  {
+   "rank": "=158",
+   "company": "Amaggi Group",
+   "total": 15.5,
+   "governance": 33.3,
+   "sustainable": 17.9,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 34.3
+  },
+  {
+   "rank": "=158",
+   "company": "Sigma",
+   "total": 15.5,
+   "governance": 33.3,
+   "sustainable": 10.7,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 25.9
+  },
+  {
+   "rank": "=158",
+   "company": "Ingredion",
+   "total": 15.5,
+   "governance": 33.3,
+   "sustainable": 14.3,
+   "healthy": 8.3,
+   "inclusive": 5,
+   "coreSocial": 24.5
+  },
+  {
+   "rank": "=162",
+   "company": "Norgesgruppen",
+   "total": 15.4,
+   "governance": 33.3,
+   "sustainable": 12.5,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 22.7
+  },
+  {
+   "rank": "=162",
+   "company": "Vinamilk",
+   "total": 15.4,
+   "governance": 33.3,
+   "sustainable": 14.3,
+   "healthy": 20.8,
+   "inclusive": 0,
+   "coreSocial": 7.9
+  },
+  {
+   "rank": "164",
+   "company": "Coöperatie The Greenery",
+   "total": 15.3,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 50,
+   "inclusive": 0,
+   "coreSocial": 1.4
+  },
+  {
+   "rank": "165",
+   "company": "RCL Foods",
+   "total": 15.2,
+   "governance": 25,
+   "sustainable": 10.7,
+   "healthy": 16.7,
+   "inclusive": 10,
+   "coreSocial": 17.6
+  },
+  {
+   "rank": "=166",
+   "company": "JBS",
+   "total": 15,
+   "governance": 25,
+   "sustainable": 14.3,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 28.7
+  },
+  {
+   "rank": "=166",
+   "company": "OCI",
+   "total": 15,
+   "governance": 41.7,
+   "sustainable": 16.7,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 29.2
+  },
+  {
+   "rank": "=166",
+   "company": "Kernel Holding",
+   "total": 15,
+   "governance": 41.7,
+   "sustainable": 17.9,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 27.3
+  },
+  {
+   "rank": "=166",
+   "company": "Yum China",
+   "total": 15,
+   "governance": 25,
+   "sustainable": 18.8,
+   "healthy": 16.7,
+   "inclusive": 0,
+   "coreSocial": 9.3
+  },
+  {
+   "rank": "170",
+   "company": "K+S",
+   "total": 14.9,
+   "governance": 33.3,
+   "sustainable": 12.5,
+   "healthy": 0,
+   "inclusive": 5,
+   "coreSocial": 36.6
+  },
+  {
+   "rank": "171",
+   "company": "Hormel Foods",
+   "total": 14.5,
+   "governance": 41.7,
+   "sustainable": 14.3,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 30.1
+  },
+  {
+   "rank": "172",
+   "company": "US Foods Holding",
+   "total": 14.3,
+   "governance": 25,
+   "sustainable": 12.5,
+   "healthy": 8.3,
+   "inclusive": 5,
+   "coreSocial": 25
+  },
+  {
+   "rank": "=173",
+   "company": "Uni-President",
+   "total": 14.2,
+   "governance": 41.7,
+   "sustainable": 9.4,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 17.6
+  },
+  {
+   "rank": "=173",
+   "company": "CR Beer",
+   "total": 14.2,
+   "governance": 25,
+   "sustainable": 17.9,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 19
+  },
+  {
+   "rank": "=175",
+   "company": "Britannia",
+   "total": 14.1,
+   "governance": 50,
+   "sustainable": 7.1,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 16.2
+  },
+  {
+   "rank": "=175",
+   "company": "Chipotle Mexican Grill",
+   "total": 14.1,
+   "governance": 50,
+   "sustainable": 18.8,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 17.6
+  },
+  {
+   "rank": "=175",
+   "company": "Yakult",
+   "total": 14.1,
+   "governance": 41.7,
+   "sustainable": 10.7,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 14.8
+  },
+  {
+   "rank": "=175",
+   "company": "Austevoll Seafood",
+   "total": 14.1,
+   "governance": 41.7,
+   "sustainable": 7.1,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 38.9
+  },
+  {
+   "rank": "=179",
+   "company": "COOP Group",
+   "total": 14,
+   "governance": 50,
+   "sustainable": 12.5,
+   "healthy": 4.2,
+   "inclusive": 0,
+   "coreSocial": 19.9
+  },
+  {
+   "rank": "=179",
+   "company": "Danish Agro",
+   "total": 14,
+   "governance": 25,
+   "sustainable": 10.7,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 22.7
+  },
+  {
+   "rank": "=179",
+   "company": "Astra Agro Lestari",
+   "total": 14,
+   "governance": 33.3,
+   "sustainable": 21.4,
+   "healthy": 0,
+   "inclusive": 15,
+   "coreSocial": 13.9
+  },
+  {
+   "rank": "=182",
+   "company": "Aeon",
+   "total": 13.9,
+   "governance": 33.3,
+   "sustainable": 12.5,
+   "healthy": 4.2,
+   "inclusive": 9,
+   "coreSocial": 23.2
+  },
+  {
+   "rank": "=182",
+   "company": "Almarai",
+   "total": 13.9,
+   "governance": 50,
+   "sustainable": 3.6,
+   "healthy": 16.7,
+   "inclusive": 0,
+   "coreSocial": 14.4
+  },
+  {
+   "rank": "=184",
+   "company": "Kweichow Moutai",
+   "total": 13.8,
+   "governance": 41.7,
+   "sustainable": 17.9,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 8.8
+  },
+  {
+   "rank": "=184",
+   "company": "Arcos Dorados",
+   "total": 13.8,
+   "governance": 41.7,
+   "sustainable": 15.6,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 24.5
+  },
+  {
+   "rank": "=186",
+   "company": "AmRest",
+   "total": 13.7,
+   "governance": 41.7,
+   "sustainable": 3.1,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 43.1
+  },
+  {
+   "rank": "=186",
+   "company": "Tereos",
+   "total": 13.7,
+   "governance": 25,
+   "sustainable": 17.9,
+   "healthy": 16.7,
+   "inclusive": 0,
+   "coreSocial": 4.2
+  },
+  {
+   "rank": "=188",
+   "company": "InRetail",
+   "total": 13.6,
+   "governance": 41.7,
+   "sustainable": 12.5,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 9.7
+  },
+  {
+   "rank": "=188",
+   "company": "Inghams",
+   "total": 13.6,
+   "governance": 41.7,
+   "sustainable": 7.1,
+   "healthy": 12.5,
+   "inclusive": 4,
+   "coreSocial": 15.7
+  },
+  {
+   "rank": "190",
+   "company": "2 Sisters Food Group",
+   "total": 13.5,
+   "governance": 16.7,
+   "sustainable": 7.1,
+   "healthy": 20.8,
+   "inclusive": 0,
+   "coreSocial": 17.1
+  },
+  {
+   "rank": "191",
+   "company": "Kikkoman Corporation",
+   "total": 13.3,
+   "governance": 50,
+   "sustainable": 14.3,
+   "healthy": 6.3,
+   "inclusive": 0,
+   "coreSocial": 10.7
+  },
+  {
+   "rank": "=192",
+   "company": "BetAgro",
+   "total": 13.2,
+   "governance": 58.3,
+   "sustainable": 3.1,
+   "healthy": 12.5,
+   "inclusive": 4,
+   "coreSocial": 11.6
+  },
+  {
+   "rank": "=192",
+   "company": "Citrosuco",
+   "total": 13.2,
+   "governance": 25,
+   "sustainable": 14.3,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 13.4
+  },
+  {
+   "rank": "=194",
+   "company": "ED&F Man",
+   "total": 13.1,
+   "governance": 41.7,
+   "sustainable": 10.7,
+   "healthy": 0,
+   "inclusive": 5,
+   "coreSocial": 25.9
+  },
+  {
+   "rank": "=194",
+   "company": "Wendy's",
+   "total": 13.1,
+   "governance": 41.7,
+   "sustainable": 15.6,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 21.3
+  },
+  {
+   "rank": "=194",
+   "company": "BayWa",
+   "total": 13.1,
+   "governance": 33.3,
+   "sustainable": 14.3,
+   "healthy": 0,
+   "inclusive": 5,
+   "coreSocial": 25
+  },
+  {
+   "rank": "=197",
+   "company": "Salling Group",
+   "total": 12.9,
+   "governance": 16.7,
+   "sustainable": 15.6,
+   "healthy": 4.2,
+   "inclusive": 9,
+   "coreSocial": 21.8
+  },
+  {
+   "rank": "=197",
+   "company": "Tiger Brands",
+   "total": 12.9,
+   "governance": 33.3,
+   "sustainable": 7.1,
+   "healthy": 0,
+   "inclusive": 10,
+   "coreSocial": 31.9
+  },
+  {
+   "rank": "199",
+   "company": "Rewe Group",
+   "total": 12.8,
+   "governance": 16.7,
+   "sustainable": 6.3,
+   "healthy": 8.3,
+   "inclusive": 14,
+   "coreSocial": 26.9
+  },
+  {
+   "rank": "200",
+   "company": "X5 Retail Group",
+   "total": 12.6,
+   "governance": 33.3,
+   "sustainable": 9.4,
+   "healthy": 0,
+   "inclusive": 4,
+   "coreSocial": 30.1
+  },
+  {
+   "rank": "201",
+   "company": "Couche-Tard",
+   "total": 12.5,
+   "governance": 75,
+   "sustainable": 3.1,
+   "healthy": 0,
+   "inclusive": 4,
+   "coreSocial": 18.5
+  },
+  {
+   "rank": "=202",
+   "company": "Sucden",
+   "total": 12.4,
+   "governance": 25,
+   "sustainable": 10.7,
+   "healthy": 12.5,
+   "inclusive": 9,
+   "coreSocial": 10.2
+  },
+  {
+   "rank": "=202",
+   "company": "Magnit",
+   "total": 12.4,
+   "governance": 25,
+   "sustainable": 12.5,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 18.1
+  },
+  {
+   "rank": "=202",
+   "company": "Aldi Süd",
+   "total": 12.4,
+   "governance": 0,
+   "sustainable": 18.8,
+   "healthy": 0,
+   "inclusive": 24,
+   "coreSocial": 21.8
+  },
+  {
+   "rank": "205",
+   "company": "Pick N Pay",
+   "total": 12.3,
+   "governance": 33.3,
+   "sustainable": 18.8,
+   "healthy": 4.2,
+   "inclusive": 9,
+   "coreSocial": 6
+  },
+  {
+   "rank": "206",
+   "company": "Golden Agri-Resources",
+   "total": 12.1,
+   "governance": 41.7,
+   "sustainable": 17.9,
+   "healthy": 0,
+   "inclusive": 9,
+   "coreSocial": 8.3
+  },
+  {
+   "rank": "=207",
+   "company": "Lavazza",
+   "total": 12,
+   "governance": 25,
+   "sustainable": 21.4,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 15.3
+  },
+  {
+   "rank": "=207",
+   "company": "Albertsons Companies",
+   "total": 12,
+   "governance": 16.7,
+   "sustainable": 15.6,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 15.7
+  },
+  {
+   "rank": "=209",
+   "company": "Itoham Yonekyu",
+   "total": 11.9,
+   "governance": 33.3,
+   "sustainable": 3.6,
+   "healthy": 16.7,
+   "inclusive": 0,
+   "coreSocial": 12.5
+  },
+  {
+   "rank": "=209",
+   "company": "SQM",
+   "total": 11.9,
+   "governance": 25,
+   "sustainable": 4.2,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 21.8
+  },
+  {
+   "rank": "211",
+   "company": "Master Kong",
+   "total": 11.8,
+   "governance": 33.3,
+   "sustainable": 7.1,
+   "healthy": 18.8,
+   "inclusive": 0,
+   "coreSocial": 3.7
+  },
+  {
+   "rank": "212",
+   "company": "Savencia",
+   "total": 11.6,
+   "governance": 33.3,
+   "sustainable": 10.7,
+   "healthy": 4.2,
+   "inclusive": 0,
+   "coreSocial": 19
+  },
+  {
+   "rank": "=213",
+   "company": "Performance Food Group",
+   "total": 11.5,
+   "governance": 25,
+   "sustainable": 6.3,
+   "healthy": 4.2,
+   "inclusive": 0,
+   "coreSocial": 29.2
+  },
+  {
+   "rank": "=213",
+   "company": "Fufeng Group",
+   "total": 11.5,
+   "governance": 33.3,
+   "sustainable": 7.1,
+   "healthy": 16.7,
+   "inclusive": 0,
+   "coreSocial": 5.1
+  },
+  {
+   "rank": "215",
+   "company": "Avolta",
+   "total": 11.4,
+   "governance": 41.7,
+   "sustainable": 3.1,
+   "healthy": 3.6,
+   "inclusive": 0,
+   "coreSocial": 25.9
+  },
+  {
+   "rank": "=216",
+   "company": "B&G Foods",
+   "total": 11.3,
+   "governance": 16.7,
+   "sustainable": 0,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 29.2
+  },
+  {
+   "rank": "=216",
+   "company": "Tongwei",
+   "total": 11.3,
+   "governance": 41.7,
+   "sustainable": 6.3,
+   "healthy": 0,
+   "inclusive": 4,
+   "coreSocial": 24.5
+  },
+  {
+   "rank": "=218",
+   "company": "OSI Group",
+   "total": 11.2,
+   "governance": 16.7,
+   "sustainable": 10.7,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 13
+  },
+  {
+   "rank": "=218",
+   "company": "Starzen",
+   "total": 11.2,
+   "governance": 41.7,
+   "sustainable": 14.3,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 1.4
+  },
+  {
+   "rank": "220",
+   "company": "Lactalis",
+   "total": 11,
+   "governance": 50,
+   "sustainable": 10.7,
+   "healthy": 4.2,
+   "inclusive": 0,
+   "coreSocial": 7.9
+  },
+  {
+   "rank": "221",
+   "company": "E-Mart",
+   "total": 10.9,
+   "governance": 66.7,
+   "sustainable": 9.4,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 6.9
+  },
+  {
+   "rank": "=222",
+   "company": "Bloomin' Brands",
+   "total": 10.8,
+   "governance": 33.3,
+   "sustainable": 6.3,
+   "healthy": 4.2,
+   "inclusive": 4,
+   "coreSocial": 19.9
+  },
+  {
+   "rank": "=222",
+   "company": "Coromandel",
+   "total": 10.8,
+   "governance": 41.7,
+   "sustainable": 16.7,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 8.3
+  },
+  {
+   "rank": "=224",
+   "company": "Cermaq",
+   "total": 10.7,
+   "governance": 33.3,
+   "sustainable": 9.4,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 22.7
+  },
+  {
+   "rank": "=224",
+   "company": "Costco",
+   "total": 10.7,
+   "governance": 25,
+   "sustainable": 12.5,
+   "healthy": 0,
+   "inclusive": 9,
+   "coreSocial": 17.6
+  },
+  {
+   "rank": "=224",
+   "company": "Sunkist Growers",
+   "total": 10.7,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 33.3,
+   "inclusive": 4,
+   "coreSocial": 1.4
+  },
+  {
+   "rank": "=224",
+   "company": "FGV Holdings",
+   "total": 10.7,
+   "governance": 41.7,
+   "sustainable": 14.3,
+   "healthy": 0,
+   "inclusive": 10,
+   "coreSocial": 6
+  },
+  {
+   "rank": "=224",
+   "company": "Bidcorp",
+   "total": 10.7,
+   "governance": 33.3,
+   "sustainable": 6.3,
+   "healthy": 4.2,
+   "inclusive": 0,
+   "coreSocial": 21.3
+  },
+  {
+   "rank": "=229",
+   "company": "Century Pacific Food",
+   "total": 10.6,
+   "governance": 33.3,
+   "sustainable": 6.3,
+   "healthy": 8.3,
+   "inclusive": 5,
+   "coreSocial": 12
+  },
+  {
+   "rank": "=229",
+   "company": "TreeHouse Foods",
+   "total": 10.6,
+   "governance": 16.7,
+   "sustainable": 17.9,
+   "healthy": 6.3,
+   "inclusive": 0,
+   "coreSocial": 8.3
+  },
+  {
+   "rank": "=229",
+   "company": "Megmilk Snow Brand",
+   "total": 10.6,
+   "governance": 41.7,
+   "sustainable": 3.6,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 14.4
+  },
+  {
+   "rank": "=232",
+   "company": "Gruma",
+   "total": 10.4,
+   "governance": 25,
+   "sustainable": 3.6,
+   "healthy": 6.3,
+   "inclusive": 0,
+   "coreSocial": 24.5
+  },
+  {
+   "rank": "=232",
+   "company": "DLG Group",
+   "total": 10.4,
+   "governance": 8.3,
+   "sustainable": 10.7,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 31.9
+  },
+  {
+   "rank": "=232",
+   "company": "Driscoll's",
+   "total": 10.4,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 33.3,
+   "inclusive": 4,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=232",
+   "company": "NH Foods",
+   "total": 10.4,
+   "governance": 41.7,
+   "sustainable": 0,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 18.5
+  },
+  {
+   "rank": "236",
+   "company": "Coca-Cola Company",
+   "total": 10.3,
+   "governance": 16.7,
+   "sustainable": 7.1,
+   "healthy": 0,
+   "inclusive": 9,
+   "coreSocial": 27.8
+  },
+  {
+   "rank": "=237",
+   "company": "Avril Group",
+   "total": 10.2,
+   "governance": 16.7,
+   "sustainable": 15.6,
+   "healthy": 5,
+   "inclusive": 0,
+   "coreSocial": 11.6
+  },
+  {
+   "rank": "=237",
+   "company": "Limagrain",
+   "total": 10.2,
+   "governance": 8.3,
+   "sustainable": 17.9,
+   "healthy": 6.3,
+   "inclusive": 4,
+   "coreSocial": 8.8
+  },
+  {
+   "rank": "=239",
+   "company": "Tokyo Seika",
+   "total": 10,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 33.3,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=239",
+   "company": "Juan Garcia Lax",
+   "total": 10,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 33.3,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=239",
+   "company": "WH Group",
+   "total": 10,
+   "governance": 33.3,
+   "sustainable": 7.1,
+   "healthy": 8.3,
+   "inclusive": 4,
+   "coreSocial": 7.9
+  },
+  {
+   "rank": "242",
+   "company": "Del Monte Pacific",
+   "total": 9.8,
+   "governance": 25,
+   "sustainable": 14.3,
+   "healthy": 0,
+   "inclusive": 4,
+   "coreSocial": 13
+  },
+  {
+   "rank": "243",
+   "company": "Cosun",
+   "total": 9.7,
+   "governance": 25,
+   "sustainable": 3.6,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 12
+  },
+  {
+   "rank": "244",
+   "company": "CHS",
+   "total": 9.5,
+   "governance": 33.3,
+   "sustainable": 7.1,
+   "healthy": 0,
+   "inclusive": 4,
+   "coreSocial": 18.1
+  },
+  {
+   "rank": "245",
+   "company": "Brinker International",
+   "total": 9.1,
+   "governance": 16.7,
+   "sustainable": 6.3,
+   "healthy": 0,
+   "inclusive": 4,
+   "coreSocial": 25.9
+  },
+  {
+   "rank": "246",
+   "company": "Land O'Lakes",
+   "total": 9,
+   "governance": 25,
+   "sustainable": 14.3,
+   "healthy": 0,
+   "inclusive": 5,
+   "coreSocial": 8.3
+  },
+  {
+   "rank": "247",
+   "company": "Mewah",
+   "total": 8.8,
+   "governance": 33.3,
+   "sustainable": 7.1,
+   "healthy": 0,
+   "inclusive": 5,
+   "coreSocial": 14.4
+  },
+  {
+   "rank": "248",
+   "company": "Want Want China",
+   "total": 8.7,
+   "governance": 16.7,
+   "sustainable": 10.7,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 6.5
+  },
+  {
+   "rank": "249",
+   "company": "Tyson Foods",
+   "total": 8.6,
+   "governance": 25,
+   "sustainable": 3.6,
+   "healthy": 4.2,
+   "inclusive": 4,
+   "coreSocial": 17.1
+  },
+  {
+   "rank": "250",
+   "company": "Sodiaal",
+   "total": 8.4,
+   "governance": 16.7,
+   "sustainable": 10.7,
+   "healthy": 4.2,
+   "inclusive": 0,
+   "coreSocial": 11.6
+  },
+  {
+   "rank": "251",
+   "company": "Grupo Lala",
+   "total": 8.2,
+   "governance": 33.3,
+   "sustainable": 3.6,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 6.5
+  },
+  {
+   "rank": "=252",
+   "company": "Mercadona",
+   "total": 7.9,
+   "governance": 33.3,
+   "sustainable": 3.1,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 18.1
+  },
+  {
+   "rank": "=252",
+   "company": "Calavo Growers",
+   "total": 7.9,
+   "governance": 25,
+   "sustainable": 0,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 8.3
+  },
+  {
+   "rank": "=252",
+   "company": "Newrest",
+   "total": 7.9,
+   "governance": 0,
+   "sustainable": 3.1,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 22.2
+  },
+  {
+   "rank": "=255",
+   "company": "WK Kellogg Co",
+   "total": 7.7,
+   "governance": 16.7,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 5,
+   "coreSocial": 27.8
+  },
+  {
+   "rank": "=255",
+   "company": "Union Invivo",
+   "total": 7.7,
+   "governance": 33.3,
+   "sustainable": 12.5,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 3.2
+  },
+  {
+   "rank": "257",
+   "company": "SMFB",
+   "total": 7.5,
+   "governance": 16.7,
+   "sustainable": 3.6,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 11.1
+  },
+  {
+   "rank": "=258",
+   "company": "DMK",
+   "total": 7.4,
+   "governance": 16.7,
+   "sustainable": 3.6,
+   "healthy": 4.2,
+   "inclusive": 0,
+   "coreSocial": 17.1
+  },
+  {
+   "rank": "=258",
+   "company": "Dongwon Industries",
+   "total": 7.4,
+   "governance": 25,
+   "sustainable": 6.3,
+   "healthy": 4.2,
+   "inclusive": 0,
+   "coreSocial": 8.8
+  },
+  {
+   "rank": "260",
+   "company": "Muyuan Foods",
+   "total": 7.3,
+   "governance": 25,
+   "sustainable": 10.7,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 7.9
+  },
+  {
+   "rank": "261",
+   "company": "Universal Robina",
+   "total": 7.2,
+   "governance": 33.3,
+   "sustainable": 3.6,
+   "healthy": 4.2,
+   "inclusive": 0,
+   "coreSocial": 7.9
+  },
+  {
+   "rank": "=262",
+   "company": "Perdue Farms",
+   "total": 7.1,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 16.7,
+   "inclusive": 4,
+   "coreSocial": 8.3
+  },
+  {
+   "rank": "=262",
+   "company": "Monster Beverage",
+   "total": 7.1,
+   "governance": 16.7,
+   "sustainable": 7.1,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 16.7
+  },
+  {
+   "rank": "=262",
+   "company": "Brown-Forman",
+   "total": 7.1,
+   "governance": 16.7,
+   "sustainable": 10.7,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 11.1
+  },
+  {
+   "rank": "265",
+   "company": "Glico",
+   "total": 7,
+   "governance": 25,
+   "sustainable": 10.7,
+   "healthy": 4.2,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "266",
+   "company": "Darden Restaurants",
+   "total": 6.9,
+   "governance": 16.7,
+   "sustainable": 6.3,
+   "healthy": 4.2,
+   "inclusive": 0,
+   "coreSocial": 10.7
+  },
+  {
+   "rank": "=267",
+   "company": "MHP",
+   "total": 6.8,
+   "governance": 25,
+   "sustainable": 7.1,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 10.7
+  },
+  {
+   "rank": "=267",
+   "company": "PHW Group",
+   "total": 6.8,
+   "governance": 16.7,
+   "sustainable": 0,
+   "healthy": 12.5,
+   "inclusive": 0,
+   "coreSocial": 6.9
+  },
+  {
+   "rank": "269",
+   "company": "Agropur",
+   "total": 6.6,
+   "governance": 16.7,
+   "sustainable": 10.7,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 8.8
+  },
+  {
+   "rank": "=270",
+   "company": "Tiendas 3B",
+   "total": 6.5,
+   "governance": 41.7,
+   "sustainable": 3.1,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 6.9
+  },
+  {
+   "rank": "=270",
+   "company": "Gruppo Veronesi",
+   "total": 6.5,
+   "governance": 16.7,
+   "sustainable": 3.6,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 6.5
+  },
+  {
+   "rank": "272",
+   "company": "Grupo Comercial Chedraui",
+   "total": 6.3,
+   "governance": 33.3,
+   "sustainable": 0,
+   "healthy": 4.2,
+   "inclusive": 0,
+   "coreSocial": 8.3
+  },
+  {
+   "rank": "273",
+   "company": "Savola Group",
+   "total": 6.2,
+   "governance": 25,
+   "sustainable": 3.1,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 13.9
+  },
+  {
+   "rank": "=274",
+   "company": "COFCO",
+   "total": 6.1,
+   "governance": 33.3,
+   "sustainable": 9.4,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=274",
+   "company": "Domino's",
+   "total": 6.1,
+   "governance": 16.7,
+   "sustainable": 9.4,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 8.3
+  },
+  {
+   "rank": "276",
+   "company": "Copersucar",
+   "total": 5.8,
+   "governance": 33.3,
+   "sustainable": 3.6,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 6.9
+  },
+  {
+   "rank": "277",
+   "company": "Bachoco",
+   "total": 5.7,
+   "governance": 8.3,
+   "sustainable": 3.6,
+   "healthy": 4.2,
+   "inclusive": 0,
+   "coreSocial": 12.5
+  },
+  {
+   "rank": "278",
+   "company": "Constellation Brands",
+   "total": 5.5,
+   "governance": 16.7,
+   "sustainable": 3.6,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 13.9
+  },
+  {
+   "rank": "279",
+   "company": "Edeka Zentrale",
+   "total": 5.3,
+   "governance": 0,
+   "sustainable": 6.3,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 17.1
+  },
+  {
+   "rank": "=280",
+   "company": "Trident Seafoods",
+   "total": 5.2,
+   "governance": 0,
+   "sustainable": 7.1,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 15.3
+  },
+  {
+   "rank": "=280",
+   "company": "Alfamart",
+   "total": 5.2,
+   "governance": 16.7,
+   "sustainable": 3.1,
+   "healthy": 4.2,
+   "inclusive": 0,
+   "coreSocial": 6.9
+  },
+  {
+   "rank": "=282",
+   "company": "Oetker",
+   "total": 4.8,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 4.2,
+   "inclusive": 5,
+   "coreSocial": 15.3
+  },
+  {
+   "rank": "=282",
+   "company": "Dairy Farmers of America",
+   "total": 4.8,
+   "governance": 8.3,
+   "sustainable": 3.6,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 14.4
+  },
+  {
+   "rank": "=282",
+   "company": "Perfetti van Melle",
+   "total": 4.8,
+   "governance": 0,
+   "sustainable": 3.6,
+   "healthy": 8.3,
+   "inclusive": 4,
+   "coreSocial": 4.2
+  },
+  {
+   "rank": "=282",
+   "company": "Tanganda Tea Company",
+   "total": 4.8,
+   "governance": 25,
+   "sustainable": 3.6,
+   "healthy": 0,
+   "inclusive": 5,
+   "coreSocial": 3.7
+  },
+  {
+   "rank": "286",
+   "company": "Van Drie",
+   "total": 4.4,
+   "governance": 16.7,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 13.9
+  },
+  {
+   "rank": "=287",
+   "company": "EuroChem",
+   "total": 4.2,
+   "governance": 25,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 8.3
+  },
+  {
+   "rank": "=287",
+   "company": "QAFCO",
+   "total": 4.2,
+   "governance": 25,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 8.3
+  },
+  {
+   "rank": "=287",
+   "company": "Carozzi",
+   "total": 4.2,
+   "governance": 16.7,
+   "sustainable": 0,
+   "healthy": 8.3,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "290",
+   "company": "Flour Mills of Nigeria",
+   "total": 4,
+   "governance": 25,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 7.4
+  },
+  {
+   "rank": "=291",
+   "company": "Ocean Spray",
+   "total": 3.6,
+   "governance": 25,
+   "sustainable": 3.6,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=291",
+   "company": "Bombay Burmah",
+   "total": 3.6,
+   "governance": 16.7,
+   "sustainable": 3.6,
+   "healthy": 0,
+   "inclusive": 5,
+   "coreSocial": 1.9
+  },
+  {
+   "rank": "293",
+   "company": "Zensho Holdings",
+   "total": 2.9,
+   "governance": 25,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 1.9
+  },
+  {
+   "rank": "294",
+   "company": "Coamo Agroindustrial Cooperativa",
+   "total": 2.5,
+   "governance": 25,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "295",
+   "company": "Taylor Farms",
+   "total": 2.1,
+   "governance": 0,
+   "sustainable": 7.1,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=296",
+   "company": "Kyokuyo",
+   "total": 2,
+   "governance": 16.7,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 1.9
+  },
+  {
+   "rank": "=296",
+   "company": "Muller",
+   "total": 2,
+   "governance": 0,
+   "sustainable": 3.1,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 5.6
+  },
+  {
+   "rank": "=298",
+   "company": "Simplot",
+   "total": 1.9,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 9.7
+  },
+  {
+   "rank": "=298",
+   "company": "Agrifirm",
+   "total": 1.9,
+   "governance": 8.3,
+   "sustainable": 3.6,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=300",
+   "company": "EW Group",
+   "total": 1.7,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 8.3
+  },
+  {
+   "rank": "=300",
+   "company": "Les Mousquetaires",
+   "total": 1.7,
+   "governance": 16.7,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "302",
+   "company": "Pacific Seafood",
+   "total": 1.5,
+   "governance": 8.3,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 4,
+   "coreSocial": 1.4
+  },
+  {
+   "rank": "303",
+   "company": "Gruppo Cremonini",
+   "total": 1.2,
+   "governance": 0,
+   "sustainable": 3.1,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 1.4
+  },
+  {
+   "rank": "=304",
+   "company": "Subway",
+   "total": 1.1,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 5.6
+  },
+  {
+   "rank": "=304",
+   "company": "Guangdong Haid Group",
+   "total": 1.1,
+   "governance": 0,
+   "sustainable": 3.6,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=304",
+   "company": "Blue Diamond Growers",
+   "total": 1.1,
+   "governance": 0,
+   "sustainable": 3.6,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=304",
+   "company": "Wayne-Sanderson Farms",
+   "total": 1.1,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 5.6
+  },
+  {
+   "rank": "=304",
+   "company": "De Heus",
+   "total": 1.1,
+   "governance": 8.3,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 1.4
+  },
+  {
+   "rank": "=304",
+   "company": "Terrena",
+   "total": 1.1,
+   "governance": 0,
+   "sustainable": 3.6,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "310",
+   "company": "SPAR International",
+   "total": 0.9,
+   "governance": 0,
+   "sustainable": 3.1,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=311",
+   "company": "C&S Wholesale Grocers",
+   "total": 0.8,
+   "governance": 8.3,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=311",
+   "company": "AGP",
+   "total": 0.8,
+   "governance": 8.3,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=311",
+   "company": "Amul",
+   "total": 0.8,
+   "governance": 8.3,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=314",
+   "company": "Schreiber Foods",
+   "total": 0.3,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 1.4
+  },
+  {
+   "rank": "=314",
+   "company": "Suguna Foods",
+   "total": 0.3,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 1.4
+  },
+  {
+   "rank": "=314",
+   "company": "Groupe Pomona",
+   "total": 0.3,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 1.4
+  },
+  {
+   "rank": "=314",
+   "company": "Molinos",
+   "total": 0.3,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 1.4
+  },
+  {
+   "rank": "=314",
+   "company": "Publix Super Markets",
+   "total": 0.3,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 1.4
+  },
+  {
+   "rank": "=314",
+   "company": "Soriana",
+   "total": 0.3,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 1.4
+  },
+  {
+   "rank": "=314",
+   "company": "RusAgro",
+   "total": 0.3,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 1.4
+  },
+  {
+   "rank": "=321",
+   "company": "Beidahuang Group",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Inspire Brands",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Premium Food Group",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Shandong Bohi",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "E. Leclerc",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Wen's Foodstuff",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Red Chamber",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Yamazaki Baking",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "NongHyup",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "ZEN-NOH",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Fujian Sunner Development",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Bigard",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Koch Foods",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "American Crystal",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Harim Holdings",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "New Hope Group",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Wuliangye Yibin",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Conad",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Cooke",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "AGD Group",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "OUG Holdings",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Allana Group",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Cutrale",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Wilbur-Ellis",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "Wonderful Company",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  },
+  {
+   "rank": "=321",
+   "company": "IFFCO",
+   "total": 0,
+   "governance": 0,
+   "sustainable": 0,
+   "healthy": 0,
+   "inclusive": 0,
+   "coreSocial": 0
+  }
+ ]
+}

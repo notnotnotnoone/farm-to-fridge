@@ -1,6 +1,7 @@
 import { Hono, type ErrorHandler } from 'hono';
 import { z } from 'zod';
 import { ApiError } from './limits.ts';
+import { lookupBrand } from './brands.ts';
 import { isBarcodeFormat, lookupProduct, matchName } from './products.ts';
 
 const app = new Hono<{ Bindings: Env }>();
@@ -12,6 +13,8 @@ app.get('/api/product/:code', async (c) => {
   if (format !== undefined && !isBarcodeFormat(format)) throw new ApiError(400, 'bad-barcode');
   return c.json(await lookupProduct(c.env, c.req.raw, c.req.param('code'), format, null));
 });
+
+app.get('/api/brand', async (c) => c.json(await lookupBrand(c.env, c.req.query('name'))));
 
 const matchBody = z.object({ name: z.string().min(1).max(120) });
 
