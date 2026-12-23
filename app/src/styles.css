@@ -60,11 +60,11 @@ nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-w
  .pw{flex:1;min-height:0;container-type:size;align-items:center;margin:0;padding:0 0 34px}.pic{width:min(100cqw,calc((100cqh - 34px)*var(--ar)))}.num b{font-size:132px}.big{font-size:46px;max-width:13em}.seg{width:300px}.hint{margin:0;padding:0}.tag{font-size:15px}
  .rcpt{display:contents}.pw.nt{padding-bottom:0}.pw.nt .pic{width:min(100cqw,calc(100cqh*var(--ar)))}
  /* the number sits in the empty corner of the land, so the land can use the whole height */
- #app:is([data-r=food],[data-r=farm],[data-r=basket]) .num~.pw{position:absolute;inset:52px 32px 20px 20%}#stage>:not(.pw){position:relative;z-index:1}#stage>.num,#stage>.sub{pointer-events:none}
+ #app:is([data-r=item],[data-r=basket]) .num~.pw{position:absolute;inset:52px 32px 20px 20%}#stage>:not(.pw){position:relative;z-index:1}#stage>.num,#stage>.sub{pointer-events:none}
  .phone{display:none}.lap{display:block}
  #toast{left:32px;bottom:28px;transform:translateY(16px);width:400px}#toast.on{transform:none}
 }
-@media (min-width:960px) and (max-width:1239px){#app[data-r=basket] .num~.pw{position:relative;inset:auto}.num b{font-size:104px}#app:is([data-r=food],[data-r=farm]) .sub{max-width:150px}#app:is([data-r=food],[data-r=farm]) .num~.pw{inset:52px 16px 16px 26%}}
+@media (min-width:960px) and (max-width:1239px){#app[data-r=basket] .num~.pw{position:relative;inset:auto}.num b{font-size:104px}#app:is([data-r=item]) .sub{max-width:150px}#app:is([data-r=item]) .num~.pw{inset:52px 16px 16px 26%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* additions for the app */
 strong.food::first-letter,h1::first-letter{text-transform:uppercase}

@@ -1,6 +1,7 @@
 import { basketTotal, footprint, formatKg } from '../../../shared/emissions.ts';
 import type { Stage } from '../../../shared/types.ts';
 import { BigNumber } from '../components/BigNumber.tsx';
+import { Scene, Thumb } from '../components/Scene.tsx';
 import { FoodRow } from '../components/FoodRow.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { StageList } from '../components/StageList.tsx';
@@ -16,6 +17,10 @@ export function Basket({ store, go }: { store: Store; go: Nav['go'] }) {
   const total = basketTotal(basket, FOOD_BY_ID);
   const kg = new Map(total.items.map((i) => [i.key, i.total]));
   const sorted = [...basket].sort((a, b) => (kg.get(b.key) ?? -1) - (kg.get(a.key) ?? -1));
+  const plots = sorted.flatMap((i) => {
+    const food = i.foodId ? FOOD_BY_ID.get(i.foodId) : undefined;
+    return food && kg.has(i.key) ? [{ key: i.key, food, kg: kg.get(i.key)! }] : [];
+  });
   const addFood = <button className="chip" onClick={() => go('add')}>Add food</button>;
 
   if (!basket.length) {
@@ -57,6 +62,8 @@ export function Basket({ store, go }: { store: Store; go: Nav['go'] }) {
       <section id="stage">
         <TopBar title="Basket" right={addFood} />
         <BigNumber kg={total.total} notIncluded={total.notIncluded} />
+        <Scene id={plots.map((p) => `${p.key}:${p.kg}`).join()} spec={{ kind: 'basket', items: plots }} onPick={(key) => go('item', key)}
+          label="Each food as a piece of land, sized by its emissions" />
         <div style={{ height: 24 }} />
       </section>
       <section id="panel" aria-label="Details">
@@ -64,7 +71,7 @@ export function Basket({ store, go }: { store: Store; go: Nav['go'] }) {
           <h2>{basket.length} {basket.length === 1 ? 'food' : 'foods'}, biggest first</h2>
           <div className="list">
             {sorted.map((i) => (
-              <FoodRow key={i.key} title={i.name}
+              <FoodRow key={i.key} title={i.name} picture={<Thumb food={i.foodId ? FOOD_BY_ID.get(i.foodId) : undefined} />}
                 detail={i.foodId === null ? 'Not matched to a food' : `${i.gramsFrom === 'typical' ? '~' : ''}${i.grams} g${i.local ? ', local farm (estimate)' : ''}`}
                 value={kg.has(i.key) ? formatKg(kg.get(i.key)!) : '?'}
                 onOpen={() => go('item', i.key)}

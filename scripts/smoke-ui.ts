@@ -8,6 +8,7 @@ const context = await chromium.launchPersistentContext('C:\\Users\\Linqi\\Chrome
   executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   headless: true,
   viewport: { width: 390, height: 844 },
+  args: process.argv.includes('--no-webgl') ? ['--disable-webgl'] : [],
 });
 const errors: string[] = [];
 try {
@@ -25,8 +26,16 @@ try {
   await see('peanut butter');
   await page.reload();
   await see('9 foods, biggest first');
+  const gl = !process.argv.includes('--no-webgl');
+  const picture = page.getByRole('img', { name: /piece of land/ });
+  if (gl) await picture.waitFor({ timeout: 20_000 });
+  if (shot) await page.screenshot({ path: shot.replace('.png', '-basket.png') });
+  await page.getByRole('button', { name: /Peanut butter|peanut butter/ }).first().click();
+  await see('From farm to fridge');
+  if (gl) await page.getByRole('img', { name: /from farm to fridge/ }).waitFor({ timeout: 20_000 });
+  if (shot) await page.screenshot({ path: shot.replace('.png', '-item.png') });
 
-  await page.getByRole('button', { name: 'Add', exact: true }).first().click();
+  await page.goto(base + '/#add');
   const [code, row] = Object.entries(JSON.parse(readFileSync('public/data/products/000.json', 'utf8')) as Record<string, [string]>)[0]!;
   await page.getByLabel('Type the barcode').fill(code);
   await page.getByRole('button', { name: 'Look up' }).click();

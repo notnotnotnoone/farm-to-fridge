@@ -1,5 +1,6 @@
 import { footprint, formatKg } from '../../../shared/emissions.ts';
 import { BigNumber } from '../components/BigNumber.tsx';
+import { Scene } from '../components/Scene.tsx';
 import { StageList } from '../components/StageList.tsx';
 import { useToast } from '../components/Toast.tsx';
 import { TopBar } from '../components/TopBar.tsx';
@@ -40,6 +41,9 @@ export function Item({ store, go, back, id }: { store: Store; go: Nav['go']; bac
       <section id="stage">
         <TopBar title={name} onBack={back} />
         <BigNumber kg={own.total} />
+        <Scene id={`${food.id}:${own.total}`} spec={{ kind: 'trail', food, stages: own.stages }}
+          onPick={(stage) => document.getElementById(`stage-${stage}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' })}
+          label={`The path of ${food.name} from farm to fridge, each stage sized by its emissions`} />
         <div style={{ height: 24 }} />
       </section>
       <section id="panel" aria-label="Details">
