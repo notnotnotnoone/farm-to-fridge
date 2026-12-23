@@ -70,6 +70,12 @@ try {
   await see(/These emissions happened/);
   if (gl) await page.getByRole('img', { name: /fridge/ }).waitFor({ timeout: 20_000 });
   if (shot) await page.screenshot({ path: shot.replace('.png', '-fridge.png') });
+  await page.getByRole('button', { name: 'Suggest a meal' }).click();
+  await see('Meal ideas are switched off right now.');
+  await page.route('**/api/meals', (route) => route.fulfill({ json: { meal: { title: 'Fruit toast', uses: ['bananas'], steps: ['Slice the banana.'] } } }));
+  await page.getByRole('button', { name: 'Suggest a meal' }).click();
+  await see('AI suggestion');
+  await see('Slice the banana.');
 
   if (shot) await page.screenshot({ path: shot, fullPage: true });
 } finally {

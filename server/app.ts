@@ -4,6 +4,7 @@ import type { Env } from './env.ts';
 import { ApiError } from './limits.ts';
 import { lookupBrand } from './brands.ts';
 import { foodMatcher } from './matcher.ts';
+import { suggestMeal } from './meals.ts';
 import { readReceipt } from './receipt.ts';
 import { isBarcodeFormat, lookupProduct, matchName } from './products.ts';
 
@@ -33,6 +34,8 @@ app.post('/api/match', async (c) => {
 });
 
 app.post('/api/receipt', async (c) => c.json(await readReceipt(c.env, c.req.raw)));
+
+app.post('/api/meals', async (c) => c.json(await suggestMeal(c.env, c.req.raw)));
 
 app.notFound((c) => c.json({ error: 'not-found' }, 404));
 

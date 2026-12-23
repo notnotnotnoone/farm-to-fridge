@@ -1,5 +1,6 @@
 import type { BrandReply } from '../../server/brands.ts';
 import type { ReceiptLine } from '../../shared/receipt.ts';
+import type { Meal } from '../../server/meals.ts';
 import type { ProductReply } from '../../server/products.ts';
 
 export class ApiFailure extends Error {
@@ -29,4 +30,5 @@ export const getProduct = (code: string, format?: string) => post<ProductReply>(
 export const getBrand = (name: string) => call<BrandReply>(`/api/brand?name=${encodeURIComponent(name)}`);
 export const readReceipt = (photo: Blob) =>
   call<{ lines: ReceiptLine[] }>('/api/receipt', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: photo });
+export const getMeal = (foods: string[]) => post<{ meal: Meal | null }>('/api/meals', { foods });
 export const matchFood = (name: string) => post<{ foodId: string | null; closest: boolean }>('/api/match', { name });

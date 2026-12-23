@@ -1,5 +1,8 @@
+import { useState } from 'react';
+import type { Meal } from '../../../server/meals.ts';
 import { formatKg } from '../../../shared/emissions.ts';
 import { eatFirst, wastedKg } from '../../../shared/fridge.ts';
+import { ApiFailure, getMeal } from '../api.ts';
 import { Scene, Thumb } from '../components/Scene.tsx';
 import { useToast } from '../components/Toast.tsx';
 import { TopBar } from '../components/TopBar.tsx';
@@ -9,6 +12,43 @@ import { localDate, markItem, wastedDollars, type Store } from '../store.ts';
 
 const PLACES = { fridge: 'Fridge', counter: 'Counter', cupboard: 'Cupboard', freezer: 'Freezer', other: 'No storage time' };
 const SOON = 3;
+
+const MEAL_ERRORS: Record<string, string> = {
+  offline: 'No signal. Try again when you have one.',
+  'ai-off': 'Meal ideas are switched off right now.',
+  'slow-down': 'Too many requests. Wait a minute and try again.',
+};
+
+function MealIdea({ foodIds }: { foodIds: string[] }) {
+  const [state, setState] = useState<{ busy?: boolean; meal?: Meal | null; error?: string }>({});
+  const ask = async () => {
+    setState({ busy: true });
+    try {
+      setState(await getMeal(foodIds));
+    } catch (error) {
+      const code = error instanceof ApiFailure ? error.code : '';
+      setState({ error: MEAL_ERRORS[code] ?? 'That did not work. Try again.' });
+    }
+  };
+  const { busy, meal, error } = state;
+  return (
+    <section aria-live="polite">
+      {meal && (
+        <>
+          <p className="dim">AI suggestion</p>
+          <h2>{meal.title}</h2>
+          <p className="dim">Uses {meal.uses.map((id) => FOOD_BY_ID.get(id)?.name).join(', ')}.</p>
+          <ol className="steps">{meal.steps.map((step, i) => <li key={i}>{step}</li>)}</ol>
+        </>
+      )}
+      {meal === null && <p className="dim">No meal idea for these foods.</p>}
+      {error && <p className="dim">{error}</p>}
+      <div className="btns">
+        <button className="btn full" disabled={busy} onClick={ask}>{busy ? 'Thinking' : meal ? 'Another idea' : 'Suggest a meal'}</button>
+      </div>
+    </section>
+  );
+}
 
 export function Fridge({ store, go }: { store: Store; go: Nav['go'] }) {
   const toast = useToast();
@@ -65,6 +105,7 @@ export function Fridge({ store, go }: { store: Store; go: Nav['go'] }) {
             </div>
           </section>
         ))}
+        {foods.length > 0 && <MealIdea foodIds={[...new Set(foods.map((f) => f.id))].slice(0, 30)} />}
         {!here.length && (
           <div className="btns"><button className="btn go full" onClick={() => go('add')}>Start a new shop</button></div>
         )}
