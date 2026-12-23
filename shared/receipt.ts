@@ -1,3 +1,4 @@
+import { toId } from './names.ts';
 import type { BasketItem } from './types.ts';
 
 export interface ReceiptLine {
@@ -25,7 +26,7 @@ export function mergeReceipt(
     let bestGap = Infinity;
     for (const line of lines) {
       if (line.foodId !== item.foodId || matched.has(line)) continue;
-      const sameBrand = item.brand !== null && line.brand === item.brand;
+      const sameBrand = item.brand !== null && line.brand !== null && toId(line.brand) === toId(item.brand);
       const gap = Math.abs(line.grams - item.grams);
       if (best === undefined || (sameBrand && !bestSameBrand) || (sameBrand === bestSameBrand && gap < bestGap)) {
         best = line;

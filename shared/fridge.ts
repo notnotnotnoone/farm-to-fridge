@@ -1,4 +1,4 @@
-import { footprint } from './emissions.ts';
+import { footprint, hasUsableGrams } from './emissions.ts';
 import type { BasketItem, Food, StorageFile } from './types.ts';
 
 export interface FridgeItem extends BasketItem {
@@ -42,7 +42,7 @@ export function wastedKg(items: FridgeItem[], foods: ReadonlyMap<string, Food>):
   for (const item of items) {
     if (item.state !== 'tossed') continue;
     const food = item.foodId === null ? undefined : foods.get(item.foodId);
-    if (food) total += footprint(food, item.grams, item.local).total;
+    if (food && hasUsableGrams(item.grams)) total += footprint(food, item.grams, item.local).total;
   }
   return total;
 }

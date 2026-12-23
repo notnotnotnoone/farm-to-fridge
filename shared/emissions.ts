@@ -9,6 +9,9 @@ export const LOCAL_TRANSPORT_PER_KG = 0.0639;
 // kg CO2e per km for an average car (US EPA, 400 g per mile).
 const KG_PER_KM_DRIVEN = 0.2486;
 
+export const hasUsableGrams = (grams: unknown): grams is number =>
+  typeof grams === 'number' && Number.isFinite(grams) && grams > 0;
+
 export function footprint(food: Food, grams: number, local = false): Footprint {
   if (!Number.isFinite(grams) || grams <= 0) {
     throw new RangeError(`grams must be a positive finite number, got ${grams}`);
@@ -37,7 +40,7 @@ export function basketTotal(
   let estimate = false;
   for (const item of items) {
     const food = item.foodId === null ? undefined : foods.get(item.foodId);
-    if (!food) {
+    if (!food || !hasUsableGrams(item.grams)) {
       notIncluded++;
       continue;
     }

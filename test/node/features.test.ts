@@ -127,6 +127,13 @@ describe('wastedKg', () => {
     const t = new Map<string, Food>([['x', { ...mk('x', 2, 'X'), perKg: { farm: 2, factory: 0, packaging: 0, transport: 1, store: 0, home: 0 } }]]);
     expect(wastedKg(items, t)).toBeCloseTo(3 + 2.0639);
   });
+  test('leaves out a tossed item with a bad weight', () => {
+    const bad = [0, -1, NaN, Infinity].map((grams, i): FridgeItem => ({
+      ...base, key: `b${i}`, foodId: 'x', grams, local: false, state: 'tossed',
+    }));
+    const good: FridgeItem = { ...base, key: 'g', foodId: 'x', grams: 1000, local: false, state: 'tossed' };
+    expect(wastedKg([...bad, good], foods)).toBeCloseTo(2);
+  });
 });
 
 describe('mergeReceipt', () => {
@@ -147,6 +154,11 @@ describe('mergeReceipt', () => {
     const r = mergeReceipt([scanned('eggs', 'Happy', 600)], lines);
     expect(r.already.map((l) => l.raw)).toEqual(['b']);
     expect(r.added.map((l) => l.raw)).toEqual(['a']);
+  });
+  test('brands match whatever the capitals, accents or spacing', () => {
+    const lines = [line('a', 'eggs', 'Other', 600), line('b', 'eggs', 'Kraft', 100)];
+    const r = mergeReceipt([scanned('eggs', 'KRAFT', 600)], lines);
+    expect(r.already.map((l) => l.raw)).toEqual(['b']);
   });
   test('closest weight when brands do not decide', () => {
     const lines = [line('a', 'eggs', null, 100), line('b', 'eggs', null, 550)];

@@ -25,6 +25,13 @@ test('basket counts items it could not include', () => {
   const t = basketTotal(items, new Map([['x', food]]));
   expect(t.total).toBeCloseTo(1.7); expect(t.notIncluded).toBe(2); expect(t.items).toEqual([{ key: 'a', total: t.total }]);
 });
+test('basket leaves out an item with a bad weight and counts it as not included', () => {
+  const items = [{ key: 'a', foodId: 'x', grams: 1000 }, { key: 'b', foodId: 'x', grams: 0 },
+    { key: 'c', foodId: 'x', grams: -5 }, { key: 'd', foodId: 'x', grams: NaN },
+    { key: 'e', foodId: 'x', grams: Infinity }, { key: 'f', foodId: 'x', grams: '12' }] as unknown as BasketItem[];
+  const t = basketTotal(items, new Map([['x', food]]));
+  expect(t.total).toBeCloseTo(1.7); expect(t.notIncluded).toBe(5); expect(t.items.map((i) => i.key)).toEqual(['a']);
+});
 test('empty basket is zero', () => expect(basketTotal([], new Map()).total).toBe(0));
 test('driving and display', () => {
   expect(kmDriven(3.62)).toBe(15); expect(kmDriven(0.01)).toBe(1); expect(kmDriven(0)).toBe(0);
