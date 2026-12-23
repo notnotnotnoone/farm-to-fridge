@@ -19,6 +19,12 @@ try {
   const see = (text: string | RegExp) => page.getByText(text).first().waitFor({ timeout: 5000 });
   await page.getByRole('heading', { level: 1 }).waitFor({ timeout: 5000 });
 
+  await page.getByRole('button', { name: 'Try a sample basket' }).click();
+  await see('9 foods, biggest first');
+  await see('peanut butter');
+  await page.reload();
+  await see('9 foods, biggest first');
+
   if (shot) await page.screenshot({ path: shot, fullPage: true });
 } finally {
   await context.close();

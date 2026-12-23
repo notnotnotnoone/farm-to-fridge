@@ -1,0 +1,82 @@
+import { useState } from 'react';
+import type { FridgeItem } from '../../shared/fridge.ts';
+import type { BasketItem } from '../../shared/types.ts';
+import { FOOD_BY_ID } from './data.ts';
+
+export type Shop = { date: string; total: number; items: BasketItem[] };
+export type State = { basket: BasketItem[]; fridge: FridgeItem[]; shops: Shop[] };
+
+export const emptyState: State = { basket: [], fridge: [], shops: [] };
+const KEY = 'ftf.v1';
+
+// Saved data may be from an older version or edited by hand, so only well-formed rows survive.
+const isItem = (value: unknown): value is BasketItem => {
+  const i = value as BasketItem;
+  return (
+    !!i && typeof i.key === 'string' && typeof i.name === 'string' && typeof i.grams === 'number' &&
+    (i.foodId === null || typeof i.foodId === 'string')
+  );
+};
+const list = <T>(value: unknown, ok: (v: unknown) => boolean): T[] => (Array.isArray(value) ? (value.filter(ok) as T[]) : []);
+
+export function loadState(storage: Pick<Storage, 'getItem'>): State {
+  try {
+    const saved = JSON.parse(storage.getItem(KEY) ?? '{}') as Partial<State> | null;
+    return {
+      basket: list<BasketItem>(saved?.basket, isItem),
+      fridge: list<FridgeItem>(saved?.fridge, (v) => isItem(v) && typeof (v as FridgeItem).boughtOn === 'string'),
+      shops: list<Shop>(saved?.shops, (v) => !!v && typeof (v as Shop).date === 'string' && Array.isArray((v as Shop).items)),
+    };
+  } catch {
+    return emptyState;
+  }
+}
+
+export function saveState(storage: Pick<Storage, 'setItem'>, state: State): void {
+  try {
+    storage.setItem(KEY, JSON.stringify(state));
+  } catch {
+    // Storage is full or blocked: the basket still works until the page closes.
+  }
+}
+
+let made = 0;
+export const newKey = () => `${Date.now().toString(36)}-${(made++).toString(36)}`;
+
+export const addItem = (state: State, item: Omit<BasketItem, 'key'>): State => ({
+  ...state,
+  basket: [...state.basket, { ...item, key: newKey() }],
+});
+export const updateItem = (state: State, key: string, patch: Partial<BasketItem>): State => ({
+  ...state,
+  basket: state.basket.map((i) => (i.key === key ? { ...i, ...patch } : i)),
+});
+export const removeItem = (state: State, key: string): State => ({
+  ...state,
+  basket: state.basket.filter((i) => i.key !== key),
+});
+
+const SAMPLE: [foodId: string, grams: number][] = [
+  ['peanut-butter', 1000], ['chocolate-hazelnut-spread', 400], ['chicken-breast', 500], ['cheddar', 400],
+  ['2-milk', 2060], ['chocolate-wafer-bar', 180], ['frozen-waffles', 560], ['eggs', 600], ['bananas', 1000],
+];
+
+export const loadSample = (state: State): State => ({
+  ...state,
+  basket: SAMPLE.map(([foodId, grams]) => ({
+    key: newKey(), foodId, name: FOOD_BY_ID.get(foodId)?.name ?? foodId, brand: null, grams, gramsFrom: 'typical', local: false,
+  })),
+});
+
+export function useStore() {
+  const [state, setState] = useState(() => loadState(localStorage));
+  const set = (change: (s: State) => State) =>
+    setState((before) => {
+      const next = change(before);
+      saveState(localStorage, next);
+      return next;
+    });
+  return { state, set };
+}
+
+export type Store = ReturnType<typeof useStore>;

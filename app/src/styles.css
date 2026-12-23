@@ -66,3 +66,10 @@ nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-w
 }
 @media (min-width:960px) and (max-width:1239px){#app[data-r=basket] .num~.pw{position:relative;inset:auto}.num b{font-size:104px}#app:is([data-r=food],[data-r=farm]) .sub{max-width:150px}#app:is([data-r=food],[data-r=farm]) .num~.pw{inset:52px 16px 16px 26%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* additions for the app */
+strong.food::first-letter,h1::first-letter{text-transform:uppercase}
+button.row{text-align:left}
+.drivers{list-style:none;padding:0 0 12px 50px;display:grid;gap:4px;font-size:15px}.drivers li{display:flex;justify-content:space-between;gap:12px}
+.farm{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--soft)}.farm input{width:20px;height:20px;accent-color:var(--deep)}
+.result+.result{border-top:1px solid var(--line)}.result .row{border:0}
+.grams{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}.grams input{width:110px;height:48px;border:0;border-radius:24px;background:var(--tint);padding:0 16px;font-size:17px;text-align:right}

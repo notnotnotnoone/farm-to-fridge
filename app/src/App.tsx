@@ -1,11 +1,17 @@
 import { useEffect } from 'react';
 import { Tabs } from './components/Tabs.tsx';
 import { ToastProvider } from './components/Toast.tsx';
-import { TopBar } from './components/TopBar.tsx';
-import { useRoute } from './router.ts';
+import { useRoute, type Screen } from './router.ts';
+import { Add } from './screens/Add.tsx';
+import { Basket } from './screens/Basket.tsx';
+import { Item } from './screens/Item.tsx';
+import { useStore } from './store.ts';
+
+const HAS_TABS: Screen[] = ['add', 'basket', 'fridge', 'owners'];
 
 export default function App() {
   const { route, go, back } = useRoute();
+  const store = useStore();
   useEffect(() => {
     const escape = (e: KeyboardEvent) => e.key === 'Escape' && document.querySelector('[aria-label="Back"]') && back();
     addEventListener('keydown', escape);
@@ -13,13 +19,12 @@ export default function App() {
   });
   return (
     <ToastProvider>
-      <div id="app" className="tabs" data-r={route.screen}>
+      <div id="app" className={HAS_TABS.includes(route.screen) ? 'tabs' : ''} data-r={route.screen}>
         <Tabs current={route.screen} go={go} />
         <main>
-          <section id="stage">
-            <TopBar title="Farm to Fridge" />
-          </section>
-          <section id="panel" aria-label="Details" />
+          {route.screen === 'basket' ? <Basket store={store} go={go} />
+            : route.screen === 'item' ? <Item store={store} go={go} back={back} id={route.id} />
+            : <Add store={store} go={go} />}
         </main>
       </div>
     </ToastProvider>
