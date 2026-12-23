@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Tabs } from './components/Tabs.tsx';
 import { ToastProvider } from './components/Toast.tsx';
 import { useRoute, type Screen } from './router.ts';
@@ -22,6 +22,14 @@ export default function App() {
     addEventListener('keydown', escape);
     return () => removeEventListener('keydown', escape);
   });
+  // Move to the new screen's heading, so a screen reader and the keyboard start there.
+  const shown = useRef(`${route.screen}/${route.id}`);
+  useEffect(() => {
+    const next = `${route.screen}/${route.id}`;
+    if (shown.current === next) return;
+    shown.current = next;
+    document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
+  }, [route.screen, route.id]);
   return (
     <ToastProvider>
       <div id="app" className={HAS_TABS.includes(route.screen) ? 'tabs' : ''} data-r={route.screen}>

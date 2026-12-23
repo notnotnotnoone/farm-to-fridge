@@ -20,3 +20,19 @@ Targets: at least 5 students on a real shop, and at least 10 real receipts. Only
 
 | Product | Read by camera? | Food it matched | Right? |
 | --- | --- | --- | --- |
+
+## Screen checks (run by Claude, December 23, 2026)
+
+Real Chrome, headless, at 320, 390 and 1440 px wide, on every screen. No phone and no real screen reader yet.
+
+| Check | Found | After the fix |
+| --- | --- | --- |
+| Sideways scrolling | None | None |
+| Controls without a name, images without alt text | None | None |
+| Screen changes move focus to the new heading | No | Yes |
+| Foods/Owners switch height | 40 px | 44 px |
+| Standalone link height | 28 px | 44 px or more |
+| Laptop layout | Fixed at 800 px tall | Fills the window |
+| About page on privacy | Said camera pictures are never uploaded (wrong for receipts) | Says receipt photos go to an AI service |
+
+Load on a throttled "Slow 4G" profile (1.4 Mbit/s down, 563 ms delay, empty cache, local server with no compression): first screen 3.8 s, first number after one tap 3.9 s. Not measured on the deployed site.

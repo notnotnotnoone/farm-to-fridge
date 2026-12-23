@@ -93,6 +93,22 @@ try {
   await see('Lower CO2e options');
   if (shot) await page.screenshot({ path: shot.replace('.png', '-item.png'), fullPage: true });
 
+  // A screen reader is told about a new screen, targets are thumb sized, and the laptop panel fills the window.
+  await page.goto(`${base}/#add`);
+  await page.getByRole('button', { name: 'Basket', exact: true }).click();
+  await page.waitForFunction("document.activeElement?.tagName === 'H1'", undefined, { timeout: 5000 });
+  const height = async (role: 'button' | 'link', name: string) => (await page.getByRole(role, { name }).first().boundingBox())!.height;
+  if ((await height('button', 'Owners')) < 44) errors.push('Owners toggle is under 44px');
+  await page.goto(`${base}/#about`);
+  if ((await height('link', 'US EPA')) < 44) errors.push('About links are under 44px');
+  await see('A receipt photo is sent to an AI service to be read');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${base}/#basket`);
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  const panel = (await page.locator('#panel').boundingBox())!;
+  if (panel.y + panel.height < 899) errors.push('laptop panel stops short of the bottom');
+  await page.setViewportSize({ width: 390, height: 844 });
+
   if (shot) await page.screenshot({ path: shot, fullPage: true });
 } finally {
   await context.close();

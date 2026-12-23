@@ -37,7 +37,7 @@ export function About({ back }: { back: Nav['back'] }) {
         </section>
         <section>
           <h2>Your data</h2>
-          <p>There's no account. Your basket and fridge stay on this device. Camera pictures are read on your phone and never uploaded.</p>
+          <p>There's no account. Your basket and fridge stay on this device, and barcodes are read on your phone. A receipt photo is sent to an AI service to be read, and our server doesn't keep it. Cover card and loyalty numbers first. Meal ideas send the names of the foods in your fridge.</p>
           <p className="dim">Product names and barcodes come from <Link href="https://world.openfoodfacts.org/">Open Food Facts</Link>, under the ODbL licence.</p>
         </section>
       </section>
