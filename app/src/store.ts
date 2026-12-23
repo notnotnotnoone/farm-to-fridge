@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { FridgeItem } from '../../shared/fridge.ts';
+import { basketTotal } from '../../shared/emissions.ts';
 import { mergeReceipt, type ReceiptLine } from '../../shared/receipt.ts';
 import type { BasketItem } from '../../shared/types.ts';
 import { FOOD_BY_ID } from './data.ts';
@@ -70,6 +71,26 @@ export function addReceipt(state: State, lines: ReceiptLine[]): State {
   }
   return { ...state, basket };
 }
+
+export const localDate = (now = new Date()) =>
+  `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+export function doneShopping(state: State, today: string): State {
+  if (!state.basket.length) return state;
+  return {
+    basket: [],
+    fridge: [...state.fridge, ...state.basket.map((i): FridgeItem => ({ ...i, boughtOn: today, state: 'here' }))],
+    shops: [...state.shops, { date: today, total: basketTotal(state.basket, FOOD_BY_ID).total, items: state.basket }],
+  };
+}
+
+export const markItem = (state: State, key: string, to: FridgeItem['state']): State => ({
+  ...state,
+  fridge: state.fridge.map((i) => (i.key === key ? { ...i, state: to } : i)),
+});
+
+export const wastedDollars = (fridge: FridgeItem[]) =>
+  fridge.reduce((sum, i) => sum + (i.state === 'tossed' ? (i.price ?? 0) : 0), 0);
 
 const SAMPLE: [foodId: string, grams: number][] = [
   ['peanut-butter', 1000], ['chocolate-hazelnut-spread', 400], ['chicken-breast', 500], ['cheddar', 400],

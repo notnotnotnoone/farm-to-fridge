@@ -9,7 +9,8 @@ import { build } from './models.js';
 export type Spec =
   | { kind: 'trail'; food: Food; stages: PerStage }
   | { kind: 'basket'; items: { key: string; food: Food; kg: number }[] }
-  | { kind: 'thumb'; food: Food };
+  | { kind: 'thumb'; food: Food }
+  | { kind: 'fridge'; foods: Food[] };
 
 export type Built = {
   scene: T.Scene;
@@ -113,6 +114,23 @@ function ground(scene: T.Scene) {
   scene.add(plane);
 }
 
+// An open fridge with up to twelve foods on its shelves. The rest are in the list below it.
+function fridge(scene: T.Scene, foods: Food[]) {
+  const wall = (w: number, h: number, d: number, colour: string, x: number, y: number, z: number) =>
+    add(scene, new T.Mesh(box(w, h, d, 0.12), material(colour)), x, y, z);
+  slab(scene, 0, 0, 9, 5, '#ffa3cb', 0);
+  wall(7, 0.5, 2.6, '#ff6b1a', 0, 0.25, 0);
+  wall(7, 0.6, 2.6, '#ff6b1a', 0, 7.5, 0);
+  wall(0.4, 7.4, 2.6, '#ff6b1a', -3.3, 3.8, 0);
+  wall(0.4, 7.4, 2.6, '#ff6b1a', 3.3, 3.8, 0);
+  wall(6.6, 7, 0.3, '#fff6e0', 0, 3.8, -1.15);
+  for (const y of [2.6, 5]) wall(6.4, 0.14, 2.2, '#8fdcff', 0, y, 0);
+  foods.slice(0, 12).forEach((food, i) => {
+    const shelf = [5.07, 2.67, 0.5][Math.floor(i / 4)]!;
+    prop(scene, food.look.model, -2.25 + (i % 4) * 1.5, shelf, 0.2, 1.35, 0.3, food.look.colors);
+  });
+}
+
 export function buildScene(spec: Spec): Built {
   const scene = new T.Scene();
   const built: Built = { scene, tags: [], hits: [] };
@@ -122,6 +140,10 @@ export function buildScene(spec: Spec): Built {
     return built;
   }
   ground(scene);
+  if (spec.kind === 'fridge') {
+    fridge(scene, spec.foods);
+    return built;
+  }
 
   if (spec.kind === 'trail') {
     const lands = trailLayout(spec.stages);

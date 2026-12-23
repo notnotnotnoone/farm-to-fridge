@@ -5,6 +5,7 @@ import { useRoute, type Screen } from './router.ts';
 import { About } from './screens/About.tsx';
 import { Add } from './screens/Add.tsx';
 import { Basket } from './screens/Basket.tsx';
+import { Fridge } from './screens/Fridge.tsx';
 import { Item } from './screens/Item.tsx';
 import { Receipt } from './screens/Receipt.tsx';
 import { useStore } from './store.ts';
@@ -28,6 +29,7 @@ export default function App() {
             : route.screen === 'item' ? <Item store={store} go={go} back={back} id={route.id} />
             : route.screen === 'about' ? <About back={back} />
             : route.screen === 'receipt' ? <Receipt store={store} go={go} back={back} />
+            : route.screen === 'fridge' ? <Fridge store={store} go={go} />
             : <Add store={store} go={go} />}
         </main>
       </div>

@@ -64,6 +64,13 @@ try {
   await see(/foods, biggest first/);
   await page.unroute('**/api/receipt');
 
+  await page.getByRole('button', { name: 'Done, put it in the fridge' }).click();
+  await see('Tossed so far');
+  await page.getByRole('button', { name: /^Tossed the/ }).first().click();
+  await see(/These emissions happened/);
+  if (gl) await page.getByRole('img', { name: /fridge/ }).waitFor({ timeout: 20_000 });
+  if (shot) await page.screenshot({ path: shot.replace('.png', '-fridge.png') });
+
   if (shot) await page.screenshot({ path: shot, fullPage: true });
 } finally {
   await context.close();

@@ -9,7 +9,22 @@ import { useToast } from '../components/Toast.tsx';
 import { TopBar } from '../components/TopBar.tsx';
 import { FOOD_BY_ID } from '../data.ts';
 import type { Nav } from '../router.ts';
-import { loadSample, removeItem, type Store } from '../store.ts';
+import { doneShopping, loadSample, localDate, removeItem, type Store } from '../store.ts';
+
+function PastShops({ store }: { store: Store }) {
+  const { shops } = store.state;
+  if (!shops.length) return null;
+  return (
+    <section>
+      <h2>Past shops</h2>
+      <div className="list">
+        {[...shops].reverse().map((shop, i) => (
+          <FoodRow key={i} title={shop.date} detail={`${shop.items.length} ${shop.items.length === 1 ? 'food' : 'foods'}`} value={formatKg(shop.total)} />
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export function Basket({ store, go }: { store: Store; go: Nav['go'] }) {
   const toast = useToast();
@@ -36,6 +51,7 @@ export function Basket({ store, go }: { store: Store; go: Nav['go'] }) {
             <button className="btn go" onClick={() => go('add')}>Add a food</button>
             <button className="btn" onClick={() => store.set(loadSample)}>Try a sample</button>
           </div>
+          <div style={{ marginTop: 30 }}><PastShops store={store} /></div>
         </section>
       </>
     );
@@ -84,6 +100,12 @@ export function Basket({ store, go }: { store: Store; go: Nav['go'] }) {
           <p className="dim">Tap a stage to see which foods drive it.</p>
           <StageList stages={total.stages} drivers={drivers} />
         </section>
+        <section>
+          <button className="btn go full" onClick={() => { store.set((s) => doneShopping(s, localDate())); go('fridge'); }}>
+            Done, put it in the fridge
+          </button>
+        </section>
+        <PastShops store={store} />
         <section>
           <p className="dim">French averages for each kind of food, not measurements of your exact products.</p>
         </section>
