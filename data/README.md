@@ -39,7 +39,7 @@ npm run test:node
 - Mushrooms and white mushrooms: no raw mushroom entry, only sauces, soups and dishes.
 - Protein powder: most is whey; Agribalyse has no whey powder and textured soy would understate it.
 
-## The 20 matches to check first
+## The matches to check first
 
 1. chocolate chips -> Dark chocolate bar, less than 70% cocoa (19.0 kg per kg). Chips are usually semi-sweet, so this may be high.
 2. instant coffee -> Coffee, ground (8.4). Instant powder is probably lower.
@@ -48,16 +48,15 @@ npm run test:node
 5. hamburger -> Hamburger from a fast-food restaurant (18.6 per kg; 200 g for one burger). The restaurant entry includes the bun and sauce.
 6. chili con carne -> Chili con carne (19.6). Prepared dish; the recipe may differ a lot.
 7. fried rice -> Rice, cooked, unsalted (1.2). Fried rice has oil and egg; the cooked entry is the nearest.
-8. smoked salmon -> Trout, farmed, smoked (7.1). Trout stands in for salmon.
-9. salsa -> Basque-style tomato sauce with sweet peppers, prepacked (1.2). No salsa entry.
-10. pickles, relish -> Cucumber, raw (0.5). No pickled entry; brine and sugar are ignored.
-11. kimchi -> Chinese cabbage, raw (0.8). Kimchi is fermented and seasoned; no entry.
-12. almond butter -> Almond, peeled, raw (2.6). No nut butter entry.
-13. cashew butter -> Cashew nut, grilled, salted (3.6). No raw cashew butter entry.
-14. evaporated milk -> Condensed milk, without sugar, whole (2.5). Evaporated milk is close to this.
-15. canned chicken -> Chicken breast, without skin, cooked (7.5).
-16. pie -> Apple pie with custard and apple alcohol (2.9). Generic pie; the fruit varies.
-17. chili powder -> Paprika (9.4). No chili powder entry.
-18. fruit bar -> Biscuit filled with fruit paste (3.0). Fruit leather or bar is not in Agribalyse.
-19. plum sauce -> Sweet and sour sauce, prepacked (1.2). Plum sauce is close to it.
-20. quinoa -> Quinoa, raw (5.9). Matched by name, so this is a reliable entry, but quinoa has a high footprint for its weight and it is worth a second look.
+8. salsa -> Basque-style tomato sauce with sweet peppers, prepacked (1.2). No salsa entry.
+9. pickles, relish -> Cucumber, raw (0.5). No pickled entry; brine and sugar are ignored.
+10. kimchi -> Chinese cabbage, raw (0.8). Kimchi is fermented and seasoned; no entry.
+11. almond butter -> Almond, peeled, raw (2.6). No nut butter entry.
+12. cashew butter -> Cashew nut, grilled, salted (3.6). No raw cashew butter entry.
+13. evaporated milk -> Condensed milk, without sugar, whole (2.5). Evaporated milk is close to this.
+14. canned chicken -> Chicken breast, without skin, cooked (7.5).
+15. pie -> Apple pie with custard and apple alcohol (2.9). Generic pie; the fruit varies.
+16. chili powder -> Paprika (9.4). No chili powder entry.
+17. fruit bar -> Biscuit filled with fruit paste (3.0). Fruit leather or bar is not in Agribalyse.
+18. plum sauce -> Sweet and sour sauce, prepacked (1.2). Plum sauce is close to it.
+19. quinoa -> Quinoa, raw (5.9). Matched by name, so this is a reliable entry, but quinoa has a high footprint for its weight and it is worth a second look.

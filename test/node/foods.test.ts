@@ -106,6 +106,13 @@ test('storage texts are short and name no foods', () => {
   }
 });
 
+test('foods with a cooked or prepared storage time have a day count', () => {
+  for (const id of ['cooked-rice', 'fried-rice', 'sushi', 'sandwich', 'sub-sandwich', 'ham', 'poutine']) {
+    const s = storageOf(id);
+    expect(s.days, id).not.toBeNull();
+  }
+});
+
 test('there are at most 50 storage classes', () => {
   expect(Object.keys(storage).length).toBeLessThanOrEqual(50);
 });

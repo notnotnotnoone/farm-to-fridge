@@ -29,12 +29,6 @@
     "text": "3 to 4 weeks",
     "sourceUrl": "https://hgic.clemson.edu/factsheet/food-storage-refrigerator-freezer/"
   },
-  "cooked-meat": {
-    "place": "fridge",
-    "days": 3,
-    "text": "3 to 4 days",
-    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
-  },
   "counter-bread": {
     "place": "counter",
     "days": 3,
@@ -117,6 +111,12 @@
     "place": "fridge",
     "days": 3,
     "text": "3 to 7 days",
+    "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
+  },
+  "leftovers-cooked": {
+    "place": "fridge",
+    "days": 3,
+    "text": "3 to 4 days",
     "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
   },
   "muffins-pancakes": {
@@ -227,7 +227,7 @@
     "text": "2 to 3 days",
     "sourceUrl": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/"
   },
-  "raw-shrimp": {
+  "raw-shellfish": {
     "place": "fridge",
     "days": 1,
     "text": "1 to 2 days",
