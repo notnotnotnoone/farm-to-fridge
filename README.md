@@ -6,26 +6,26 @@ The emissions are averages for a kind of food in France. They are not the footpr
 
 ## What works
 
-- Barcode lookup from a local file of 117,345 products (Open Food Facts).
-- Store-printed codes (UPC-A starting with 2, for weighed and deli items) are recognised and not looked up.
+- Barcode lookup from a local file of 117,248 products (Open Food Facts). The file holds only products sold in Canada; the build keeps only those.
+- Store-printed codes are recognised and not looked up. These are the codes shops print on weighed and deli items: 12-digit UPC-A starting with 2, 13-digit codes starting with 02 or 20 to 29, and 8-digit codes starting with 2.
 - Exact food names match a food in the emissions table, for example "Peanut Butter".
 - Brand lookup for the 5 brands in the brand table.
 - Storage times, swap groups and company ratings are in data files. The app does not show them yet.
 
 ## What doesn't work yet
 
-- AI matching. A product or name that is not an exact food name answers `no-match` with reason `ai-off`.
+- AI matching. A scanned product whose name is not an exact food name, or whose category disagrees with that food, answers `no-match` with reason `ai-off`. A product with no category and an exact food name shows that food as a closest guess.
 - Receipts.
 - Meal ideas.
 - Owner guesses for brands outside the table.
 - The screens.
 - The full brand table. It has 5 brands. The 3,000-brand table is its own plan.
 - Deploying. Nothing is deployed. The `database_id` in `wrangler.jsonc` is a placeholder.
-- Products that are not in the local file are looked up live on Open Food Facts. That code is written but was not tested, because the smoke test only uses local data.
+- Products that are not in the local file are looked up live on Open Food Facts. The unit tests cover this with a stand-in for Open Food Facts. The smoke test does not use it.
 
 ## Setup
 
-You need Node 22.19 (tested with v22.19.0).
+You need Node 22.18 or newer (tested on 22.19.0).
 
 1. Install the packages:
 
@@ -69,12 +69,14 @@ Everything runs locally. Wrangler is used in local mode only.
 
 `DAILY_CAP_USD` in `wrangler.jsonc`, under `vars`, is the cap for AI calls in US dollars per UTC day. It is `"2"` now. To change it, edit the value and restart `npm run dev`. When the cap is reached, AI calls stop until the next UTC day.
 
-Each visitor may make 15 paid-call requests a minute. That limit is set in `wrangler.jsonc` under `ratelimits`.
+AI is off, so nothing spends yet.
+
+Each visitor may make 15 paid-call requests a minute. The limit also covers live Open Food Facts lookups. It is set in `wrangler.jsonc` under `ratelimits`.
 
 ## Routes
 
 - `GET /api/health`
-- `GET /api/product/:code` with an optional `?format=` of `ean_13`, `ean_8`, `upc_a` or `upc_e`
+- `GET /api/product/:code` with an optional `?format=` of `ean_13`, `ean_8`, `upc_a` or `upc_e`. A visitor over the limit gets `no-match` with reason `slow-down` for a product in the local file, and 429 for one that needs Open Food Facts.
 - `POST /api/match` with JSON `{ "name": "..." }`
 - `GET /api/brand?name=...`
 
@@ -86,6 +88,8 @@ The files the app reads are in `public/data/`:
 - `products/`: barcode lookups, split into 1,000 shard files by the last three digits of the barcode, plus `about.json`. This folder is not in git. Build it with the steps below.
 - `brands.json` and `company-ratings.json`: copied from `data/`.
 
+`storage.json` and `swap-groups.json` are only in `data/` for now. The Worker does not serve them.
+
 The source files are in `data/`. Its own `README.md` lists the sources and the foods left out.
 
 To rebuild each file, run the `npm` script named in `package.json`:
@@ -96,8 +100,8 @@ To rebuild each file, run the `npm` script named in `package.json`:
 
 ## Credits
 
-- **Emissions:** Agribalyse 3.1 by ADEME, Licence Ouverte (Etalab 2.0). Dataset `agribalyse-31-detail-par-etape`.
-- **Products:** Open Food Facts, ODbL 1.0. These stay in their own files.
+- **Emissions:** [Agribalyse](https://agribalyse.ademe.fr/) 3.1 by ADEME, Licence Ouverte (Etalab 2.0). Dataset `agribalyse-31-detail-par-etape`.
+- **Products:** [Open Food Facts](https://world.openfoodfacts.org/), ODbL 1.0. These stay in their own files.
 - **Company ratings:** World Benchmarking Alliance, 2026 Food and Agriculture Benchmark, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Storage times:**
   - Health Canada, ["Safe food storage"](https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage/)

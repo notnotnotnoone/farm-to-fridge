@@ -19,6 +19,8 @@
   "ratelimits": [
     { "name": "AI_LIMIT", "namespace_id": "1001", "simple": { "limit": 15, "period": 60 } }
   ],
+  // Off on purpose: request URLs hold barcodes, so request logs would record what people scan.
+  "observability": { "enabled": false },
   "vars": {
     "DAILY_CAP_USD": "2",
     "OFF_USER_AGENT": "grocery-emissions-app/0.1"
