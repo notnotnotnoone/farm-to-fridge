@@ -34,7 +34,7 @@ export async function fetchHtml(url: string): Promise<string | null> {
       }
       chunks.push(value);
     }
-    return new TextDecoder().decode(await new Blob(chunks).arrayBuffer());
+    return new TextDecoder().decode(await new Blob(chunks as BlobPart[]).arrayBuffer());
   } catch {
     return null;
   }

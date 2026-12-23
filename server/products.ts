@@ -85,7 +85,7 @@ async function readCapped(res: Response): Promise<string> {
     }
     chunks.push(value);
   }
-  return new TextDecoder().decode(await new Blob(chunks).arrayBuffer());
+  return new TextDecoder().decode(await new Blob(chunks as BlobPart[]).arrayBuffer());
 }
 
 async function fetchFromOpenFoodFacts(env: Env, code: string): Promise<ProductRow | null> {
