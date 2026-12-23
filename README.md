@@ -1,6 +1,6 @@
 # Farm to Fridge
 
-Farm to Fridge shows the greenhouse gas emissions of a grocery basket. This repo has the backend: the emissions maths, the food and product data, and a small API for Vercel. The screens are not built yet.
+Farm to Fridge shows the greenhouse gas emissions of a grocery basket. This repo has the backend: the emissions maths, the food and product data, a phone web app and a small API for Vercel. The receipt, fridge and owner screens are not built yet.
 
 The emissions are averages for a kind of food in France. They are not the footprint of one exact brand or product.
 
@@ -18,7 +18,7 @@ The emissions are averages for a kind of food in France. They are not the footpr
 - Receipts.
 - Meal ideas.
 - Live owner guesses for brands in neither file.
-- The screens.
+- The receipt, fridge and owner screens.
 - The full brand table. It has 5 brands. The 3,000-brand table is its own plan.
 - A production deploy. It needs the Upstash Redis add-on; without it the API refuses to start in production.
 - Products that are not in the local file are looked up live on Open Food Facts. The unit tests cover this with a stand-in for Open Food Facts. The smoke test does not use it.
@@ -51,7 +51,9 @@ You need Node 22.18 or newer (tested on 22.19.0).
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev:api` | Start the local API |
+| `npm run build` then `npm run dev:api` | Serve the app and API on port 8787 |
+| `npm run dev` | Vite dev server for the app (needs the API running) |
+| `node scripts/smoke-ui.ts` | Drive the built app in Chrome |
 | `node scripts/smoke.ts` | Check a running server |
 | `npm test` | Run the tests |
 | `npm run types` | Check the types |

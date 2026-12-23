@@ -36,6 +36,9 @@ try {
   if (shot) await page.screenshot({ path: shot.replace('.png', '-item.png') });
 
   await page.goto(base + '/#add');
+  await page.getByRole('button', { name: 'How the numbers work' }).click();
+  await see('Real averages, added up');
+  await page.getByRole('button', { name: 'Back' }).click();
   const [code, row] = Object.entries(JSON.parse(readFileSync('public/data/products/000.json', 'utf8')) as Record<string, [string]>)[0]!;
   await page.getByLabel('Type the barcode').fill(code);
   await page.getByRole('button', { name: 'Look up' }).click();

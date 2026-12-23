@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Tabs } from './components/Tabs.tsx';
 import { ToastProvider } from './components/Toast.tsx';
 import { useRoute, type Screen } from './router.ts';
+import { About } from './screens/About.tsx';
 import { Add } from './screens/Add.tsx';
 import { Basket } from './screens/Basket.tsx';
 import { Item } from './screens/Item.tsx';
@@ -24,6 +25,7 @@ export default function App() {
         <main>
           {route.screen === 'basket' ? <Basket store={store} go={go} />
             : route.screen === 'item' ? <Item store={store} go={go} back={back} id={route.id} />
+            : route.screen === 'about' ? <About back={back} />
             : <Add store={store} go={go} />}
         </main>
       </div>

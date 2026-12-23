@@ -49,7 +49,7 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
   return (
     <>
       <section id="stage">
-        <TopBar title="Add your groceries" />
+        <TopBar title="Add your groceries" right={<button className="round" aria-label="How the numbers work" onClick={() => go('about')}><Icon name="info" /></button>} />
         <p className="big">See what your basket costs the planet</p>
         <p className="sub" style={{ paddingBottom: 20 }}>From the farm to your fridge.</p>
       </section>
