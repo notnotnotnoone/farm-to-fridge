@@ -1,4 +1,5 @@
 import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkBrand, type Brand } from '../shared/brandCheck.ts';
 
@@ -10,6 +11,7 @@ const COPIES = ['data/brands.json', 'data/company-ratings.json'];
 
 // Returns the page's HTML, or null for anything that is not a normal HTML page: errors, timeouts, PDFs, big files.
 export async function fetchHtml(url: string): Promise<string | null> {
+  if (!url.toLowerCase().startsWith('https://')) return null;
   try {
     const res = await fetch(url, {
       headers: { 'User-Agent': USER_AGENT, Accept: 'text/html' },
@@ -61,17 +63,28 @@ export async function checkAll(
   return results.flat();
 }
 
+// Checks the table under root. Copies the two data files into root/public/data only when every row passes.
+export async function run(
+  root: string,
+  fetchPage: (url: string) => Promise<string | null> = fetchHtml,
+): Promise<{ problems: string[]; count: number }> {
+  const { brands } = JSON.parse(readFileSync(join(root, 'data/brands.json'), 'utf8')) as { brands: Brand[] };
+  const problems = await checkAll(brands, fetchPage);
+  if (problems.length === 0) {
+    mkdirSync(join(root, 'public/data'), { recursive: true });
+    for (const file of COPIES) copyFileSync(join(root, file), join(root, file.replace('data/', 'public/data/')));
+  }
+  return { problems, count: brands.length };
+}
+
 async function main() {
-  const { brands } = JSON.parse(readFileSync('data/brands.json', 'utf8')) as { brands: Brand[] };
-  const problems = await checkAll(brands);
+  const { problems, count } = await run('.');
   if (problems.length > 0) {
     for (const problem of problems) console.error(problem);
     console.error(`${problems.length} problem(s). Nothing copied.`);
     process.exit(1);
   }
-  mkdirSync('public/data', { recursive: true });
-  for (const file of COPIES) copyFileSync(file, file.replace(/^data\//, 'public/data/'));
-  console.log(`${brands.length} brand(s) checked and copied to public/data.`);
+  console.log(`${count} brand(s) checked and copied to public/data.`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await main();

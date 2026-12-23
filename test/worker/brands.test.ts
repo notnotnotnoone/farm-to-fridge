@@ -5,7 +5,9 @@ const table = {
   brands: [
     {
       id: 'lays', name: "Lay's", aliases: ['Lays Chips'], category: 'snacks',
-      chain: [{ company: 'PepsiCo', country: 'US', relation: 'owned', percent: null, sourceUrl: 'https://a.test/' }],
+      chain: [{ company: 'PepsiCo', country: 'US', relation: 'owned', percent: null, sourceUrl: 'https://a.test/', quote: "Lay's is made by PepsiCo." }],
+      owners: [{ company: 'PepsiCo', country: null, percent: 100, partOf: null, kind: 'company' }],
+      ownersSourceUrl: 'https://a.test/owners',
       ratingName: null, checkedOn: '2026-12-22',
     },
   ],
@@ -36,6 +38,7 @@ describe('GET /api/brand', () => {
       expect(res.status).toBe(200);
       expect(body.status).toBe('found');
       expect((body.brand as { id: string }).id).toBe('lays');
+      expect(body.brand).toMatchObject({ chain: [{ quote: "Lay's is made by PepsiCo." }], owners: [{ kind: 'company', country: null }] });
     }
   });
 

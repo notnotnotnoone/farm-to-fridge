@@ -6,17 +6,63 @@
       "aliases": [],
       "category": "beer",
       "chain": [
-        { "company": "Labatt", "country": "Canada", "relation": "owned", "percent": null, "sourceUrl": "https://www.chowhound.com/2047915/where-is-labatt-blue-beer-brewed-canada" },
-        { "company": "Ambev", "country": "Brazil", "relation": "owned", "percent": null, "sourceUrl": "https://ri.ambev.com.br/en/overview/history/" },
-        { "company": "AB InBev", "country": "Belgium", "relation": "part-owned", "percent": null, "sourceUrl": "https://ri.ambev.com.br/en/overview/history/" }
+        {
+          "company": "Labatt",
+          "country": "Canada",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://www.chowhound.com/2047915/where-is-labatt-blue-beer-brewed-canada",
+          "quote": "In 2024, Labatt began mass production of Labatt Blue in the United States, opening its new Rochester, New York, brewing facility."
+        },
+        {
+          "company": "Ambev",
+          "country": "Brazil",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://ri.ambev.com.br/en/overview/history/",
+          "quote": "Upon completion of the incorporação , Ambev held 99.9% of the capital stock of Labatt ApS, and, indirectly, of Labatt."
+        },
+        {
+          "company": "AB InBev",
+          "country": "Belgium",
+          "relation": "part-owned",
+          "percent": null,
+          "sourceUrl": "https://ri.ambev.com.br/en/overview/history/",
+          "quote": "On May 12, 2016, Ambev and its controlling shareholder, AB InBev, entered into an agreement for the exchange of shareholdings (“Swap”)."
+        }
       ],
       "owners": [
-        { "company": "Interbrew International GmbH", "country": "", "percent": 54.53, "partOf": "AB InBev" },
-        { "company": "Ambrew S.A.R.L.", "country": "", "percent": 8.32, "partOf": "AB InBev" },
-        { "company": "Fundação Zerrenner", "country": "", "percent": 10.4, "partOf": null },
-        { "company": "Stock market", "country": "", "percent": 26.32, "partOf": null }
+        {
+          "company": "Interbrew International GmbH",
+          "country": null,
+          "percent": 54.53,
+          "partOf": "AB InBev",
+          "kind": "company"
+        },
+        {
+          "company": "Ambrew S.A.R.L.",
+          "country": null,
+          "percent": 8.32,
+          "partOf": "AB InBev",
+          "kind": "company"
+        },
+        {
+          "company": "Fundação Zerrenner",
+          "country": null,
+          "percent": 10.4,
+          "partOf": null,
+          "kind": "company"
+        },
+        {
+          "company": "Stock market",
+          "country": null,
+          "percent": 26.32,
+          "partOf": null,
+          "kind": "public"
+        }
       ],
-      "ratingName": null,
+      "ownersSourceUrl": "https://ri.ambev.com.br/en/informacoes-aos-acionistas/listings/",
+      "ratingName": "Anheuser-Busch InBev",
       "checkedOn": "2026-12-22"
     },
     {
@@ -25,7 +71,14 @@
       "aliases": [],
       "category": "spread",
       "chain": [
-        { "company": "Ferrero", "country": "Italy", "relation": "owned", "percent": null, "sourceUrl": "https://www.ferrero.com/int/en/our-brands/nutella" }
+        {
+          "company": "Ferrero",
+          "country": "Italy",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://www.ferrero.com/int/en/our-brands/nutella",
+          "quote": "Nutella | Ferrero Group"
+        }
       ],
       "ratingName": "Ferrero",
       "checkedOn": "2026-12-22"
@@ -33,12 +86,21 @@
     {
       "id": "kit-kat",
       "name": "Kit Kat",
-      "aliases": ["KitKat"],
+      "aliases": [
+        "KitKat"
+      ],
       "category": "chocolate",
       "chain": [
-        { "company": "Nestlé", "country": "Switzerland", "relation": "owned", "percent": null, "sourceUrl": "https://www.madewithnestle.ca/kit-kat/kit-kat-4-x-45-g" }
+        {
+          "company": "Nestlé",
+          "country": "Switzerland",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://www.madewithnestle.ca/kit-kat/kit-kat-4-x-45-g",
+          "quote": "KIT KAT Milk Chocolatey Wafer Bars 4-Pack 45g | Nestlé CA"
+        }
       ],
-      "ratingName": null,
+      "ratingName": "Nestle",
       "checkedOn": "2026-12-22"
     },
     {
@@ -47,7 +109,14 @@
       "aliases": [],
       "category": "spread",
       "chain": [
-        { "company": "Kraft Heinz", "country": "United States", "relation": "owned", "percent": null, "sourceUrl": "https://kraftheinz.com/en-CA/kraft-peanut-butter" }
+        {
+          "company": "Kraft Heinz",
+          "country": "United States",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://kraftheinz.com/en-CA/kraft-peanut-butter",
+          "quote": "Nut Butters | Kraft Peanut Butter | Canada | Kraft Heinz"
+        }
       ],
       "ratingName": "Kraft Heinz",
       "checkedOn": "2026-12-22"
@@ -58,8 +127,22 @@
       "aliases": [],
       "category": "frozen breakfast",
       "chain": [
-        { "company": "Kellanova", "country": "United States", "relation": "owned", "percent": null, "sourceUrl": "https://seekingalpha.com/pr/20213555-eggo-unveils-three-new-protein-waffle-and-pancake-flavors-expanding-its-line-with-the-same" },
-        { "company": "Mars", "country": "United States", "relation": "owned", "percent": null, "sourceUrl": "https://www.foodbusinessnews.net/articles/29495-mars-completes-acquisition-of-kellanova" }
+        {
+          "company": "Kellanova",
+          "country": "United States",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://seekingalpha.com/pr/20213555-eggo-unveils-three-new-protein-waffle-and-pancake-flavors-expanding-its-line-with-the-same",
+          "quote": "Kellanova (K) The only leading waffle brand with 20% of your daily value of protein, Eggo® fuels mornings with the taste everyone agrees on"
+        },
+        {
+          "company": "Mars",
+          "country": "United States",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://www.foodbusinessnews.net/articles/29495-mars-completes-acquisition-of-kellanova",
+          "quote": "Mars, Inc. completed its acquisition of Kellanova on Dec. 11"
+        }
       ],
       "ratingName": "Mars",
       "checkedOn": "2026-12-22"
