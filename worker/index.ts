@@ -1,9 +1,25 @@
 import { Hono, type ErrorHandler } from 'hono';
+import { z } from 'zod';
 import { ApiError } from './limits.ts';
+import { isBarcodeFormat, lookupProduct, matchName } from './products.ts';
 
 const app = new Hono<{ Bindings: Env }>();
 
 app.get('/api/health', (c) => c.json({ ok: true }));
+
+app.get('/api/product/:code', async (c) => {
+  const format = c.req.query('format');
+  if (format !== undefined && !isBarcodeFormat(format)) throw new ApiError(400, 'bad-barcode');
+  return c.json(await lookupProduct(c.env, c.req.raw, c.req.param('code'), format, null));
+});
+
+const matchBody = z.object({ name: z.string().min(1).max(120) });
+
+app.post('/api/match', async (c) => {
+  const body = matchBody.safeParse(await c.req.json().catch(() => null));
+  if (!body.success || !body.data.name.trim()) throw new ApiError(400, 'bad-request');
+  return c.json(await matchName(c.env, c.req.raw, body.data.name, null));
+});
 
 app.notFound((c) => c.json({ error: 'not-found' }, 404));
 

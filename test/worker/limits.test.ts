@@ -84,6 +84,30 @@ describe('withBudget', () => {
     expect(await spent()).toBe(100_000);
   });
 
+  it('returns the value and keeps the reservation when the settling update fails', async () => {
+    let settled = 0;
+    const failing = {
+      ...env,
+      DB: {
+        prepare: (sql: string) => {
+          if (!sql.startsWith('UPDATE')) return env.DB.prepare(sql);
+          settled++;
+          return {
+            bind: () => ({
+              run: async () => {
+                throw new Error('db down');
+              },
+            }),
+          };
+        },
+      },
+    } as unknown as Env;
+    const value = await withBudget(failing, 100_000, async () => ({ value: 'ok', micros: 30_000 }));
+    expect(value).toBe('ok');
+    expect(settled).toBe(1);
+    expect(await spent()).toBe(100_000);
+  });
+
   it('treats a missing or bad cap as zero', async () => {
     for (const DAILY_CAP_USD of [undefined, 'abc']) {
       let called = false;
