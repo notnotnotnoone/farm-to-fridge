@@ -47,7 +47,7 @@ Getting a carbon total from a receipt is not new. What we would claim, if trying
 
 ## Feasibility (5)
 
-Built as a web app for Vercel. So far only a preview is deployed, with AI off. Totals are worked out on the phone, so they still work on a weak signal. In Daniel's benchmark a receipt cost about 0.09¢ to read; this app's own cost is not measured yet. Spending stops at a daily cap ($2 by default), and each visitor is limited to 15 paid requests a minute.
+Built as a web app for Vercel. So far only a preview is deployed, with AI off. Totals are worked out on the phone, so they still work on a weak signal. In Daniel's benchmark a receipt cost about 0.09¢ to read; this app's own cost is not measured yet. Each server instance has a daily spending cap ($2 by default) and limits a visitor to 15 paid requests a minute; a firm total needs a credit limit on the AI key or a shared database.
 
 Limits: the figures are French averages for a kind of food, not one product or brand. Most brand owners are unchecked AI guesses.
 

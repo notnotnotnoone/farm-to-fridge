@@ -19,15 +19,13 @@ const MODEL = 'openai/gpt-6-luna';
 export function loadEnv(vars: Record<string, string | undefined> = process.env): Env {
   const url = vars.KV_REST_API_URL ?? vars.UPSTASH_REDIS_REST_URL;
   const token = vars.KV_REST_API_TOKEN ?? vars.UPSTASH_REDIS_REST_TOKEN;
-  // Memory forgets the spending cap between instances, so production without Redis runs with AI off.
-  const uncapped = vars.VERCEL_ENV === 'production' && !(url && token);
-  if (uncapped) console.error('No Redis variables: AI is off.');
+  // Without Redis each instance counts its own spending, so the key's own credit limit is the firm cap.
   return {
     store: url && token ? redisStore(url, token) : memoryStore(),
     readData: (path) => readFile(join(process.cwd(), 'public/data', path), 'utf8').catch(() => null),
     DAILY_CAP_USD: vars.DAILY_CAP_USD ?? '2',
     OFF_USER_AGENT: vars.OFF_USER_AGENT ?? 'grocery-emissions-app/0.1',
-    OPENROUTER_API_KEY: uncapped ? undefined : vars.OPENROUTER_API_KEY,
+    OPENROUTER_API_KEY: vars.OPENROUTER_API_KEY,
     MATCH_MODEL: vars.MATCH_MODEL ?? MODEL,
     RECEIPT_MODEL: vars.RECEIPT_MODEL ?? MODEL,
     MEAL_MODEL: vars.MEAL_MODEL ?? MODEL,

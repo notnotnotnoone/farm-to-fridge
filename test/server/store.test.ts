@@ -29,11 +29,7 @@ describe('loadEnv', () => {
       .toEqual(['openai/gpt-6-luna', 'openai/gpt-6-luna', 'openai/gpt-6-luna', 'medium', '2']);
   });
 
-  it('keeps AI off in production until there is a database to hold the cap', () => {
-    const vars = { VERCEL_ENV: 'production', OPENROUTER_API_KEY: 'k' };
-    vi.spyOn(console, 'error').mockImplementation(() => {});
-    expect(loadEnv(vars).OPENROUTER_API_KEY).toBeUndefined();
-    expect(loadEnv({ ...vars, KV_REST_API_URL: 'https://x.upstash.io', KV_REST_API_TOKEN: 't' }).OPENROUTER_API_KEY).toBe('k');
-    expect(loadEnv({ OPENROUTER_API_KEY: 'k' }).OPENROUTER_API_KEY).toBe('k');
+  it('keeps AI on in production without a database', () => {
+    expect(loadEnv({ VERCEL_ENV: 'production', OPENROUTER_API_KEY: 'k' }).OPENROUTER_API_KEY).toBe('k');
   });
 });
