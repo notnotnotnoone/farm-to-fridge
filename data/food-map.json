@@ -32,32 +32,32 @@
   "strawberry jam": {
     "agb": "31024",
     "typicalGrams": 500,
-    "storage": "pantry"
+    "storage": "jams-baking-soda"
   },
   "raspberry jam": {
     "agb": "31062",
     "typicalGrams": 500,
-    "storage": "pantry"
+    "storage": "jams-baking-soda"
   },
   "blueberry jam": {
     "agb": "31024",
     "typicalGrams": 500,
-    "storage": "pantry"
+    "storage": "jams-baking-soda"
   },
   "grape jelly": {
     "agb": "31014",
     "typicalGrams": 500,
-    "storage": "pantry"
+    "storage": "jams-baking-soda"
   },
   "apricot jam": {
     "agb": "31037",
     "typicalGrams": 500,
-    "storage": "pantry"
+    "storage": "jams-baking-soda"
   },
   "marmalade": {
     "agb": "31039",
     "typicalGrams": 400,
-    "storage": "pantry"
+    "storage": "jams-baking-soda"
   },
   "apple butter": {
     "agb": "13038",
@@ -67,7 +67,7 @@
   "honey": {
     "agb": "31008",
     "typicalGrams": 500,
-    "storage": "pantry"
+    "storage": "two-years"
   },
   "pickles": {
     "agb": "20019",
@@ -148,7 +148,7 @@
   "roasted red peppers": {
     "agb": "20275",
     "typicalGrams": 340,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "capers": {
     "agb": null,
@@ -169,12 +169,12 @@
   "olive oil": {
     "agb": "17270",
     "typicalGrams": 750,
-    "storage": "pantry"
+    "storage": "oils"
   },
   "sesame oil": {
     "agb": "17400",
     "typicalGrams": 355,
-    "storage": "pantry"
+    "storage": "oils"
   },
   "white vinegar": {
     "agb": "11018",
@@ -229,12 +229,12 @@
   "ketchup": {
     "agb": "11008",
     "typicalGrams": 1000,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "mustard": {
     "agb": "11013",
     "typicalGrams": 400,
-    "storage": "pantry"
+    "storage": "mustard"
   },
   "relish": {
     "agb": "20019",
@@ -244,7 +244,7 @@
   "barbecue sauce": {
     "agb": "11100",
     "typicalGrams": 500,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "ranch dressing": {
     "agb": "11187",
@@ -354,7 +354,7 @@
   "cooking oil": {
     "agb": "17700",
     "typicalGrams": 1000,
-    "storage": "pantry"
+    "storage": "oils"
   },
   "windshield jug water": {
     "agb": null,
@@ -475,12 +475,12 @@
   "canned tuna": {
     "agb": "26039",
     "typicalGrams": 170,
-    "storage": "pantry"
+    "storage": "canned-fish"
   },
   "canned salmon": {
     "agb": "26119",
     "typicalGrams": 213,
-    "storage": "pantry"
+    "storage": "canned-fish"
   },
   "cat food": {
     "agb": null,
@@ -491,57 +491,57 @@
   "canned tomatoes": {
     "agb": "20048",
     "typicalGrams": 796,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "tomato paste can": {
     "agb": "20068",
     "typicalGrams": 156,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "baked beans": {
     "agb": "20194",
     "typicalGrams": 398,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "kidney beans": {
     "agb": "20524",
     "typicalGrams": 398,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "lentils": {
     "agb": "20586",
     "typicalGrams": 900,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "nine-months"
   },
   "canned corn": {
     "agb": "20066",
     "typicalGrams": 341,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "canned peas": {
     "agb": "20036",
     "typicalGrams": 341,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "canned peaches": {
     "agb": "13731",
     "typicalGrams": 398,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "canned pineapple": {
     "agb": "13717",
     "typicalGrams": 432,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "coconut milk": {
     "agb": "18041",
     "typicalGrams": 400,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "evaporated milk": {
     "agb": "19026",
     "typicalGrams": 354,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "cola": {
     "agb": "18018",
@@ -616,7 +616,7 @@
   "ricotta": {
     "agb": "19649",
     "typicalGrams": 425,
-    "storage": "soft-cheese"
+    "storage": "one-week-hc"
   },
   "kimchi tub": {
     "agb": "20167",
@@ -641,7 +641,7 @@
   "cream cheese": {
     "agb": "19649",
     "typicalGrams": 250,
-    "storage": "soft-cheese"
+    "storage": "one-week-hc"
   },
   "tzatziki": {
     "agb": "11166",
@@ -661,7 +661,7 @@
   "feta cheese": {
     "agb": "12060",
     "typicalGrams": 200,
-    "storage": "soft-cheese"
+    "storage": "one-week-hc"
   },
   "tofu": {
     "agb": "20904",
@@ -686,7 +686,7 @@
   "fruit cup": {
     "agb": "13708",
     "typicalGrams": 453,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "instant noodle cup": {
     "agb": "9863",
@@ -721,7 +721,7 @@
   "pancake mix": {
     "agb": "9435",
     "typicalGrams": 907,
-    "storage": "pantry"
+    "storage": "no-time-cupboard"
   },
   "crackers": {
     "agb": "38402",
@@ -778,7 +778,7 @@
   "baking soda": {
     "agb": "11507",
     "typicalGrams": 454,
-    "storage": "pantry"
+    "storage": "jams-baking-soda"
   },
   "granola bars": {
     "agb": "31114",
@@ -788,7 +788,7 @@
   "cake mix": {
     "agb": "9440",
     "typicalGrams": 500,
-    "storage": "pantry"
+    "storage": "no-time-cupboard"
   },
   "potato chips": {
     "agb": "4004",
@@ -843,27 +843,27 @@
   "all purpose flour": {
     "agb": "9435",
     "typicalGrams": 2500,
-    "storage": "pantry"
+    "storage": "flour"
   },
   "whole wheat flour": {
     "agb": "9410",
     "typicalGrams": 2500,
-    "storage": "pantry"
+    "storage": "no-time-cupboard"
   },
   "white sugar": {
     "agb": "31016",
     "typicalGrams": 2000,
-    "storage": "pantry"
+    "storage": "sugar"
   },
   "brown sugar": {
     "agb": "31017",
     "typicalGrams": 900,
-    "storage": "pantry"
+    "storage": "no-time-cupboard"
   },
   "icing sugar": {
     "agb": "31016",
     "typicalGrams": 454,
-    "storage": "pantry"
+    "storage": "no-time-cupboard"
   },
   "coffee beans": {
     "agb": "18003",
@@ -878,12 +878,12 @@
   "white rice": {
     "agb": "9100",
     "typicalGrams": 1000,
-    "storage": "pantry"
+    "storage": "rice"
   },
   "brown rice": {
     "agb": "9102",
     "typicalGrams": 1000,
-    "storage": "pantry"
+    "storage": "rice"
   },
   "bag of potatoes": {
     "agb": "4008",
@@ -898,7 +898,7 @@
   "dried beans": {
     "agb": "20501",
     "typicalGrams": 900,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "nine-months"
   },
   "salt": {
     "agb": "11017",
@@ -918,7 +918,7 @@
   "raisins": {
     "agb": "13046",
     "typicalGrams": 500,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "nine-months"
   },
   "baby food": {
     "agb": "20249",
@@ -936,9 +936,10 @@
     "storage": "no-time-cupboard"
   },
   "protein powder": {
-    "agb": "20591_2",
+    "agb": null,
     "typicalGrams": 900,
-    "storage": "no-time-cupboard"
+    "storage": "no-time-cupboard",
+    "why": "Most is whey; Agribalyse has no whey powder and textured soy would understate it"
   },
   "frozen berries": {
     "agb": "13136",
@@ -983,7 +984,7 @@
   "pears": {
     "agb": "13037",
     "typicalGrams": 1000,
-    "storage": "stone-fruit-grapes-pears"
+    "storage": "three-to-five-days"
   },
   "bananas": {
     "agb": "13005",
@@ -998,87 +999,87 @@
   "oranges": {
     "agb": "13034",
     "typicalGrams": 1000,
-    "storage": "citrus"
+    "storage": "two-weeks"
   },
   "grapefruit": {
     "agb": "13040",
     "typicalGrams": 1000,
-    "storage": "citrus"
+    "storage": "two-weeks"
   },
   "mandarins": {
     "agb": "13034",
     "typicalGrams": 900,
-    "storage": "citrus"
+    "storage": "two-weeks"
   },
   "lemons": {
     "agb": "13009",
     "typicalGrams": 500,
-    "storage": "citrus"
+    "storage": "two-weeks"
   },
   "limes": {
     "agb": "13067",
     "typicalGrams": 500,
-    "storage": "citrus"
+    "storage": "two-weeks"
   },
   "grapes": {
     "agb": "13044",
     "typicalGrams": 500,
-    "storage": "stone-fruit-grapes-pears"
+    "storage": "three-to-five-days"
   },
   "green grapes": {
     "agb": "13044",
     "typicalGrams": 500,
-    "storage": "stone-fruit-grapes-pears"
+    "storage": "three-to-five-days"
   },
   "strawberries": {
     "agb": "13014_1",
     "typicalGrams": 454,
-    "storage": "berries"
+    "storage": "two-to-three-days"
   },
   "blueberries": {
     "agb": "13028",
     "typicalGrams": 300,
-    "storage": "berries"
+    "storage": "two-to-three-days"
   },
   "raspberries": {
     "agb": "13015",
     "typicalGrams": 170,
-    "storage": "berries"
+    "storage": "two-to-three-days"
   },
   "blackberries": {
     "agb": "13029",
     "typicalGrams": 170,
-    "storage": "berries"
+    "storage": "two-to-three-days"
   },
   "cranberries": {
     "agb": "13113",
     "typicalGrams": 340,
-    "storage": "berries"
+    "storage": "two-to-three-days"
   },
   "cherries": {
     "agb": "13008",
     "typicalGrams": 500,
-    "storage": "berries"
+    "storage": "two-to-three-days"
   },
   "peaches": {
     "agb": "13043",
     "typicalGrams": 600,
-    "storage": "stone-fruit-grapes-pears"
+    "storage": "three-to-five-days"
   },
   "nectarines": {
     "agb": "13030",
     "typicalGrams": 600,
-    "storage": "stone-fruit-grapes-pears"
+    "storage": "three-to-five-days"
   },
   "apricots": {
     "agb": "13000",
     "typicalGrams": 500,
-    "storage": "stone-fruit-grapes-pears"
+    "storage": "three-to-five-days"
   },
   "plums": {
     "agb": "13100",
     "typicalGrams": 500,
-    "storage": "stone-fruit-grapes-pears"
+    "storage": "three-to-five-days"
   },
   "dates": {
     "agb": "13011",
@@ -1098,37 +1099,37 @@
   "papaya": {
     "agb": "13035",
     "typicalGrams": 500,
-    "storage": "no-time-cupboard"
+    "storage": "one-to-two-days"
   },
   "pineapple": {
     "agb": "13002",
     "typicalGrams": 1000,
-    "storage": "no-time-cupboard"
+    "storage": "two-to-three-days"
   },
   "watermelon": {
     "agb": "13036",
     "typicalGrams": 3000,
-    "storage": "melons"
+    "storage": "one-week-produce"
   },
   "cantaloupe": {
     "agb": "13026",
     "typicalGrams": 1500,
-    "storage": "melons"
+    "storage": "one-week-produce"
   },
   "honeydew melon": {
     "agb": "13742",
     "typicalGrams": 1500,
-    "storage": "melons"
+    "storage": "one-week-produce"
   },
   "kiwis": {
     "agb": "13021",
     "typicalGrams": 500,
-    "storage": "no-time-fridge"
+    "storage": "three-to-five-days"
   },
   "avocados": {
     "agb": "13004",
     "typicalGrams": 600,
-    "storage": "no-time-cupboard"
+    "storage": "three-to-five-days"
   },
   "coconut": {
     "agb": "15006",
@@ -1158,12 +1159,12 @@
   "zucchini": {
     "agb": "20020",
     "typicalGrams": 700,
-    "storage": "no-time-fridge"
+    "storage": "three-to-five-days"
   },
   "carrots": {
     "agb": "20009",
     "typicalGrams": 1000,
-    "storage": "hard-vegetables"
+    "storage": "two-weeks"
   },
   "parsnips": {
     "agb": "20181",
@@ -1218,47 +1219,47 @@
   "red peppers": {
     "agb": "20087",
     "typicalGrams": 450,
-    "storage": "tender-vegetables"
+    "storage": "one-week-produce"
   },
   "green peppers": {
     "agb": "20085",
     "typicalGrams": 450,
-    "storage": "tender-vegetables"
+    "storage": "one-week-produce"
   },
   "yellow peppers": {
     "agb": "20168",
     "typicalGrams": 450,
-    "storage": "tender-vegetables"
+    "storage": "one-week-produce"
   },
   "chili peppers": {
     "agb": "20151",
     "typicalGrams": 100,
-    "storage": "tender-vegetables"
+    "storage": "one-week-produce"
   },
   "jalapenos": {
     "agb": "20151",
     "typicalGrams": 100,
-    "storage": "tender-vegetables"
+    "storage": "one-week-produce"
   },
   "broccoli": {
     "agb": "20057",
     "typicalGrams": 500,
-    "storage": "tender-vegetables"
+    "storage": "three-to-five-days"
   },
   "cauliflower": {
     "agb": "20016",
     "typicalGrams": 700,
-    "storage": "tender-vegetables"
+    "storage": "one-week-produce"
   },
   "cabbage": {
     "agb": "20116",
     "typicalGrams": 1000,
-    "storage": "hard-vegetables"
+    "storage": "one-week-produce"
   },
   "red cabbage": {
     "agb": "20014",
     "typicalGrams": 1000,
-    "storage": "hard-vegetables"
+    "storage": "one-week-produce"
   },
   "brussels sprouts": {
     "agb": "20058",
@@ -1278,17 +1279,17 @@
   "spinach": {
     "agb": "20059",
     "typicalGrams": 300,
-    "storage": "spinach"
+    "storage": "one-week-produce"
   },
   "kale": {
     "agb": "20218",
     "typicalGrams": 200,
-    "storage": "no-time-fridge"
+    "storage": "one-week-produce"
   },
   "swiss chard": {
     "agb": "20004",
     "typicalGrams": 300,
-    "storage": "no-time-fridge"
+    "storage": "one-week-produce"
   },
   "fresh herbs": {
     "agb": "11014",
@@ -1298,12 +1299,12 @@
   "bok choy": {
     "agb": "20167",
     "typicalGrams": 500,
-    "storage": "no-time-fridge"
+    "storage": "one-week-produce"
   },
   "celery": {
     "agb": "20023",
     "typicalGrams": 500,
-    "storage": "no-time-fridge"
+    "storage": "one-week-produce"
   },
   "leeks": {
     "agb": "20039",
@@ -1313,12 +1314,12 @@
   "green onions": {
     "agb": "20034",
     "typicalGrams": 100,
-    "storage": "no-time-fridge"
+    "storage": "three-to-five-days"
   },
   "sweet corn": {
     "agb": "20108",
     "typicalGrams": 800,
-    "storage": "no-time-fridge"
+    "storage": "one-to-two-days"
   },
   "green peas": {
     "agb": "20084",
@@ -1333,7 +1334,7 @@
   "green beans": {
     "agb": "20070",
     "typicalGrams": 500,
-    "storage": "no-time-fridge"
+    "storage": "three-to-five-days"
   },
   "eggplant": {
     "agb": "20053",
@@ -1358,12 +1359,12 @@
   "beets": {
     "agb": "20091",
     "typicalGrams": 500,
-    "storage": "hard-vegetables"
+    "storage": "two-weeks"
   },
   "radishes": {
     "agb": "20045",
     "typicalGrams": 200,
-    "storage": "hard-vegetables"
+    "storage": "two-weeks"
   },
   "turnips": {
     "agb": "20064",
@@ -1373,7 +1374,7 @@
   "asparagus": {
     "agb": "20279",
     "typicalGrams": 450,
-    "storage": "tender-vegetables"
+    "storage": "two-to-three-days"
   },
   "beef steak": {
     "agb": "6201",
@@ -1408,12 +1409,12 @@
   "bacon": {
     "agb": "28502",
     "typicalGrams": 375,
-    "storage": "cured-meat"
+    "storage": "one-week-hc"
   },
   "turkey bacon": {
     "agb": "36301",
     "typicalGrams": 300,
-    "storage": "cured-meat"
+    "storage": "no-time-fridge"
   },
   "sausages": {
     "agb": "30115",
@@ -1423,37 +1424,37 @@
   "hot dogs": {
     "agb": "30134",
     "typicalGrams": 450,
-    "storage": "cured-meat"
+    "storage": "one-week-hc"
   },
   "pepperoni sticks": {
     "agb": "30351",
     "typicalGrams": 200,
-    "storage": "cured-meat"
+    "storage": "deli-meat"
   },
   "ham": {
     "agb": "28700",
     "typicalGrams": 1000,
-    "storage": "cured-meat"
+    "storage": "no-time-fridge"
   },
   "chicken drumsticks": {
     "agb": "36022",
     "typicalGrams": 1000,
-    "storage": "raw-meat"
+    "storage": "raw-poultry"
   },
   "chicken legs": {
     "agb": "36002",
     "typicalGrams": 1000,
-    "storage": "raw-meat"
+    "storage": "raw-poultry"
   },
   "chicken breast": {
     "agb": "36017",
     "typicalGrams": 700,
-    "storage": "raw-meat"
+    "storage": "raw-poultry"
   },
   "turkey breast": {
     "agb": "36304",
     "typicalGrams": 1000,
-    "storage": "raw-meat"
+    "storage": "raw-poultry"
   },
   "pork tenderloin": {
     "agb": "28201",
@@ -1463,17 +1464,17 @@
   "whole chicken": {
     "agb": "36020",
     "typicalGrams": 1500,
-    "storage": "raw-meat"
+    "storage": "raw-poultry"
   },
   "whole turkey": {
     "agb": "36300",
     "typicalGrams": 5000,
-    "storage": "raw-meat"
+    "storage": "raw-poultry"
   },
   "duck": {
     "agb": "36204",
     "typicalGrams": 1800,
-    "storage": "raw-meat"
+    "storage": "raw-poultry"
   },
   "whole trout": {
     "agb": "27008",
@@ -1503,7 +1504,7 @@
   "shrimp": {
     "agb": "10021",
     "typicalGrams": 454,
-    "storage": "raw-shellfish"
+    "storage": "raw-shrimp"
   },
   "eggs": {
     "agb": "22000",
@@ -1533,7 +1534,7 @@
   "mozzarella": {
     "agb": "19590",
     "typicalGrams": 250,
-    "storage": "soft-cheese"
+    "storage": "one-week-hc"
   },
   "marble cheese": {
     "agb": "12726",
@@ -1548,12 +1549,12 @@
   "brie": {
     "agb": "12020",
     "typicalGrams": 200,
-    "storage": "soft-cheese"
+    "storage": "one-week-hc"
   },
   "camembert": {
     "agb": "12001",
     "typicalGrams": 250,
-    "storage": "soft-cheese"
+    "storage": "one-week-hc"
   },
   "butter": {
     "agb": "16400",
@@ -1598,22 +1599,22 @@
   "white bread": {
     "agb": "7200",
     "typicalGrams": 675,
-    "storage": "bread"
+    "storage": "counter-bread"
   },
   "whole wheat bread": {
     "agb": "7111",
     "typicalGrams": 675,
-    "storage": "bread"
+    "storage": "counter-bread"
   },
   "rye bread": {
     "agb": "7125",
     "typicalGrams": 675,
-    "storage": "bread"
+    "storage": "counter-bread"
   },
   "baguette": {
     "agb": "7002",
     "typicalGrams": 250,
-    "storage": "bread"
+    "storage": "counter-bread"
   },
   "garlic bread": {
     "agb": "38500",
@@ -1623,22 +1624,22 @@
   "hamburger buns": {
     "agb": "7259",
     "typicalGrams": 400,
-    "storage": "bread"
+    "storage": "counter-bread"
   },
   "hot dog buns": {
     "agb": "7259",
     "typicalGrams": 400,
-    "storage": "bread"
+    "storage": "counter-bread"
   },
   "dinner rolls": {
     "agb": "7259",
     "typicalGrams": 450,
-    "storage": "bread"
+    "storage": "counter-bread"
   },
   "bagels": {
     "agb": "7258",
     "typicalGrams": 330,
-    "storage": "bread"
+    "storage": "counter-bread"
   },
   "flour tortillas": {
     "agb": "7815_1",
@@ -1658,12 +1659,12 @@
   "naan": {
     "agb": "7180",
     "typicalGrams": 400,
-    "storage": "bread"
+    "storage": "counter-bread"
   },
   "pita bread": {
     "agb": "7180",
     "typicalGrams": 400,
-    "storage": "bread"
+    "storage": "counter-bread"
   },
   "crepes": {
     "agb": "23799",
@@ -1678,12 +1679,12 @@
   "canned chicken": {
     "agb": "36018",
     "typicalGrams": 170,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "canned ham": {
     "agb": "28917",
     "typicalGrams": 340,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "tomato soup": {
     "agb": "25914",
@@ -1703,17 +1704,17 @@
   "chickpeas": {
     "agb": "20516",
     "typicalGrams": 900,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "nine-months"
   },
   "black beans": {
     "agb": "20501",
     "typicalGrams": 900,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "nine-months"
   },
   "chocolates box": {
     "agb": "31079",
     "typicalGrams": 300,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "two-years-spices"
   },
   "beef jerky": {
     "agb": null,
@@ -1724,7 +1725,7 @@
   "chocolate chips": {
     "agb": "31005",
     "typicalGrams": 300,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "two-years-spices"
   },
   "pork chops": {
     "agb": "28100",
@@ -1739,22 +1740,22 @@
   "chicken thighs": {
     "agb": "36019",
     "typicalGrams": 700,
-    "storage": "raw-meat"
+    "storage": "raw-poultry"
   },
   "chicken wings": {
     "agb": "36023",
     "typicalGrams": 1000,
-    "storage": "raw-meat"
+    "storage": "raw-poultry"
   },
   "turkey slices": {
     "agb": "28964",
     "typicalGrams": 150,
-    "storage": "cured-meat"
+    "storage": "deli-meat"
   },
   "deli ham slices": {
     "agb": "28917",
     "typicalGrams": 150,
-    "storage": "cured-meat"
+    "storage": "deli-meat"
   },
   "lamb chops": {
     "agb": "21516",
@@ -1784,27 +1785,27 @@
   "milk chocolate": {
     "agb": "31004",
     "typicalGrams": 200,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "two-years-spices"
   },
   "dark chocolate": {
     "agb": "31005",
     "typicalGrams": 200,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "two-years-spices"
   },
   "white chocolate": {
     "agb": "31010",
     "typicalGrams": 200,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "two-years-spices"
   },
   "baking chocolate": {
     "agb": "31085",
     "typicalGrams": 250,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "two-years-spices"
   },
   "sardines": {
     "agb": "26040",
     "typicalGrams": 106,
-    "storage": "pantry"
+    "storage": "canned-fish"
   },
   "anchovies": {
     "agb": "26079",
@@ -1819,37 +1820,37 @@
   "black pepper": {
     "agb": "11015",
     "typicalGrams": 50,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "two-years-spices"
   },
   "cinnamon": {
     "agb": "11025",
     "typicalGrams": 50,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "two-years-spices"
   },
   "paprika": {
     "agb": "11049",
     "typicalGrams": 50,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "two-years-spices"
   },
   "dried oregano": {
     "agb": "11035",
     "typicalGrams": 20,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "two-years-spices"
   },
   "garlic powder": {
     "agb": "11023",
     "typicalGrams": 50,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "two-years-spices"
   },
   "chili powder": {
     "agb": "11049",
     "typicalGrams": 50,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "two-years-spices"
   },
   "curry powder": {
     "agb": "11005",
     "typicalGrams": 50,
-    "storage": "chocolate-raisins-beans-spices"
+    "storage": "two-years-spices"
   },
   "table salt shaker": {
     "agb": "11058",
@@ -1859,7 +1860,7 @@
   "tomato paste": {
     "agb": "20068",
     "typicalGrams": 156,
-    "storage": "pantry"
+    "storage": "twelve-months"
   },
   "wasabi": {
     "agb": "11016",
@@ -1889,22 +1890,22 @@
   "spaghetti": {
     "agb": "9810",
     "typicalGrams": 500,
-    "storage": "pantry"
+    "storage": "two-years"
   },
   "penne": {
     "agb": "9810",
     "typicalGrams": 500,
-    "storage": "pantry"
+    "storage": "two-years"
   },
   "macaroni": {
     "agb": "9810",
     "typicalGrams": 500,
-    "storage": "pantry"
+    "storage": "two-years"
   },
   "whole wheat pasta": {
     "agb": "9870",
     "typicalGrams": 500,
-    "storage": "pantry"
+    "storage": "two-years"
   },
   "instant ramen": {
     "agb": "9863",
@@ -1914,7 +1915,7 @@
   "egg noodles": {
     "agb": "9821",
     "typicalGrams": 340,
-    "storage": "pantry"
+    "storage": "two-years"
   },
   "rice noodles": {
     "agb": "9900",
@@ -1924,7 +1925,7 @@
   "cooked rice": {
     "agb": "9104",
     "typicalGrams": 500,
-    "storage": "cooked-dishes"
+    "storage": "no-time-fridge"
   },
   "quinoa": {
     "agb": "9340_1",
@@ -1939,7 +1940,7 @@
   "fried rice": {
     "agb": "9104",
     "typicalGrams": 400,
-    "storage": "cooked-dishes"
+    "storage": "no-time-fridge"
   },
   "rolled oats": {
     "agb": "32140",
@@ -1964,7 +1965,7 @@
   "hamburger": {
     "agb": "25413",
     "typicalGrams": 200,
-    "storage": "cooked-dishes"
+    "storage": "cooked-meat"
   },
   "veggie burger": {
     "agb": "25415_2",
@@ -1979,12 +1980,12 @@
   "sandwich": {
     "agb": "25530",
     "typicalGrams": 250,
-    "storage": "cooked-dishes"
+    "storage": "no-time-fridge"
   },
   "sub sandwich": {
     "agb": "25530",
     "typicalGrams": 350,
-    "storage": "cooked-dishes"
+    "storage": "no-time-fridge"
   },
   "ready made soup": {
     "agb": "25901",
@@ -2014,22 +2015,22 @@
   "coleslaw": {
     "agb": "26259",
     "typicalGrams": 500,
-    "storage": "cooked-dishes"
+    "storage": "deli-salads"
   },
   "caesar salad": {
     "agb": "25628",
     "typicalGrams": 300,
-    "storage": "cooked-dishes"
+    "storage": "deli-salads"
   },
   "poutine gravy bowl": {
     "agb": "11160",
     "typicalGrams": 250,
-    "storage": "cooked-dishes"
+    "storage": "cooked-meat"
   },
   "sushi": {
     "agb": "25456",
     "typicalGrams": 250,
-    "storage": "cooked-dishes"
+    "storage": "no-time-fridge"
   },
   "french fries": {
     "agb": "4032",
@@ -2039,7 +2040,7 @@
   "poutine": {
     "agb": "4032",
     "typicalGrams": 500,
-    "storage": "cooked-dishes"
+    "storage": "no-time-fridge"
   },
   "chocolate chip cookies": {
     "agb": "24036",
@@ -2059,22 +2060,22 @@
   "donuts": {
     "agb": "23880",
     "typicalGrams": 300,
-    "storage": "no-time-cupboard"
+    "storage": "counter-pastries"
   },
   "chocolate donuts": {
     "agb": "23885",
     "typicalGrams": 300,
-    "storage": "no-time-cupboard"
+    "storage": "counter-pastries"
   },
   "cake": {
     "agb": "23594",
     "typicalGrams": 500,
-    "storage": "cakes-pastries"
+    "storage": "counter-bread"
   },
   "chocolate cake": {
     "agb": "23586",
     "typicalGrams": 500,
-    "storage": "cakes-pastries"
+    "storage": "counter-bread"
   },
   "cheesecake": {
     "agb": "19689",
@@ -2084,7 +2085,7 @@
   "pie": {
     "agb": "23481",
     "typicalGrams": 800,
-    "storage": "pie"
+    "storage": "one-to-two-days"
   },
   "butter tarts": {
     "agb": "23496",
@@ -2154,32 +2155,32 @@
   "fresh waffles": {
     "agb": "23851",
     "typicalGrams": 300,
-    "storage": "no-time-cupboard"
+    "storage": "muffins-pancakes"
   },
   "pancakes": {
     "agb": "23799",
     "typicalGrams": 300,
-    "storage": "no-time-fridge"
+    "storage": "muffins-pancakes"
   },
   "muffins": {
     "agb": "23950",
     "typicalGrams": 300,
-    "storage": "no-time-cupboard"
+    "storage": "muffins-pancakes"
   },
   "cupcakes": {
     "agb": "23950",
     "typicalGrams": 150,
-    "storage": "cakes-pastries"
+    "storage": "counter-bread"
   },
   "chocolate muffins": {
     "agb": "23950",
     "typicalGrams": 300,
-    "storage": "no-time-cupboard"
+    "storage": "muffins-pancakes"
   },
   "banana bread": {
     "agb": "23081",
     "typicalGrams": 500,
-    "storage": "no-time-cupboard"
+    "storage": "muffins-pancakes"
   },
   "mushrooms": {
     "agb": null,
@@ -2221,11 +2222,11 @@
   "lobster": {
     "agb": "10009",
     "typicalGrams": 680,
-    "storage": "raw-shellfish"
+    "storage": "raw-lobster"
   },
   "croissants": {
     "agb": "7602",
     "typicalGrams": 300,
-    "storage": "no-time-cupboard"
+    "storage": "counter-pastries"
   }
 }

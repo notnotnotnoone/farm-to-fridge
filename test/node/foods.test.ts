@@ -93,9 +93,21 @@ test('storage classes have a source', () => {
       continue;
     }
     expect(s.sourceUrl, name).toMatch(/^https:\/\//);
-    if (s.days === null) expect(['cupboard', 'freezer'], name).toContain(s.place);
+    // Tomatoes are the only counter class without a day count: "keep out of the fridge".
+    if (s.days === null) expect(['cupboard', 'freezer', 'counter'], name).toContain(s.place);
     else expect(s.days, name).toBeGreaterThan(0);
   }
+});
+
+test('storage texts are short and name no foods', () => {
+  for (const [name, s] of Object.entries(storage)) {
+    expect(s.text.length, name).toBeLessThanOrEqual(40);
+    expect(s.text, name).not.toMatch(/[();]/);
+  }
+});
+
+test('there are at most 50 storage classes', () => {
+  expect(Object.keys(storage).length).toBeLessThanOrEqual(50);
 });
 
 test.each([
