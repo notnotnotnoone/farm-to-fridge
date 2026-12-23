@@ -45,6 +45,7 @@ app.notFound((c) => c.json({ error: 'not-found' }, 404));
 
 export const handleError: ErrorHandler = (err, c) => {
   if (err instanceof ApiError) return c.json({ error: err.code }, err.status);
+  console.error(c.req.method, c.req.path, err.stack ?? err.message);
   return c.json({ error: 'server' }, 500);
 };
 

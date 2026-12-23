@@ -17,7 +17,7 @@ The emissions are averages for a kind of food in France. They are not the footpr
 ## What doesn't work yet
 
 - AI needs an OpenRouter key: matching unfamiliar products, reading receipts and meal ideas are off without one. None of them has been run against the real service yet.
-- A production setup. The API needs the Upstash Redis add-on and refuses to start in production without it.
+- AI in production needs the Upstash Redis add-on, which holds the daily spending cap. Without it the app runs with AI off.
 - Testing on a real phone and with real receipts.
 - The full brand table. 5 brands are checked against sources.
 

@@ -18,8 +18,14 @@ export async function askJson<T>(env: Env, opts: Ask<T>): Promise<T> {
         usage: { include: true },
       }),
       signal: AbortSignal.timeout(opts.timeoutMs),
+    }).catch((err: Error) => {
+      console.error('AI call failed:', opts.model, err.message);
+      throw err;
     });
-    if (!res.ok) throw new ApiError(503, 'ai-off');
+    if (!res.ok) {
+      console.error('AI call refused:', opts.model, res.status);
+      throw new ApiError(503, 'ai-off');
+    }
     const body = (await res.json()) as { choices?: { message?: { content?: unknown } }[]; usage?: { cost?: unknown } };
     const cost = body.usage?.cost;
     return {
@@ -30,6 +36,7 @@ export async function askJson<T>(env: Env, opts: Ask<T>): Promise<T> {
   try {
     return opts.schema.parse(JSON.parse(String(content)));
   } catch {
+    console.error('AI reply did not fit the expected shape:', opts.model);
     throw new ApiError(503, 'ai-off');
   }
 }
