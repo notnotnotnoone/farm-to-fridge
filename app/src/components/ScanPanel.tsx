@@ -1,6 +1,7 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import { footprint, formatKg, kmDriven } from '../../../shared/emissions.ts';
 import { ApiFailure, getProduct } from '../api.ts';
+import { Guard } from './Guard.tsx';
 import { FOOD_BY_ID } from '../data.ts';
 import type { Nav } from '../router.ts';
 import { createScanGate, itemFromProduct } from '../scan.ts';
@@ -59,9 +60,11 @@ export function ScanPanel({ store, go, onPick }: { store: Store; go: Nav['go']; 
     <section>
       <h2>Scan a barcode</h2>
       {camera === 'on' && (
-        <Suspense fallback={<p className="dim">Starting the camera…</p>}>
-          <Scanner onCode={seen} onUnavailable={() => setCamera('unavailable')} />
-        </Suspense>
+        <Guard onError={() => setCamera('unavailable')}>
+          <Suspense fallback={<p className="dim">Starting the camera…</p>}>
+            <Scanner onCode={seen} onUnavailable={() => setCamera('unavailable')} />
+          </Suspense>
+        </Guard>
       )}
       {camera === 'unavailable' && <p className="dim">No camera. Type the number under the bars, or search below.</p>}
       <div className="btns">

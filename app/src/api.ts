@@ -27,7 +27,7 @@ const post = <T>(path: string, value: unknown) =>
   call<T>(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value) });
 
 export const getProduct = (code: string, format?: string) => post<ProductReply>('/api/product', { code, format });
-export const getBrand = (name: string) => call<BrandReply>(`/api/brand?name=${encodeURIComponent(name)}`);
+export const getBrand = (name: string) => post<BrandReply>('/api/brand', { name });
 export const readReceipt = (photo: Blob) =>
   call<{ lines: ReceiptLine[] }>('/api/receipt', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: photo });
 export const getMeal = (foods: string[]) => post<{ meal: Meal | null }>('/api/meals', { foods });

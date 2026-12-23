@@ -72,7 +72,7 @@ const checks: Check[] = [
   {
     name: 'brand Labatt Blue',
     run: async () => {
-      const { status, body } = await getJson('/api/brand?name=' + encodeURIComponent('Labatt Blue'));
+      const { status, body } = await postJson('/api/brand', { name: 'Labatt Blue' });
       const ok = status === 200 && body.status === 'found' && body.brand?.name === 'Labatt Blue';
       return { ok, detail: `HTTP ${status} status ${body.status}, ${body.brand?.chain?.length ?? 0} chain links` };
     },
@@ -87,7 +87,7 @@ const checks: Check[] = [
   {
     name: 'brand unknown',
     run: async () => {
-      const { status, body } = await getJson('/api/brand?name=' + encodeURIComponent('Zzyzx Test Brand'));
+      const { status, body } = await postJson('/api/brand', { name: 'Zzyzx Test Brand' });
       return { ok: status === 200 && body.status === 'unknown', detail: `HTTP ${status} ${JSON.stringify(body)}` };
     },
   },

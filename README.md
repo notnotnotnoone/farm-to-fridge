@@ -11,7 +11,7 @@ The emissions are averages for a kind of food in France. They are not the footpr
 - A fridge: what to eat first, meal ideas, and the emissions of food you toss. Past shops are kept.
 - Who owns each brand: a few checked brands, then AI guesses that are labelled as such.
 - Lower-emission options, Nutri-Score where the product has one, and company ratings for checked brands.
-- Everything you add stays on your device.
+- Your basket and fridge are saved on your device. Barcodes, brand names, receipt photos and fridge food names are sent to the server to be looked up or read.
 - Barcode lookup from 117,248 products sold in Canada (Open Food Facts). Store-printed codes are not looked up.
 
 ## What doesn't work yet
@@ -69,7 +69,7 @@ Each visitor may make 15 paid-call requests a minute. The limit also covers live
 - `GET /api/health`
 - `POST /api/product` with JSON `{ "code": "...", "format": "..." }`. `format` is optional: `ean_13`, `ean_8`, `upc_a` or `upc_e`. The barcode is in the body so hosting logs do not record it. A visitor over the limit gets `no-match` with reason `slow-down` for a product in the local file, and 429 for one that needs Open Food Facts.
 - `POST /api/match` with JSON `{ "name": "..." }`
-- `GET /api/brand?name=...`
+- `POST /api/brand` with JSON `{ "name": "..." }`, in the body so hosting logs do not record it
 - `POST /api/receipt` with a JPEG of at most 1,500,000 bytes
 - `POST /api/meals` with JSON `{ "foods": ["food-id", ...] }`, 1 to 30 ids
 

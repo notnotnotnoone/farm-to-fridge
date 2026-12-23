@@ -1,4 +1,4 @@
-import { footprint, formatKg } from '../../../shared/emissions.ts';
+import { formatKg } from '../../../shared/emissions.ts';
 import { rankCompany } from '../../../shared/ranking.ts';
 import { BrandChain, useBrandReplies } from '../components/Ownership.tsx';
 import { FoodRow } from '../components/FoodRow.tsx';
@@ -7,7 +7,7 @@ import { TopBar } from '../components/TopBar.tsx';
 import { FOOD_BY_ID, RATINGS } from '../data.ts';
 import { groupByOwner, ownerKey, ownerRating } from '../owners.ts';
 import type { Nav } from '../router.ts';
-import type { Store } from '../store.ts';
+import { itemKg, type Store } from '../store.ts';
 
 const TOP_SCORE = Math.max(...RATINGS.companies.map((c) => c.total));
 const PARTS = { governance: 'Governance', sustainable: 'Environment', healthy: 'Nutrition', inclusive: 'Inclusion', coreSocial: 'Social basics' };
@@ -65,7 +65,7 @@ export function Company({ store, go, back, id }: { store: Store; go: Nav['go']; 
                 const food = FOOD_BY_ID.get(item.foodId ?? '');
                 return (
                   <FoodRow key={item.key} title={item.name} detail={item.brand ?? ''} picture={<Thumb food={food} />}
-                    value={food ? formatKg(footprint(food, item.grams, item.local).total) : ''} onOpen={() => go('item', item.key)} />
+                    value={itemKg(item) > 0 ? formatKg(itemKg(item)) : ''} onOpen={() => go('item', item.key)} />
                 );
               })}
             </div>

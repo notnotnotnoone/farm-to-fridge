@@ -1,11 +1,10 @@
-import { footprint, formatKg } from '../../../shared/emissions.ts';
+import { formatKg } from '../../../shared/emissions.ts';
 import { BrandChain, useBrandReplies } from '../components/Ownership.tsx';
 import { Scene } from '../components/Scene.tsx';
 import { TopBar } from '../components/TopBar.tsx';
-import { FOOD_BY_ID } from '../data.ts';
 import { groupByOwner } from '../owners.ts';
 import type { Nav } from '../router.ts';
-import type { Store } from '../store.ts';
+import { itemKg, type Store } from '../store.ts';
 
 export function ViewSwitch({ current, go }: { current: 'basket' | 'owners'; go: Nav['go'] }) {
   return (
@@ -18,8 +17,7 @@ export function ViewSwitch({ current, go }: { current: 'basket' | 'owners'; go: 
 
 export function Owners({ store, go }: { store: Store; go: Nav['go'] }) {
   const branded = store.state.basket.flatMap((i) => {
-    const food = FOOD_BY_ID.get(i.foodId ?? '');
-    return i.brand?.trim() ? [{ brand: i.brand.trim(), kg: food ? footprint(food, i.grams, i.local).total : 0 }] : [];
+    return i.brand?.trim() ? [{ brand: i.brand.trim(), kg: itemKg(i) }] : [];
   });
   const unbranded = store.state.basket.length - branded.length;
   const { replies, waiting, failed, retry } = useBrandReplies([...new Set(branded.map((b) => b.brand))]);

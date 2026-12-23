@@ -109,6 +109,19 @@ try {
   if (panel.y + panel.height < 899) errors.push('laptop panel stops short of the bottom');
   await page.setViewportSize({ width: 390, height: 844 });
 
+  // A scanner that fails to download, or a screen that crashes, never leaves a white page.
+  const weak = await context.newPage();
+  await weak.route('**/assets/Scanner-*.js', (route) => route.abort());
+  await weak.goto(`${base}/#add`);
+  await weak.getByRole('button', { name: 'Scan with the camera' }).click();
+  await weak.getByText('No camera. Type the number').waitFor({ timeout: 5000 });
+  await weak.getByLabel('Type the barcode').waitFor({ timeout: 5000 });
+  const broken = await context.newPage();
+  await broken.addInitScript("Number.prototype.toFixed = () => { throw new Error('forced') }");
+  await broken.goto(`${base}/#basket`);
+  await broken.getByText('Something went wrong').waitFor({ timeout: 5000 });
+  await broken.getByRole('button', { name: 'Start again' }).waitFor({ timeout: 5000 });
+
   if (shot) await page.screenshot({ path: shot, fullPage: true });
 } finally {
   await context.close();

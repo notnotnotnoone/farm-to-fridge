@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FridgeItem } from '../../shared/fridge.ts';
-import { basketTotal } from '../../shared/emissions.ts';
+import { basketTotal, footprint, hasUsableGrams } from '../../shared/emissions.ts';
 import { mergeReceipt, type ReceiptLine } from '../../shared/receipt.ts';
 import type { BasketItem } from '../../shared/types.ts';
 import { FOOD_BY_ID } from './data.ts';
@@ -19,15 +19,29 @@ const isItem = (value: unknown): value is BasketItem => {
     (i.foodId === null || typeof i.foodId === 'string')
   );
 };
+// A wrong-typed brand or price would crash the screen that reads it.
+const clean = <T extends BasketItem>(item: T): T => ({
+  ...item,
+  brand: typeof item.brand === 'string' ? item.brand : null,
+  ...(item.price !== undefined && { price: typeof item.price === 'number' ? item.price : null }),
+});
+
+export function itemKg(item: BasketItem): number {
+  const food = FOOD_BY_ID.get(item.foodId ?? '');
+  return food && hasUsableGrams(item.grams) ? footprint(food, item.grams, item.local).total : 0;
+}
+
 const list = <T>(value: unknown, ok: (v: unknown) => boolean): T[] => (Array.isArray(value) ? (value.filter(ok) as T[]) : []);
 
 export function loadState(storage: Pick<Storage, 'getItem'>): State {
   try {
     const saved = JSON.parse(storage.getItem(KEY) ?? '{}') as Partial<State> | null;
     return {
-      basket: list<BasketItem>(saved?.basket, isItem),
-      fridge: list<FridgeItem>(saved?.fridge, (v) => isItem(v) && typeof (v as FridgeItem).boughtOn === 'string'),
-      shops: list<Shop>(saved?.shops, (v) => !!v && typeof (v as Shop).date === 'string' && Array.isArray((v as Shop).items)),
+      basket: list<BasketItem>(saved?.basket, isItem).map(clean),
+      fridge: list<FridgeItem>(saved?.fridge, (v) => isItem(v) && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test((v as FridgeItem).boughtOn))
+        .map((i) => clean<FridgeItem>({ ...i, state: i.state === 'ate' || i.state === 'tossed' ? i.state : 'here' })),
+      shops: list<Shop>(saved?.shops, (v) => !!v && typeof (v as Shop).date === 'string' && typeof (v as Shop).total === 'number' && Array.isArray((v as Shop).items))
+        .map((s) => ({ ...s, items: list<BasketItem>(s.items, isItem).map(clean) })),
     };
   } catch {
     return emptyState;

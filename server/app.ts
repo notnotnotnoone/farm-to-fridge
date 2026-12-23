@@ -23,7 +23,11 @@ app.post('/api/product', async (c) => {
   return c.json(await lookupProduct(c.env, c.req.raw, code, format, foodMatcher(c.env)));
 });
 
-app.get('/api/brand', async (c) => c.json(await lookupBrand(c.env, c.req.query('name'))));
+// In the body for the same reason as the barcode: the brand comes from what a person bought.
+app.post('/api/brand', async (c) => {
+  const body = z.object({ name: z.string() }).safeParse(await c.req.json().catch(() => null));
+  return c.json(await lookupBrand(c.env, body.data?.name));
+});
 
 const matchBody = z.object({ name: z.string().min(1).max(120) });
 

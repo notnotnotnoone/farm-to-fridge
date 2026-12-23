@@ -27,11 +27,11 @@ function standIn() {
 
 async function ask(name: string, stand = standIn()) {
   const { default: app } = await import('../../server/app.ts');
-  const res = await app.request(`/api/brand?name=${encodeURIComponent(name)}`, {}, stand.env);
+  const res = await app.request('/api/brand', { method: 'POST', body: JSON.stringify({ name }) }, stand.env);
   return { res, body: (await res.json()) as Record<string, unknown>, stand };
 }
 
-describe('GET /api/brand', () => {
+describe('POST /api/brand', () => {
   it('finds a brand by name, ignoring case, accents and apostrophes', async () => {
     for (const name of ["Lay's", 'LAYS', 'lay’s', 'Láys']) {
       const { res, body } = await ask(name);
@@ -81,7 +81,7 @@ describe('GET /api/brand', () => {
 
   it('rejects a missing name', async () => {
     const { default: app } = await import('../../server/app.ts');
-    const res = await app.request('/api/brand', {}, standIn().env);
+    const res = await app.request('/api/brand', { method: 'POST', body: '{}' }, standIn().env);
     expect(res.status).toBe(400);
   });
 });

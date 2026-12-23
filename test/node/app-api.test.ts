@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { getProduct } from '../../app/src/api.ts';
+import { getBrand, getProduct } from '../../app/src/api.ts';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -11,6 +11,16 @@ describe('api', () => {
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe('/api/product');
     expect(JSON.parse(String(init.body))).toEqual({ code: '0057858072352', format: 'ean_13' });
+  });
+
+  it('sends the brand in the body, never in the address', async () => {
+    const fetchMock = vi.fn(async () => Response.json({ status: 'unknown' }));
+    vi.stubGlobal('fetch', fetchMock);
+    await getBrand('Kraft');
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe('/api/brand');
+    expect(init.method).toBe('POST');
+    expect(JSON.parse(String(init.body))).toEqual({ name: 'Kraft' });
   });
 
   it('reports offline and server codes', async () => {
