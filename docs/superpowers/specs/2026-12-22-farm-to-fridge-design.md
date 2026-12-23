@@ -12,8 +12,12 @@ These win over anything below that disagrees.
 - **Local farm food.** Added by search with a "From a local farm" switch. Only the transport stage changes, and the result is labelled "estimate". No greenhouse question, no company rating, and no claim that local is better.
 - **Lower CO2e options.** Up to three per food, from our own swap groups. Never called "better", and never brand against brand.
 - **Done shopping** moves the basket into the fridge, so the receipt is optional. *(call, not yet confirmed)*
+- **The app's AI runs through OpenRouter, not Claude.** Daniel picks the models.
+- **Brands missing from our table get an AI guess,** with no web search. The app labels it "AI guess", shows "Unknown" when the model isn't sure *(call)*, and gives it no company ranking *(call)*. This replaces live research.
+- **Building the data:** Haiku does the tedious work, with at most 5 web searches per 50 items.
+- **No 3D model of its own?** Use the closest one we have.
 - **Full ownership charts** with percentages for about 20 to 30 well-known brands. Every other brand gets a simple brand-to-owner line.
-- **Food matching** picks from our own list of about 440 everyday foods, each tied to one Agribalyse entry, instead of all 2,451 entries. *(call, not yet confirmed)*
+- **Food matching** picks from our own list of about 440 everyday foods, each tied to one Agribalyse entry, instead of all 2,451 entries. Daniel agreed.
 - **Barcodes** are looked up in a trimmed copy of Open Food Facts first, because its live API now allows 15 product reads a minute per address. *(call, not yet confirmed)*
 
 ## Why
