@@ -10,7 +10,7 @@ import { useToast } from '../components/Toast.tsx';
 import { TopBar } from '../components/TopBar.tsx';
 import { FOOD_BY_ID } from '../data.ts';
 import type { Nav } from '../router.ts';
-import { doneShopping, loadSample, localDate, removeItem, type Store } from '../store.ts';
+import { doneShopping, localDate, removeItem, type Store } from '../store.ts';
 import { capital, plural, sizeText } from '../words.ts';
 import { ViewSwitch } from './Owners.tsx';
 
@@ -64,7 +64,7 @@ export function Basket({ store, go }: { store: Store; go: Nav['go'] }) {
             <p className="dim">Each food becomes a piece of land. The bigger the land, the more emissions it took to make.</p>
             <div className="btns">
               {store.state.shops.length ? <button className="btn" onClick={() => go('fridge')}>See your fridge</button>
-                : <button className="btn" onClick={() => store.set(loadSample)}>Try a sample</button>}
+                : <button className="btn" onClick={() => go('demo')}>Try the demo</button>}
               <button className="btn go" onClick={() => go('add')}>Add a food</button>
             </div>
           </section>

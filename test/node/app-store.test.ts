@@ -1,18 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import { FOOD_BY_ID } from '../../app/src/data.ts';
-import { addItem, emptyState, itemKg, loadSample, loadState, removeItem, saveState, updateItem } from '../../app/src/store.ts';
+import { addItem, emptyState, itemKg, loadState, removeItem, saveState, updateItem } from '../../app/src/store.ts';
 import { basketTotal } from '../../shared/emissions.ts';
 
 const item = { foodId: 'bananas', name: 'bananas', brand: null, grams: 1000, gramsFrom: 'typical', local: false } as const;
 
 describe('store', () => {
-  it('the sample basket matches the spec example', () => {
-    const { basket } = loadSample(emptyState);
-    const three = basket.filter((i) => ['peanut-butter', 'chocolate-hazelnut-spread', 'frozen-waffles'].includes(i.foodId!));
-    expect(three.map((i) => i.grams).sort()).toEqual([1000, 400, 560].sort());
+  it('adds up the spec example', () => {
+    const three = ([['peanut-butter', 1000], ['chocolate-hazelnut-spread', 400], ['frozen-waffles', 560]] as const)
+      .map(([foodId, grams]) => ({ ...item, key: foodId, foodId, grams }));
     expect(basketTotal(three, FOOD_BY_ID).total).toBeCloseTo(9.1, 1);
-    for (const i of basket) expect(FOOD_BY_ID.has(i.foodId!), i.foodId!).toBe(true);
-    expect(new Set(basket.map((i) => i.key)).size).toBe(basket.length);
+  });
+
+  it('keeps the demo apart from the real basket', () => {
+    const saved = new Map<string, string>();
+    const storage = { getItem: (k: string) => saved.get(k) ?? null, setItem: (k: string, v: string) => void saved.set(k, v) };
+    const mine = addItem(emptyState, item);
+    saveState(storage, mine);
+    saveState(storage, emptyState, 'ftf.demo');
+    expect(loadState(storage)).toEqual(mine);
+    expect(loadState(storage, 'ftf.demo')).toEqual(emptyState);
   });
 
   it('adds, changes and removes items, and reads back what it saved', () => {

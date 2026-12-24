@@ -133,3 +133,9 @@ section>a.link{padding:11px 0}.dim a.link{display:inline;padding:0}
 @media (min-width:960px) and (max-width:1239px){#app:is([data-r=owners],[data-r=compare]) .big{font-size:36px}#app:is([data-r=owners],[data-r=compare]) #stage>.pw{position:absolute;inset:56px 8px 14px 34%;z-index:0}.seg{width:220px}#app[data-r=owners] #stage>.pw{left:42%}}
 @media (min-width:1240px){#app:is([data-r=owners],[data-r=compare],[data-r=about]) #stage>.pw{position:absolute;inset:40px 32px 20px 24%;z-index:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* The demo says so on every screen. On a laptop it sits in the empty middle of the top bar. */
+.demo{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 8px 0 18px;background:var(--ink);color:#fff;font-size:15px;font-weight:700;position:relative;z-index:2}.demo span{margin-right:auto}.demo button{min-height:44px;padding:0 10px;color:var(--sun);font-weight:800}
+.hint .starts{display:flex;justify-content:center;gap:10px;width:100%}.hint .starts .btn{min-width:0;max-width:210px;flex:1 1 auto;padding:0 12px;white-space:nowrap;color:var(--ink)}.hint .starts .go{color:var(--brown)}
+.paper{display:block;width:min(100%,300px);height:auto;margin:16px auto 0;border-radius:4px;box-shadow:0 6px 20px #0b114d33}#act .btn+.btn{margin-top:8px}
+@media (min-width:960px){.demo{position:absolute;z-index:5;top:14px;left:50%;transform:translateX(-50%);border-radius:22px}.demo span{margin-right:6px}}

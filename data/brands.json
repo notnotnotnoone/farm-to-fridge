@@ -104,6 +104,42 @@
       "checkedOn": "2026-12-22"
     },
     {
+      "id": "gerber",
+      "name": "Gerber",
+      "aliases": [],
+      "category": "baby food",
+      "chain": [
+        {
+          "company": "Nestlé",
+          "country": "Switzerland",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://en.wikipedia.org/wiki/Gerber_Products_Company",
+          "quote": "Gerber Products Company is a subsidiary of Nestlé."
+        }
+      ],
+      "ratingName": "Nestle",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "id": "starbucks-coffee",
+      "name": "Starbucks coffee",
+      "aliases": [],
+      "category": "coffee",
+      "chain": [
+        {
+          "company": "Nestlé",
+          "country": "Switzerland",
+          "relation": "licensed",
+          "percent": null,
+          "sourceUrl": "https://cfig.ca/blog/2018/08/28/official-launch-of-nestle-starbucks-coffee-lancement-officiel-de-nestle-starbucks-coffee/",
+          "quote": "Nestlé Starbucks Coffee, a new division of Nestlé, will complement the current Nestlé portfolio of products by marketing, selling, and distributing Starbucks®, Seattle’s Best Coffee®, Teavana™, Starbucks VIA®, and Starbucks-branded K-cup® pods."
+        }
+      ],
+      "ratingName": "Nestle",
+      "checkedOn": "2026-12-23"
+    },
+    {
       "id": "kraft-peanut-butter",
       "name": "Kraft peanut butter",
       "aliases": [],
@@ -146,6 +182,157 @@
       ],
       "ratingName": "Mars",
       "checkedOn": "2026-12-22"
+    },
+    {
+      "id": "skinnypop",
+      "name": "SkinnyPop",
+      "aliases": [
+        "Skinny Pop",
+        "SkinnyPop Popcorn"
+      ],
+      "category": "snacks",
+      "chain": [
+        {
+          "company": "Amplify Snack Brands",
+          "country": "United States",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://www.cnbc.com/2017/12/18/hershey-in-1-point-6-billion-deal-to-acquire-skinnypop-parent-amplify.html",
+          "quote": "announced plans Monday to acquire SkinnyPop parent Amplify Snack Brands for about $1.6 billion."
+        },
+        {
+          "company": "Hershey",
+          "country": "United States",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://en.wikipedia.org/wiki/The_Hershey_Company",
+          "quote": "In 2017, Hershey acquired Amplify Snack Brands, the Austin, Texas -based manufacturer of SkinnyPop in an all-cash transaction valued at approximately $1.6 billion."
+        },
+        {
+          "company": "Milton Hershey School Trust",
+          "country": "United States",
+          "relation": "part-owned",
+          "percent": null,
+          "sourceUrl": "https://www.confectionerynews.com/Article/2026/04/23/hershey-stakeholder-sells-30000-shares-following-profit-shock-and-share-price-drop/",
+          "quote": "The Hershey Trust Company is the controlling shareholder of The Hershey Company, acting as trustee for the Milton Hershey School Trust, which holds a huge stake in the chocolate maker."
+        }
+      ],
+      "ratingName": null,
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "id": "clover-leaf",
+      "name": "Clover Leaf",
+      "aliases": [
+        "Clover Leaf Seafoods"
+      ],
+      "category": "canned fish",
+      "chain": [
+        {
+          "company": "Bumble Bee",
+          "country": "United States",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://www.seafoodsource.com/news/business-finance/bumble-bee-closes-sale-to-fcf-ceo-jan-tharp-calls-it-an-exciting-new-chapter",
+          "quote": "Bumble Bee's full line of seafood and specialty protein products are marketed in the U.S., Canada and over 50 markets globally under leading brands including Bumble Bee, Brunswick, Clover Leaf, Snow's, Wild Selections, and Beach Cliff."
+        },
+        {
+          "company": "FCF",
+          "country": "Taiwan",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://www.seafoodsource.com/news/business-finance/bumble-bee-closes-sale-to-fcf-ceo-jan-tharp-calls-it-an-exciting-new-chapter",
+          "quote": "Bumble Bee Foods formally announced the closing of its sale to FCF Co. for USD 928 million"
+        }
+      ],
+      "ratingName": "FCF",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "id": "michelinas",
+      "name": "Michelina's",
+      "aliases": [],
+      "category": "frozen meals",
+      "chain": [
+        {
+          "company": "Bellisio Foods",
+          "country": "United States",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://en.wikipedia.org/wiki/Bellisio_Foods",
+          "quote": "Bellisio Foods Incorporated (formerly Michelina's ) is an American frozen food manufacturer based in Minneapolis , Minnesota."
+        },
+        {
+          "company": "Charoen Pokphand Foods",
+          "country": "Thailand",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://www.meatpoultry.com/articles/15571-charoen-pokphand-foods-completes-1-075-billion-acquisition-of-bellisio-foods",
+          "quote": "Charoen Pokphand Foods (CPF) has completed its acquisition of Bellisio Foods Inc. from Centre Partners Management LLC for $1.075 billion."
+        },
+        {
+          "company": "Charoen Pokphand Group",
+          "country": "Thailand",
+          "relation": "part-owned",
+          "percent": null,
+          "sourceUrl": "https://en.wikipedia.org/wiki/Charoen_Pokphand_Foods",
+          "quote": "Parent Charoen Pokphand Group Co., Ltd. (largest single shareholder) Website www .cpfworldwide .com Charoen Pokphand Foods Public Company Limited"
+        },
+        {
+          "company": "Chearavanont family",
+          "country": "Thailand",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://en.wikipedia.org/wiki/Charoen_Pokphand",
+          "quote": "Owner Chearavanont family Number of employees 460,00 (2025) [ 1 ] Subsidiaries Ping An (9.19%) CP ALL Charoen Pokphand Foods True Corporation (19.72%) Ascend Group Super Brand Mall CP Axtra Dayang Motors Website www.cpgroupglobal.com The Charoen Pokphand Group Company, Ltd."
+        }
+      ],
+      "ratingName": null,
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "id": "presidents-choice",
+      "name": "President's Choice",
+      "aliases": [
+        "PC"
+      ],
+      "category": "store brand",
+      "chain": [
+        {
+          "company": "Loblaw",
+          "country": "Canada",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://en.wikipedia.org/wiki/Loblaw_Companies",
+          "quote": "Loblaw is the largest Canadian food retailer, and its brands include President's Choice , No Name and Joe Fresh ."
+        },
+        {
+          "company": "George Weston",
+          "country": "Canada",
+          "relation": "part-owned",
+          "percent": null,
+          "sourceUrl": "https://en.wikipedia.org/wiki/Loblaw_Companies",
+          "quote": "Loblaw is the largest Canadian food retailer, and its brands include President's Choice , No Name and Joe Fresh . [ 4 ] It is controlled by George Weston Limited , a holding company controlled by the Weston family"
+        },
+        {
+          "company": "Wittington Investments",
+          "country": "Canada",
+          "relation": "part-owned",
+          "percent": null,
+          "sourceUrl": "https://en.wikipedia.org/wiki/Wittington_Investments",
+          "quote": "Wittington Investments, Limited is a Canadian company that was founded by W. Garfield Weston in 1952 and is based in Toronto , Ontario. [ 9 ] It is the majority shareholder in the North American holding company George Weston Limited"
+        },
+        {
+          "company": "Weston family",
+          "country": "Canada",
+          "relation": "owned",
+          "percent": null,
+          "sourceUrl": "https://loblaw.ca/en/george-weston-limited-and-loblaw-companies-limited-announce-management-succession",
+          "quote": "Mr. Weston succeeds Pavi Binning, who will become special advisor to Wittington Investments, Limited, owned by the Weston family."
+        }
+      ],
+      "ratingName": null,
+      "checkedOn": "2026-12-23"
     }
   ]
 }

@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { DemoBar } from './components/DemoBar.tsx';
 import { Tabs } from './components/Tabs.tsx';
 import { ToastProvider } from './components/Toast.tsx';
 import { useRoute, type Screen } from './router.ts';
@@ -17,8 +18,14 @@ import { useStore } from './store.ts';
 const HAS_TABS: Screen[] = ['add', 'basket', 'fridge', 'owners'];
 
 export default function App() {
-  const { route, go, back } = useRoute();
+  const { route, go, swap, back } = useRoute();
   const store = useStore();
+  // "#demo" is a link to share: it opens a fresh demo, then becomes the basket.
+  useLayoutEffect(() => {
+    if (route.screen !== 'demo') return;
+    store.startDemo();
+    swap('basket');
+  }, [route.screen]);
   useEffect(() => {
     const escape = (e: KeyboardEvent) => e.key === 'Escape' && document.querySelector('[aria-label="Back"]') && back();
     addEventListener('keydown', escape);
@@ -35,9 +42,11 @@ export default function App() {
   return (
     <ToastProvider>
       <div id="app" className={HAS_TABS.includes(route.screen) ? 'tabs' : ''} data-r={route.screen}>
+        {store.demo && <DemoBar onRestart={() => go('demo')} onLeave={() => { store.leaveDemo(); go('add'); }} />}
         <Tabs current={route.screen} go={go} inBasket={store.state.basket.length} />
         <main key={`${route.screen}/${route.id}`}>
-          {route.screen === 'basket' ? <Basket store={store} go={go} />
+          {route.screen === 'demo' ? null
+            : route.screen === 'basket' ? <Basket store={store} go={go} />
             : route.screen === 'item' ? <Item store={store} go={go} back={back} id={route.id} />
             : route.screen === 'compare' ? <Compare go={go} back={back} id={route.id} />
             : route.screen === 'farm' ? <Farm store={store} go={go} back={back} id={route.id} />

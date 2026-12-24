@@ -10,8 +10,10 @@ const MESSAGES: Record<string, string> = {
 };
 
 // Looks barcodes up, from the camera or typed. Only the latest one counts.
-export function useScan() {
+// `fill` can stand in for an answer the AI could not give.
+export function useScan(fill?: (reply: ProductReply) => ProductReply | null) {
   const [reply, setReply] = useState<ProductReply | null>(null);
+  const [saved, setSaved] = useState(false);
   const [message, setMessage] = useState('');
   const gate = useRef(createScanGate());
   const latest = useRef(0);
@@ -23,7 +25,9 @@ export function useScan() {
     try {
       const answer = await getProduct(code, format);
       if (mine !== latest.current) return;
-      setReply(answer);
+      const stand = fill?.(answer) ?? null;
+      setSaved(stand !== null);
+      setReply(stand ?? answer);
       setMessage('');
     } catch (err) {
       if (mine !== latest.current) return;
@@ -33,5 +37,5 @@ export function useScan() {
   const seen = (code: string, format: string) => {
     if (gate.current(code, Date.now())) void look(code, format);
   };
-  return { reply, message, look, seen, clear: () => setReply(null) };
+  return { reply, saved, message, look, seen, clear: () => setReply(null) };
 }

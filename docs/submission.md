@@ -70,7 +70,7 @@ One sentence: see what your groceries cost the planet, from the farm to your fri
 ## How AI was used
 
 - Claude (Claude Code) wrote the code, the tests and this draft, directed by Daniel.
-- The brand ownership table is AI-built: about 590 chains from a model's memory, not fact-checked, labelled "AI guess" in the app. 5 brands were checked against sources.
+- The brand ownership table is AI-built: about 590 chains from a model's memory, not fact-checked, labelled "AI guess" in the app. 11 brands were checked against sources.
 - The list of Canadian-owned companies was written by AI from memory.
 - Inside the app, GPT-6 Luna (through OpenRouter) matches foods, reads receipts and suggests meals.
 

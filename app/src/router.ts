@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const SCREENS = ['add', 'basket', 'item', 'receipt', 'fridge', 'owners', 'company', 'compare', 'farm', 'about'] as const;
+const SCREENS = ['add', 'basket', 'item', 'receipt', 'fridge', 'owners', 'company', 'compare', 'farm', 'about', 'demo'] as const;
 export type Screen = (typeof SCREENS)[number];
 export type Route = { screen: Screen; id: string | null };
 
@@ -29,6 +29,11 @@ export function useRoute() {
       removeEventListener('hashchange', read);
     };
   }, []);
+  // Takes the place of the current screen, so Back never returns to it.
+  const swap = (screen: Screen) => {
+    history.replaceState(history.state, '', toHash({ screen, id: null }));
+    setRoute({ screen, id: null });
+  };
   const go = (screen: Screen, id: string | null = null) => {
     const next = { screen, id };
     if (toHash(next) === location.hash) return;
@@ -38,7 +43,7 @@ export function useRoute() {
   };
   // Back inside the app; a page opened straight on a screen goes to Add.
   const back = () => (history.state?.depth ? history.back() : go('add'));
-  return { route, go, back };
+  return { route, go, swap, back };
 }
 
 export type Nav = ReturnType<typeof useRoute>;

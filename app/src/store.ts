@@ -4,12 +4,14 @@ import { basketTotal, footprint, hasUsableGrams } from '../../shared/emissions.t
 import { mergeReceipt, type ReceiptLine } from '../../shared/receipt.ts';
 import type { BasketItem } from '../../shared/types.ts';
 import { FOOD_BY_ID } from './data.ts';
+import { demoState } from './demo.ts';
 
 export type Shop = { date: string; total: number; items: BasketItem[] };
 export type State = { basket: BasketItem[]; fridge: FridgeItem[]; shops: Shop[] };
 
 export const emptyState: State = { basket: [], fridge: [], shops: [] };
 const KEY = 'ftf.v1';
+const DEMO_KEY = 'ftf.demo';
 
 // Saved data may be from an older version or edited by hand, so only well-formed rows survive.
 const isItem = (value: unknown): value is BasketItem => {
@@ -33,9 +35,9 @@ export function itemKg(item: BasketItem): number {
 
 const list = <T>(value: unknown, ok: (v: unknown) => boolean): T[] => (Array.isArray(value) ? (value.filter(ok) as T[]) : []);
 
-export function loadState(storage: Pick<Storage, 'getItem'>): State {
+export function loadState(storage: Pick<Storage, 'getItem'>, key = KEY): State {
   try {
-    const saved = JSON.parse(storage.getItem(KEY) ?? '{}') as Partial<State> | null;
+    const saved = JSON.parse(storage.getItem(key) ?? '{}') as Partial<State> | null;
     return {
       basket: list<BasketItem>(saved?.basket, isItem).map(clean),
       fridge: list<FridgeItem>(saved?.fridge, (v) => isItem(v) && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test((v as FridgeItem).boughtOn))
@@ -48,9 +50,9 @@ export function loadState(storage: Pick<Storage, 'getItem'>): State {
   }
 }
 
-export function saveState(storage: Pick<Storage, 'setItem'>, state: State): void {
+export function saveState(storage: Pick<Storage, 'setItem'>, state: State, key = KEY): void {
   try {
-    storage.setItem(KEY, JSON.stringify(state));
+    storage.setItem(key, JSON.stringify(state));
   } catch {
     // Storage is full or blocked: the basket still works until the page closes.
   }
@@ -106,29 +108,27 @@ export const markItem = (state: State, key: string, to: FridgeItem['state']): St
 export const wastedDollars = (fridge: FridgeItem[]) =>
   fridge.reduce((sum, i) => sum + (i.state === 'tossed' ? (i.price ?? 0) : 0), 0);
 
-// Package sizes, so none of them is a guess.
-const SAMPLE: [foodId: string, grams: number, name?: string, brand?: string][] = [
-  ['peanut-butter', 1000, 'Peanut butter', 'Kraft peanut butter'], ['chocolate-hazelnut-spread', 400, 'Nutella', 'Nutella'], ['chicken-breast', 500],
-  ['cheddar', 400], ['2-milk', 2060], ['chocolate-wafer-bar', 180, 'Kit Kat', 'Kit Kat'], ['frozen-waffles', 560, 'Eggo waffles', 'Eggo'],
-  ['eggs', 600], ['bananas', 1000],
-];
+const read = (demo: boolean) => ({ demo, state: loadState(localStorage, demo ? DEMO_KEY : KEY) });
 
-export const loadSample = (state: State): State => ({
-  ...state,
-  basket: SAMPLE.map(([foodId, grams, name, brand]) => ({
-    key: newKey(), foodId, name: name ?? FOOD_BY_ID.get(foodId)?.name ?? foodId, brand: brand ?? null, grams, gramsFrom: 'listing', local: false,
-  })),
-});
-
+// The demo is saved apart, so a person's own basket is still there when they leave it.
 export function useStore() {
-  const [state, setState] = useState(() => loadState(localStorage));
+  const [{ state, demo }, setAll] = useState(() => read(localStorage.getItem(DEMO_KEY) !== null));
   const set = (change: (s: State) => State) =>
-    setState((before) => {
-      const next = change(before);
-      saveState(localStorage, next);
-      return next;
+    setAll((before) => {
+      const next = change(before.state);
+      saveState(localStorage, next, before.demo ? DEMO_KEY : KEY);
+      return { ...before, state: next };
     });
-  return { state, set };
+  const startDemo = () => {
+    const fresh = demoState(localDate());
+    saveState(localStorage, fresh, DEMO_KEY);
+    setAll({ demo: true, state: fresh });
+  };
+  const leaveDemo = () => {
+    localStorage.removeItem(DEMO_KEY);
+    setAll(read(false));
+  };
+  return { state, set, demo, startDemo, leaveDemo };
 }
 
 export type Store = ReturnType<typeof useStore>;

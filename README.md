@@ -6,7 +6,8 @@ The emissions are averages for a kind of food in France. They are not the footpr
 
 ## What works
 
-- Add food by barcode (camera or typed), by search, or from a receipt photo. A sample basket needs nothing.
+- Add food by barcode (camera or typed), by search, or from a receipt photo.
+- A demo for people with no groceries nearby: "Try the demo" on the first screen, or the link `/#demo`. It opens with a basket, two past shops, a full fridge, a made-up receipt and real products to scan. It is saved apart from your own food. It uses the live AI, and shows an example labelled as saved if the AI doesn't answer.
 - One total for the basket, split into six stages, with a 3D view where the device has WebGL.
 - A fridge: what to eat first, meal ideas, and the emissions of food you toss. Past shops are kept.
 - Who owns each brand: a few checked brands, then AI guesses that are labelled as such.
@@ -16,10 +17,10 @@ The emissions are averages for a kind of food in France. They are not the footpr
 
 ## What doesn't work yet
 
-- AI needs an OpenRouter key: matching unfamiliar products, reading receipts and meal ideas are off without one. None of them has been run against the real service yet.
+- AI needs an OpenRouter key: matching unfamiliar products, reading receipts and meal ideas are off without one. On December 23, 2026 the deployed site read the demo's clean, made-up receipt twice and got all 19 foods right both times. On earlier versions of it, it missed one printed size (2 L of milk) twice and took coffee beans for ground coffee once. A reading took 7 to 15 seconds. It also matched three products and suggested a meal. Accuracy on real receipts and products is not measured.
 - A firm spending cap. Without the Upstash Redis add-on each server instance counts its own, so set a credit limit on the OpenRouter key.
 - Testing on a real phone and with real receipts.
-- The full brand table. 5 brands are checked against sources.
+- The full brand table. 11 brands are checked against sources.
 
 ## Setup
 
@@ -53,6 +54,7 @@ You need Node 22.18 or newer (tested on 22.19.0).
 | `npm run dev` | Vite dev server for the app (needs the API running) |
 | `node scripts/smoke-ui.ts` | Drive the built app in Chrome |
 | `node scripts/smoke.ts` | Check a running server |
+| `node scripts/build-receipt.ts` | Redraw the demo's receipt after changing its lines |
 | `npm test` | Run the tests |
 | `npm run types` | Check the types |
 

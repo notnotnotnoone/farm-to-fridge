@@ -16,7 +16,7 @@ React, TypeScript, Vite and Tailwind, with a small Cloudflare Worker and databas
 
 **Job:** see what this product, and the whole basket so far, costs in emissions, quickly enough to matter before it goes in the basket.
 
-**Also evaluating it:** Ingenious+ judges and portfolio visitors, usually on a laptop with no groceries nearby. They need a sample basket that shows the full result.
+**Also evaluating it:** Ingenious+ judges and portfolio visitors, usually on a laptop with no groceries nearby. They need a demo that shows every feature with sample food, without a guided tour.
 
 ## Product Purpose
 

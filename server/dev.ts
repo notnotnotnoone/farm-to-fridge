@@ -7,7 +7,7 @@ import { loadEnv } from './env.ts';
 const env = loadEnv();
 const TYPES: Record<string, string> = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
-  '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.woff': 'font/woff',
+  '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.woff': 'font/woff', '.jpg': 'image/jpeg', '.webp': 'image/webp',
 };
 
 // Serves the built app beside the API, the way Vercel does.

@@ -1,7 +1,7 @@
 import { formatKg } from '../../../shared/emissions.ts';
 import { FoodRow } from '../components/FoodRow.tsx';
 import { Icon } from '../components/Icon.tsx';
-import { useBrandReplies } from '../components/Ownership.tsx';
+import { RELATIONS, useBrandReplies } from '../components/Ownership.tsx';
 import { Scene, Thumb } from '../components/Scene.tsx';
 import { TopBar } from '../components/TopBar.tsx';
 import { FOOD_BY_ID } from '../data.ts';
@@ -19,7 +19,7 @@ export function ViewSwitch({ current, go }: { current: 'basket' | 'owners'; go: 
   );
 }
 
-const TOWERS = 6;
+const TOWERS = 9;
 
 export function Owners({ store, go }: { store: Store; go: Nav['go'] }) {
   const { basket } = store.state;
@@ -65,7 +65,7 @@ export function Owners({ store, go }: { store: Store; go: Nav['go'] }) {
             <div className="list kg">
               {groups.map((g) => {
                 const guess = g.owner !== 'Unknown' && g.brands.some((b) => !b.verified);
-                const through = g.brands.map((b) => [b.brand, ...b.chain.slice(0, -1)].join(', owned by ')).join('; ');
+                const through = g.brands.map((b) => b.brand + b.links.slice(0, -1).map((l) => `, ${RELATIONS[l.relation] || 'owned by'} ${l.company}`).join('') + (b.links.at(-1)?.relation === 'licensed' ? ', sold under licence' : '')).join('; ');
                 return (
                   <FoodRow key={g.owner} title={g.owner === 'Unknown' ? 'Owner unknown' : g.owner} picture={<Thumb food={foodOf(g)} />}
                     detail={<>{through}{guess && <> <span className="tagline">AI guess</span></>}</>}

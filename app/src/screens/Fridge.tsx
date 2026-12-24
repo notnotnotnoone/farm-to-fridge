@@ -7,6 +7,7 @@ import { Scene, Thumb } from '../components/Scene.tsx';
 import { useToast } from '../components/Toast.tsx';
 import { TopBar } from '../components/TopBar.tsx';
 import { FOOD_BY_ID, STORAGE } from '../data.ts';
+import { savedMeal } from '../demo.ts';
 import type { Nav } from '../router.ts';
 import { localDate, markItem, wastedDollars, type Store } from '../store.ts';
 import { capital, plural } from '../words.ts';
@@ -23,18 +24,20 @@ const MEAL_ERRORS: Record<string, string> = {
   'slow-down': 'Too many requests. Wait a minute and try again.',
 };
 
-function MealIdea({ foodIds }: { foodIds: string[] }) {
-  const [state, setState] = useState<{ busy?: boolean; meal?: Meal | null; error?: string }>({});
+function MealIdea({ foodIds, demo }: { foodIds: string[]; demo: boolean }) {
+  const [state, setState] = useState<{ busy?: boolean; meal?: Meal | null; saved?: boolean; error?: string }>({});
   const ask = async () => {
     setState({ busy: true });
     try {
       setState(await getMeal(foodIds));
     } catch (error) {
+      const example = demo ? savedMeal(foodIds, state.meal?.title) : null;
+      if (example) return setState({ meal: example, saved: true });
       const code = error instanceof ApiFailure ? error.code : '';
       setState({ error: MEAL_ERRORS[code] ?? 'That did not work. Try again.' });
     }
   };
-  const { busy, meal, error } = state;
+  const { busy, meal, saved, error } = state;
   return (
     <section aria-live="polite">
       <h2>{meal ? `Tonight: ${meal.title}` : 'What’s for dinner?'}</h2>
@@ -42,7 +45,7 @@ function MealIdea({ foodIds }: { foodIds: string[] }) {
         <>
           <p>Uses your {meal.uses.map((id) => FOOD_BY_ID.get(id)?.name).join(', ')}.</p>
           <ol className="steps">{meal.steps.map((step, i) => <li key={i}>{step}</li>)}</ol>
-          <p className="dim">AI suggestion, starting with what goes off first.</p>
+          <p className="dim">{saved ? 'The AI didn’t answer, so this is a saved example.' : 'AI suggestion, starting with what goes off first.'}</p>
         </>
       ) : <p className="dim">{error ?? (meal === null ? 'No meal idea for these foods.' : 'Get an idea that starts with what goes off first.')}</p>}
       <div className="btns">
@@ -93,7 +96,7 @@ export function Fridge({ store, go }: { store: Store; go: Nav['go'] }) {
         <Scene id={cold.map((c) => c.key).join() || 'empty'} spec={{ kind: 'fridge', items: cold }} className="nt" label="An open fridge with your chilled foods on its shelves" />
       </section>
       <section id="panel" aria-label="Details">
-        {foods.length > 0 && <MealIdea foodIds={[...new Set(foods.map((f) => f.id))].slice(0, 30)} />}
+        {foods.length > 0 && <MealIdea foodIds={[...new Set(foods.map((f) => f.id))].slice(0, 30)} demo={store.demo} />}
         {groups.map((name, i) => (
           <section key={name}>
             <h2>{name}</h2>

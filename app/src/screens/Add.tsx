@@ -8,10 +8,11 @@ import { Scene, Thumb } from '../components/Scene.tsx';
 import { useToast } from '../components/Toast.tsx';
 import { TopBar } from '../components/TopBar.tsx';
 import { FOOD_BY_ID, FOODS } from '../data.ts';
+import { DEMO_PRODUCTS, savedMatch } from '../demo.ts';
 import type { Nav } from '../router.ts';
 import { itemFromProduct } from '../scan.ts';
 import { searchFoods } from '../search.ts';
-import { addItem, loadSample, removeItem, type Store } from '../store.ts';
+import { addItem, removeItem, type Store } from '../store.ts';
 import { useScan } from '../useScan.ts';
 import { capital, plural, sizeText } from '../words.ts';
 
@@ -31,7 +32,8 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
   const [pending, setPending] = useState<{ name: string; brand: string | null } | null>(null);
   const search = useRef<HTMLInputElement>(null);
   const toast = useToast();
-  const { reply, message, look, seen, clear } = useScan();
+  const { reply, saved, message, look, seen, clear } = useScan(store.demo ? savedMatch : undefined);
+  const answer = useRef<HTMLDivElement>(null);
   const { basket } = store.state;
   // Decided once, so the list doesn't jump when the first food goes in.
   const [isNew] = useState(!basket.length && !store.state.shops.length);
@@ -55,6 +57,10 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
     const item = reply && itemFromProduct(reply);
     if (item) put(item);
     clear();
+  };
+  const scanSample = async (code: string) => {
+    await look(code);
+    requestAnimationFrame(() => answer.current?.scrollIntoView({ block: 'center' }));
   };
   const noCamera = () => setCamera('unavailable');
 
@@ -90,7 +96,12 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
           <p role="status" className={camera === 'unavailable' || scanned ? '' : 'unseen'}>{scanned ? 'Got it' : camera === 'unavailable' ? 'No camera here. Type the number under the bars instead.' : ''}</p>
           {camera === 'on' ? <button className="chip" onClick={() => setCamera('off')}>Stop the camera</button>
             : camera === 'unavailable' ? <button className="chip" onClick={() => setCamera('on')}>Try the camera again</button>
-              : !scanned && <button className="btn go" onClick={() => setCamera('on')}>Scan a barcode</button>}
+              : !scanned && (
+                <div className="starts">
+                  <button className="btn go" onClick={() => setCamera('on')}>Scan a barcode</button>
+                  {!store.demo && <button className="btn" onClick={() => go('demo')}>Try the demo</button>}
+                </div>
+              )}
         </div>
       </section>
       <section id="panel" aria-label="Details">
@@ -100,7 +111,7 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
             <p>Add a food to see the greenhouse gases it took to get to you, from the farm to your fridge.</p>
           </section>
         )}
-        <div aria-live="polite" className={reply || message ? 'reply' : 'reply none'}>
+        <div ref={answer} aria-live="polite" className={reply || message ? 'reply' : 'reply none'}>
           {message && <section><p className="notice">{message}</p></section>}
           {scanned && (
             <section>
@@ -110,6 +121,7 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
                   <h2>{scanned.name}, {sizeText(scanned.grams, scanned.food)}</h2>
                   <p>About {formatKg(scanned.kg)} kg CO2e</p>
                   <p className="dim">Like driving {kmDriven(scanned.kg)} km. {scanned.closest ? 'Closest match' : 'Matched'}: {scanned.food.name}.</p>
+                  {saved && <p className="dim">The AI didn’t answer, so this match is a saved example.</p>}
                 </div>
               </div>
               <div className="btns">
@@ -137,6 +149,19 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
           {reply?.status === 'unknown-product' && <section><p className="notice">That barcode isn't in the product list. Search by name instead.</p></section>}
           {reply?.status === 'in-store' && <section><p className="notice">That code was printed by the store. Search by name instead.</p></section>}
         </div>
+        {store.demo && !pending && (
+          <section>
+            <h2>No groceries with you?</h2>
+            <p className="dim">These are real products and barcodes. Where the name isn’t enough, AI works out which food it is.</p>
+            <div className="list">
+              {DEMO_PRODUCTS.map((p) => (
+                <FoodRow key={p.code} title={`${p.brand} ${p.name}`} picture={<Thumb food={FOOD_BY_ID.get(p.foodId)} />}
+                  detail={<>{p.code}{p.ai && <> <span className="tagline">AI match</span></>}</>}
+                  after={<button className="sm" aria-label={`Scan ${p.brand} ${p.name}`} onClick={() => void scanSample(p.code)}>Scan</button>} />
+              ))}
+            </div>
+          </section>
+        )}
         <section>
           <h2>{pending ? `Which food is ${pending.name}?` : 'Or search by name'}</h2>
           <form className="find" role="search" onSubmit={(e) => { e.preventDefault(); if (isCode) void look(digits); }}>
@@ -182,13 +207,6 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
             </>
           )}
         </section>
-        {!basket.length && (
-          <section>
-            <h2>Just looking?</h2>
-            <p className="dim">See how it works with nine everyday foods.</p>
-            <div className="btns"><button className="btn full" onClick={() => { store.set(loadSample); go('basket'); }}>Try a sample basket</button></div>
-          </section>
-        )}
       </section>
     </>
   );

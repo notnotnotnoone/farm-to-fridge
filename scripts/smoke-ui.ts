@@ -22,11 +22,11 @@ try {
   const see = (text: string | RegExp) => page.getByText(text).first().waitFor({ timeout: 5000 });
   await page.getByRole('heading', { level: 1 }).waitFor({ timeout: 5000 });
 
-  await page.getByRole('button', { name: 'Try a sample basket' }).click();
-  await see('9 foods, biggest first');
+  await page.getByRole('button', { name: 'Try the demo' }).click();
+  await see('13 foods, biggest first');
   await see('peanut butter');
   await page.reload();
-  await see('9 foods, biggest first');
+  await see('13 foods, biggest first');
   const gl = !process.argv.includes('--no-webgl');
   const picture = page.getByRole('img', { name: /piece of land/ });
   if (gl) await picture.waitFor({ timeout: 20_000 });
@@ -65,6 +65,56 @@ try {
   await see(/foods, biggest first/);
   await page.unroute('**/api/receipt');
 
+  // The demo works with the AI off, and says so. Its products come from the real barcode list.
+  await page.route('**/api/receipt', (route) => route.fulfill({ status: 503, json: { error: 'ai-off' } }));
+  await page.goto(`${base}/#demo`);
+  await see('13 foods, biggest first');
+  await page.goto(`${base}/#receipt`);
+  if (shot) await page.screenshot({ path: shot.replace('.png', '-demo-receipt.png'), fullPage: true });
+  await page.getByRole('button', { name: 'Read this receipt' }).click();
+  await see('This is a saved example of a reading, not a live one.');
+  await see('Which food is this?');
+  await see("These won't be counted twice.");
+  if (shot) await page.screenshot({ path: shot.replace('.png', '-demo-read.png'), fullPage: true });
+  await page.getByRole('button', { name: 'Add 6 foods' }).click();
+  await see('1 item not included');
+  if (shot) await page.screenshot({ path: shot.replace('.png', '-demo-basket.png'), fullPage: true });
+  await page.goto(`${base}/#add`);
+  for (const product of ['McCain Superfries', 'Chapman’s Creamy Vanilla Ice Cream', 'Dempster’s White Bread', 'Lactantia Butter', 'Catelli Spaghetti', 'Silk Almond Milk']) {
+    await page.getByRole('button', { name: `Scan ${product}` }).click();
+    await page.getByRole('heading', { name: new RegExp(`^${product.split(' ').slice(1).join(' ')}, `, 'i') }).waitFor({ timeout: 10_000 });
+  }
+  if (shot) await page.screenshot({ path: shot.replace('.png', '-demo-add.png'), fullPage: true });
+  await page.unroute('**/api/receipt');
+  // A slow reading can be skipped, and does not come back later.
+  await page.route('**/api/receipt', async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.fulfill({ json: { lines: [] } }).catch(() => {}); });
+  await page.goto(`${base}/#receipt`);
+  await page.getByRole('button', { name: 'Read this receipt' }).click();
+  await page.getByRole('button', { name: 'Skip the wait' }).click();
+  await see('This is a saved example of a reading, not a live one.');
+  await page.waitForTimeout(1800);
+  await see('This is a saved example of a reading, not a live one.');
+  await page.unroute('**/api/receipt');
+  await page.goto(`${base}/#fridge`);
+  await see('Eat the chicken breast first');
+  await see(/8\.98/);
+  await page.route('**/api/meals', (route) => route.fulfill({ status: 503, json: { error: 'ai-off' } }));
+  await page.getByRole('button', { name: 'Suggest a meal' }).click();
+  await see('Tonight: Chicken and broccoli spaghetti');
+  await see('The AI didn’t answer, so this is a saved example.');
+  if (shot) await page.screenshot({ path: shot.replace('.png', '-demo-fridge.png'), fullPage: true });
+  await page.unroute('**/api/meals');
+
+  // Leaving brings back the person's own basket, and the rest runs on that.
+  await page.getByRole('button', { name: 'Exit' }).click();
+  if (await page.getByRole('button', { name: 'Start over' }).count()) errors.push('the demo bar stayed after leaving');
+  await page.getByLabel('Search foods, or type a barcode').fill('bananas');
+  await page.getByRole('button', { name: 'Add bananas' }).click();
+  await page.getByLabel('Search foods, or type a barcode').fill('eggs');
+  await page.getByRole('button', { name: 'Add eggs' }).click();
+  await page.getByRole('button', { name: 'See basket' }).click();
+  await see('2 foods, biggest first');
+
   // Moving to the fridge clears the basket, so it can be taken back.
   await page.getByRole('button', { name: 'Move to fridge' }).click();
   await page.getByRole('button', { name: 'Undo' }).click();
@@ -86,11 +136,14 @@ try {
   await see('AI suggestion');
   await see('Slice the banana.');
 
-  await page.goto(`${base}/#add`);
-  await page.getByRole('button', { name: /sample/i }).click();
+  await page.goto(`${base}/#demo`);
+  await see('13 foods, biggest first');
   await page.goto(`${base}/#owners`);
-  await see(/four owners/);
+  await see(/12 brands/);
+  await see(/nine owners/);
+  await see('Kit Kat; Gerber; Starbucks coffee, sold under licence');
   await see('Eggo, owned by Kellanova');
+  await see("President's Choice, owned by Loblaw, partly owned by George Weston, partly owned by Wittington Investments");
   if (gl) await page.getByRole('img', { name: /tower/ }).waitFor({ timeout: 20_000 });
   if (shot) await page.screenshot({ path: shot.replace('.png', '-owners.png'), fullPage: true });
 
@@ -107,7 +160,7 @@ try {
   if (shot) await page.screenshot({ path: shot.replace('.png', '-item.png'), fullPage: true });
 
   // A brand nobody checked is labelled as a guess.
-  await page.evaluate("localStorage.setItem('ftf.v1', localStorage.getItem('ftf.v1').replace('\"brand\":\"Kit Kat\"', '\"brand\":\"Natrel\"'))");
+  await page.evaluate("localStorage.setItem('ftf.demo', localStorage.getItem('ftf.demo').replace('\"brand\":\"Kit Kat\"', '\"brand\":\"Natrel\"'))");
   await page.goto(`${base}/#owners`);
   await page.reload();
   await see('AI guess');
@@ -126,6 +179,7 @@ try {
   await page.getByRole('heading', { level: 1 }).waitFor();
   const panel = (await page.locator('#panel').boundingBox())!;
   if (panel.y + panel.height < 899) errors.push('laptop panel stops short of the bottom');
+  await page.getByRole('button', { name: 'Start over' }).click({ timeout: 5000 });
   await page.setViewportSize({ width: 390, height: 844 });
 
   // A scanner that fails to download, or a screen that crashes, never leaves a white page.

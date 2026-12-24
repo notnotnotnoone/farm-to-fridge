@@ -34,7 +34,7 @@ export function useBrandReplies(brands: string[]) {
   return { replies, waiting, failed, retry: () => setAttempt((n) => n + 1) };
 }
 
-const RELATIONS = { owned: '', 'part-owned': 'partly owned by', licensed: 'made under licence by' };
+export const RELATIONS = { owned: '', 'part-owned': 'partly owned by', licensed: 'sold under licence by' };
 
 // Brand to parent, left to right. A dashed step is not full ownership, and says what it is.
 export function BrandChain({ brand, chain, verified, links }: OwnedBrand) {
