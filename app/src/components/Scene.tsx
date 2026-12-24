@@ -71,12 +71,6 @@ export function Scene({ spec, id, label, onPick, lift = null, onHover, names, ta
   );
 }
 
-export function Thumb({ food }: { food: Food | undefined }) {
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => {
-    let gone = false;
-    if (food) import('../scene/thumbs.ts').then(({ thumbUrl }) => thumbUrl(food)).then((u) => !gone && setUrl(u)).catch(() => {});
-    return () => void (gone = true);
-  }, [food]);
-  return url ? <img className="th" src={url} alt="" width={44} height={44} /> : <span className="th" />;
-}
+// Drawn ahead of time by scripts/build-thumbs.ts, so a list never waits for them.
+export const Thumb = ({ food }: { food: Food | null | undefined }) =>
+  food ? <img className="th" src={`/thumbs/${food.id}.webp`} alt="" width={44} height={44} /> : <span className="th" />;

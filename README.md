@@ -90,6 +90,7 @@ To rebuild each file, run the `npm` script named in `package.json`:
 
 - `data:foods` (`foods.json`): reads Agribalyse from the ADEME open data API. Needs internet. Not run for this README.
 - `data:products` (`products/`): downloads the full Open Food Facts product file. It takes about 5 minutes and over 1 GB. It needs at least 3 GB of free disk space. Not run for this README; the copy here was already built.
+- `data:thumbs` (`public/thumbs/`): draws the small picture of each food in Chrome. Run it again after changing a food's look or model.
 - `data:brands` (`brands.json`, `company-ratings.json`): checks each brand's source pages and copies the brand files to `public/data/`. Needs internet. Not run for this README.
 
 ## Credits

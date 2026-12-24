@@ -94,7 +94,7 @@ nav button{position:relative}.mark{position:absolute;top:12px;height:44px;border
 #stage>:not(.land,.pw),#panel>*,#act>*{animation:in .4s var(--out) backwards}@keyframes in{from{opacity:0;transform:translateY(10px)}}
 #panel>:nth-child(2){animation-delay:.05s}#panel>:nth-child(3){animation-delay:.1s}#panel>:nth-child(n+4){animation-delay:.15s}
 .reply section{animation:in .35s var(--out)}.reply:not(:empty)+section{margin-top:30px}.reply section+section{margin-top:30px}
-.th{animation:fade .25s}@keyframes fade{from{opacity:0}}@keyframes bar{from{width:0}}
+@keyframes bar{from{width:0}}
 .btn,.sm,.chip,.round,.x{transition:background .15s,scale .15s}:is(.btn,.sm,.chip,.round,.x):active{scale:.97}.btn:disabled,.upload[aria-disabled=true]{opacity:.6;cursor:default}
 
 /* Rows, forms and notes. */

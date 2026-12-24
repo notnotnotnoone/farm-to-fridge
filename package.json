@@ -7,6 +7,7 @@
     "types": "tsc",
     "data:foods": "node scripts/build-foods.ts",
     "data:products": "node scripts/build-products.ts",
+    "data:thumbs": "node scripts/build-thumbs.ts",
     "data:brands": "node scripts/check-brands.ts",
     "dev:api": "node server/dev.ts",
     "dev": "vite --config app/vite.config.ts",

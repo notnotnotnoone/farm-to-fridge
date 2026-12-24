@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { FOOD_BY_ID, FOODS } from '../../app/src/data.ts';
 import { farmSays } from '../../app/src/scene/lands.ts';
@@ -24,6 +25,10 @@ describe('pickSpread', () => {
     }
   });
   it('returns short lists whole', () => expect(pickSpread([1, 2], 6, 0)).toEqual([1, 2]));
+});
+
+it('every food has its picture (npm run data:thumbs)', () => {
+  expect(FOODS.filter((f) => !existsSync(`public/thumbs/${f.id}.webp`)).map((f) => f.id)).toEqual([]);
 });
 
 it('zigzag gives every block its own ground', () => {
