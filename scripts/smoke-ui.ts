@@ -44,6 +44,8 @@ try {
   await page.getByLabel('Search foods, or type a barcode').fill(code);
   await page.getByRole('button', { name: 'Look up' }).click();
   await page.getByRole('heading', { name: row[0] }).waitFor({ timeout: 5000 });
+  // With AI on, the product is matched and the scan button makes way for it.
+  await page.reload();
   await page.getByRole('button', { name: 'Scan a barcode' }).click();
   await see('No camera here. Type the number under the bars instead.');
 
