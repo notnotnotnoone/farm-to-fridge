@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import type { Meal } from '../../../server/meals.ts';
 import { formatKg } from '../../../shared/emissions.ts';
 import { eatFirst, wastedKg } from '../../../shared/fridge.ts';
@@ -9,8 +9,12 @@ import { TopBar } from '../components/TopBar.tsx';
 import { FOOD_BY_ID, STORAGE } from '../data.ts';
 import type { Nav } from '../router.ts';
 import { localDate, markItem, wastedDollars, type Store } from '../store.ts';
+import { capital, plural } from '../words.ts';
 
-const PLACES = { fridge: 'Fridge', counter: 'Counter', cupboard: 'Cupboard', freezer: 'Freezer', other: 'No storage time' };
+const SOURCES: Record<string, string> = {
+  'www.canada.ca': 'Health Canada', 'hgic.clemson.edu': 'Clemson Extension', 'pubs.nmsu.edu': 'New Mexico State University', 'extension.oregonstate.edu': 'Oregon State University',
+};
+const PLACES = { fridge: 'Later', counter: 'Counter', cupboard: 'Cupboard', freezer: 'Freezer', other: 'No storage time' };
 const SOON = 3;
 
 const MEAL_ERRORS: Record<string, string> = {
@@ -33,18 +37,16 @@ function MealIdea({ foodIds }: { foodIds: string[] }) {
   const { busy, meal, error } = state;
   return (
     <section aria-live="polite">
-      {meal && (
+      <h2>{meal ? `Tonight: ${meal.title}` : 'What’s for dinner?'}</h2>
+      {meal ? (
         <>
-          <p className="dim">AI suggestion</p>
-          <h2>{meal.title}</h2>
-          <p className="dim">Uses {meal.uses.map((id) => FOOD_BY_ID.get(id)?.name).join(', ')}.</p>
+          <p>Uses your {meal.uses.map((id) => FOOD_BY_ID.get(id)?.name).join(', ')}.</p>
           <ol className="steps">{meal.steps.map((step, i) => <li key={i}>{step}</li>)}</ol>
+          <p className="dim">AI suggestion, starting with what goes off first.</p>
         </>
-      )}
-      {meal === null && <p className="dim">No meal idea for these foods.</p>}
-      {error && <p className="dim">{error}</p>}
+      ) : <p className="dim">{error ?? (meal === null ? 'No meal idea for these foods.' : 'Get an idea that starts with what goes off first.')}</p>}
       <div className="btns">
-        <button className="btn full" disabled={busy} onClick={ask}>{busy ? 'Thinking' : meal ? 'Another idea' : 'Suggest a meal'}</button>
+        <button className="btn full" disabled={busy} onClick={ask}>{busy ? 'Thinking…' : meal ? 'Another idea' : 'Suggest a meal'}</button>
       </div>
     </section>
   );
@@ -62,25 +64,35 @@ export function Fridge({ store, go }: { store: Store; go: Nav['go'] }) {
     daysLeft !== null && daysLeft <= SOON ? 'Eat first' : PLACES[ruleFor(item.foodId)?.place ?? 'other'];
   const groups = ['Eat first', ...Object.values(PLACES)].filter((g) => here.some((h) => group(h) === g));
   const foods = here.flatMap((h) => FOOD_BY_ID.get(h.item.foodId ?? '') ?? []);
+  // Only what belongs in a fridge goes on its shelves.
+  const cold = here.flatMap(({ item }) => {
+    const food = FOOD_BY_ID.get(item.foodId ?? '');
+    return food && ruleFor(food.id)?.place === 'fridge' ? [{ key: item.key, food }] : [];
+  });
+  const sources = [...new Map(here.flatMap(({ item }) => {
+    const url = ruleFor(item.foodId)?.sourceUrl;
+    return url ? [[SOURCES[new URL(url).hostname] ?? new URL(url).hostname, url] as const] : [];
+  }))];
   const tossed = fridge.filter((i) => i.state === 'tossed');
   const kg = wastedKg(fridge, FOOD_BY_ID);
   const dollars = wastedDollars(fridge);
-  const first = here[0] && group(here[0]) === 'Eat first' ? here[0].item.name : null;
+  const next = here[0] && (FOOD_BY_ID.get(here[0].item.foodId ?? '')?.name ?? here[0].item.name);
+  const urgent = here[0] && group(here[0]) === 'Eat first';
 
   const mark = (key: string, to: 'ate' | 'tossed', name: string) => {
     store.set((s) => markItem(s, key, to));
-    toast(to === 'ate' ? `${name} eaten` : `${name} tossed`, () => store.set((s) => markItem(s, key, 'here')));
+    toast(`${capital(name)} ${to === 'ate' ? 'eaten' : 'tossed'}`, () => store.set((s) => markItem(s, key, 'here')));
   };
 
   return (
     <>
       <section id="stage">
-        <TopBar title="Fridge" />
-        <p className="big">{first ? `Eat this first: ${first}` : here.length ? 'Nothing urgent' : 'Nothing in here yet'}</p>
-        {foods.length > 0 && <Scene id={foods.map((f) => f.id).join()} spec={{ kind: 'fridge', foods }} label="Your foods on the shelves of an open fridge" />}
-        <div style={{ height: 24 }} />
+        <TopBar title="Fridge" right={<button className="chip" onClick={() => go('basket')}>See basket</button>} />
+        <h2 className="big">{!here.length ? 'All clear' : urgent ? `Eat the ${next} first` : `Next up: ${next}`}</h2>
+        <Scene id={cold.map((c) => c.key).join() || 'empty'} spec={{ kind: 'fridge', items: cold }} className="nt" label="An open fridge with your chilled foods on its shelves" />
       </section>
       <section id="panel" aria-label="Details">
+        {foods.length > 0 && <MealIdea foodIds={[...new Set(foods.map((f) => f.id))].slice(0, 30)} />}
         {groups.map((name) => (
           <section key={name}>
             <h2>{name}</h2>
@@ -93,8 +105,7 @@ export function Fridge({ store, go }: { store: Store; go: Nav['go'] }) {
                     <span style={{ flex: 1 }}>
                       <strong className="food">{item.name}</strong>
                       <small>
-                        {daysLeft === null ? (rule?.text ?? 'Check the package') : daysLeft < 0 ? 'Past its usual time' : daysLeft === 0 ? 'Use today' : `About ${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} left`}
-                        {rule && <> (<a className="link" href={rule.sourceUrl} target="_blank" rel="noopener noreferrer">estimate</a>)</>}
+                        {daysLeft === null ? (rule?.sourceUrl ? `Keeps ${rule.text}` : 'Check the package') : daysLeft < 0 ? 'Past its usual time' : daysLeft === 0 ? 'Use today' : `About ${plural(daysLeft, 'day')} left`}
                       </small>
                     </span>
                     <button className="sm" aria-label={`Ate the ${item.name}`} onClick={() => mark(item.key, 'ate', item.name)}>Ate</button>
@@ -105,9 +116,12 @@ export function Fridge({ store, go }: { store: Store; go: Nav['go'] }) {
             </div>
           </section>
         ))}
-        {foods.length > 0 && <MealIdea foodIds={[...new Set(foods.map((f) => f.id))].slice(0, 30)} />}
         {!here.length && (
-          <div className="btns"><button className="btn go full" onClick={() => go('add')}>Start a new shop</button></div>
+          <section>
+            <h2>Nothing left to eat</h2>
+            <p className="dim">Your next shop will show up here.</p>
+            <div className="btns"><button className="btn go full" onClick={() => go('add')}>Start a new shop</button></div>
+          </section>
         )}
         <section>
           <div className="sumline">
@@ -115,10 +129,17 @@ export function Fridge({ store, go }: { store: Store; go: Nav['go'] }) {
             <b>{tossed.length ? `${formatKg(kg)} kg${dollars ? `, $${dollars.toFixed(2)}` : ''}` : 'Nothing'}</b>
           </div>
           <p className="dim">
-            {tossed.length ? `${tossed.map((i) => i.name).join(', ')}. These emissions happened, but nobody ate the food.` : 'When food gets thrown out, so does everything it took to get it here.'}
+            {tossed.length ? `${capital(tossed.map((i) => i.name).join(', '))}. These emissions happened, but nobody ate the food.` : 'When food gets thrown out, so does everything it took to get it here.'}
           </p>
         </section>
-        {here.length > 0 && <section><p className="dim">Days are estimates from food safety guidance. If it looks or smells off, don't eat it.</p></section>}
+        {here.length > 0 && (
+          <section>
+            <p className="dim">
+              Days are estimates from food safety guidance. If it looks or smells off, don't eat it.
+              {sources.length > 0 && <> Sources: {sources.map(([name, url], i) => <Fragment key={name}>{i > 0 && ', '}<a className="link" href={url} target="_blank" rel="noopener noreferrer">{name}</a></Fragment>)}.</>}
+            </p>
+          </section>
+        )}
       </section>
     </>
   );

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const SCREENS = ['add', 'basket', 'item', 'receipt', 'fridge', 'owners', 'company', 'about'] as const;
+const SCREENS = ['add', 'basket', 'item', 'receipt', 'fridge', 'owners', 'company', 'compare', 'farm', 'about'] as const;
 export type Screen = (typeof SCREENS)[number];
 export type Route = { screen: Screen; id: string | null };
 

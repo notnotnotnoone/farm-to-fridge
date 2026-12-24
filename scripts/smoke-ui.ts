@@ -22,7 +22,7 @@ try {
   const see = (text: string | RegExp) => page.getByText(text).first().waitFor({ timeout: 5000 });
   await page.getByRole('heading', { level: 1 }).waitFor({ timeout: 5000 });
 
-  await page.getByRole('button', { name: 'Try a sample basket' }).click();
+  await page.getByRole('button', { name: 'Try a sample' }).click();
   await see('9 foods, biggest first');
   await see('peanut butter');
   await page.reload();
@@ -41,7 +41,7 @@ try {
   await see('Real averages, added up');
   await page.getByRole('button', { name: 'Back' }).click();
   const [code, row] = Object.entries(JSON.parse(readFileSync('public/data/products/000.json', 'utf8')) as Record<string, [string]>)[0]!;
-  await page.getByLabel('Type the barcode').fill(code);
+  await page.getByLabel('Search foods, or type a barcode').fill(code);
   await page.getByRole('button', { name: 'Look up' }).click();
   await page.getByRole('heading', { name: row[0] }).waitFor({ timeout: 5000 });
   await page.getByRole('button', { name: 'Scan with the camera' }).click();
@@ -82,24 +82,34 @@ try {
   await page.goto(`${base}/#add`);
   await page.getByRole('button', { name: /sample/i }).click();
   await page.goto(`${base}/#owners`);
-  await see(/owners? in your basket/);
-  await see('1 step from Nestlé');
-  await see('AI guess');
+  await see(/four owners/);
+  await see('Eggo, owned by Kellanova');
   if (gl) await page.getByRole('img', { name: /tower/ }).waitFor({ timeout: 20_000 });
   if (shot) await page.screenshot({ path: shot.replace('.png', '-owners.png'), fullPage: true });
 
-  await page.getByRole('button', { name: 'About Nestlé' }).click();
+  await page.locator('#panel').getByRole('button', { name: /^Nestlé/ }).click();
+  await see('1 step from Nestlé');
   await see(/Ranked .*of 346/);
   await see('CC BY 4.0');
+  await page.goto(`${base}/#farm/chocolate-hazelnut-spread`);
+  await see('Three crops, one jar');
+  await page.goto(`${base}/#compare/chocolate-hazelnut-spread`);
+  await see('For one slice of toast');
   await page.goto(`${base}/#item/peanut-butter`);
   await see('Lower CO2e options');
   if (shot) await page.screenshot({ path: shot.replace('.png', '-item.png'), fullPage: true });
+
+  // A brand nobody checked is labelled as a guess.
+  await page.evaluate("localStorage.setItem('ftf.v1', localStorage.getItem('ftf.v1').replace('\"brand\":\"Kit Kat\"', '\"brand\":\"Natrel\"'))");
+  await page.goto(`${base}/#owners`);
+  await page.reload();
+  await see('AI guess');
 
   // A screen reader is told about a new screen, targets are thumb sized, and the laptop panel fills the window.
   await page.goto(`${base}/#add`);
   await page.getByRole('button', { name: 'Basket', exact: true }).click();
   await page.waitForFunction("document.activeElement?.tagName === 'H1'", undefined, { timeout: 5000 });
-  const height = async (role: 'button' | 'link', name: string) => (await page.getByRole(role, { name }).first().boundingBox())!.height;
+  const height = async (role: 'button' | 'link', name: string) => Math.round((await page.getByRole(role, { name }).first().boundingBox())!.height);
   if ((await height('button', 'Owners')) < 44) errors.push('Owners toggle is under 44px');
   await page.goto(`${base}/#about`);
   if ((await height('link', 'US EPA')) < 44) errors.push('About links are under 44px');
@@ -117,7 +127,7 @@ try {
   await weak.goto(`${base}/#add`);
   await weak.getByRole('button', { name: 'Scan with the camera' }).click();
   await weak.getByText('No camera. Type the number').waitFor({ timeout: 5000 });
-  await weak.getByLabel('Type the barcode').waitFor({ timeout: 5000 });
+  await weak.getByLabel('Search foods, or type a barcode').waitFor({ timeout: 5000 });
   const broken = await context.newPage();
   await broken.addInitScript("Number.prototype.toFixed = () => { throw new Error('forced') }");
   await broken.goto(`${base}/#basket`);

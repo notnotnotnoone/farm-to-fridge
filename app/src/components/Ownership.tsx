@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import type { BrandReply } from '../../../server/brands.ts';
 import { ApiFailure, getBrand } from '../api.ts';
+import { Icon } from './Icon.tsx';
 import { isCanadian, stepsTo, type OwnedBrand } from '../owners.ts';
 
 const replies = new Map<string, BrandReply>();
@@ -33,25 +34,38 @@ export function useBrandReplies(brands: string[]) {
   return { replies, waiting, failed, retry: () => setAttempt((n) => n + 1) };
 }
 
-const RELATIONS = { owned: 'owned by', 'part-owned': 'partly owned by', licensed: 'made under licence by' };
+const RELATIONS = { owned: '', 'part-owned': 'partly owned by', licensed: 'made under licence by' };
 
+// Brand to parent, left to right. A dashed step is not full ownership, and says what it is.
 export function BrandChain({ brand, chain, verified, links }: OwnedBrand) {
   const top = chain.at(-1);
   const steps = stepsTo(chain, 'Nestlé');
+  const sources = [...new Map(links.filter((l) => l.sourceUrl).map((l) => [l.sourceUrl, l.company]))];
   return (
     <div className="holding">
-      <p><strong>{brand}</strong> {chain.length > 0 && !verified && <span className="tagline">AI guess</span>}</p>
-      {!chain.length && <p className="dim">Owner unknown.</p>}
-      <ul>
+      <div className="chain">
+        <span>{brand}</span>
         {links.map((link, i) => (
-          <li key={i} className={link.relation}>
-            {RELATIONS[link.relation]} <b>{link.company}</b>
-            {link.sourceUrl && <> (<a className="link" href={link.sourceUrl} target="_blank" rel="noopener noreferrer">source</a>)</>}
-          </li>
+          <Fragment key={i}>
+            {RELATIONS[link.relation] ? <small>{RELATIONS[link.relation]}</small> : <Icon name="next" size={18} />}
+            <span className={link.relation}><span className="unseen">owned by </span>{link.company}</span>
+          </Fragment>
         ))}
-      </ul>
-      {top && isCanadian(top) && <p><span className="tagline">Canadian-owned</span></p>}
+      </div>
+      {!chain.length && <p className="dim">Owner unknown.</p>}
+      {(chain.length > 0 && !verified || top && isCanadian(top)) && (
+        <p className="notes">
+          {chain.length > 0 && !verified && <span className="tagline">AI guess</span>}
+          {top && isCanadian(top) && <span className="tagline">Canadian-owned</span>}
+        </p>
+      )}
       {steps !== null && <p className="dim">{steps} {steps === 1 ? 'step' : 'steps'} from Nestlé</p>}
+      {sources.length > 0 && (
+        <p className="dim">
+          {sources.length === 1 ? 'Source: ' : 'Sources: '}
+          {sources.map(([url, company], i) => <Fragment key={url}>{i > 0 && ', '}<a className="link" href={url} target="_blank" rel="noopener noreferrer">{company}</a></Fragment>)}
+        </p>
+      )}
     </div>
   );
 }

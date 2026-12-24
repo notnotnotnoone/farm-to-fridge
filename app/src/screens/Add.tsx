@@ -1,97 +1,174 @@
-import { useRef, useState } from 'react';
-import { basketTotal, footprint, formatKg } from '../../../shared/emissions.ts';
-import type { Food } from '../../../shared/types.ts';
+import { lazy, Suspense, useRef, useState } from 'react';
+import { basketTotal, footprint, formatKg, kmDriven } from '../../../shared/emissions.ts';
+import type { BasketItem, Food } from '../../../shared/types.ts';
 import { FoodRow } from '../components/FoodRow.tsx';
+import { Guard } from '../components/Guard.tsx';
 import { Icon } from '../components/Icon.tsx';
-import { ScanPanel, type Pending } from '../components/ScanPanel.tsx';
+import { Scene, Thumb } from '../components/Scene.tsx';
 import { useToast } from '../components/Toast.tsx';
 import { TopBar } from '../components/TopBar.tsx';
 import { FOOD_BY_ID, FOODS } from '../data.ts';
 import type { Nav } from '../router.ts';
+import { itemFromProduct } from '../scan.ts';
 import { searchFoods } from '../search.ts';
 import { addItem, loadSample, removeItem, type Store } from '../store.ts';
+import { useScan } from '../useScan.ts';
+import { capital, plural, sizeText } from '../words.ts';
+
+// Loaded on the first tap, so the barcode reader never delays the app.
+const Scanner = lazy(() => import('../components/Scanner.tsx'));
+
+const Corners = () => (
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {['M4 26V4h22', 'M74 4h22v22', 'M96 74v22H74', 'M26 96H4V74'].map((d) => <path key={d} d={d} vectorEffect="non-scaling-stroke" />)}
+  </svg>
+);
 
 export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
   const [query, setQuery] = useState('');
-  const [local, setLocal] = useState<ReadonlySet<string>>(new Set());
-  const [pending, setPending] = useState<Pending | null>(null);
+  const [local, setLocal] = useState(false);
+  const [camera, setCamera] = useState<'off' | 'on' | 'unavailable'>('off');
+  // A scanned product we couldn't match, waiting for its food.
+  const [pending, setPending] = useState<{ name: string; brand: string | null } | null>(null);
   const search = useRef<HTMLInputElement>(null);
   const toast = useToast();
+  const { reply, message, look, seen, clear } = useScan();
   const { basket } = store.state;
   const total = basketTotal(basket, FOOD_BY_ID);
 
-  const add = (food: Food) => {
+  const put = (item: Omit<BasketItem, 'key'>) => {
     let added = '';
     store.set((s) => {
-      const next = addItem(s, {
-        foodId: food.id, name: pending?.name ?? food.name, brand: pending?.brand ?? null,
-        grams: food.typicalGrams, gramsFrom: 'typical', local: local.has(food.id),
-      });
+      const next = addItem(s, item);
       added = next.basket.at(-1)!.key;
       return next;
     });
+    const now = basketTotal([...basket, { ...item, key: 'new' }], FOOD_BY_ID).total;
+    toast(`${capital(item.name)} added. Now ${formatKg(now)} kg`, () => store.set((s) => removeItem(s, added)));
+  };
+  const add = (food: Food) => {
+    put({ foodId: food.id, name: pending?.name ?? food.name, brand: pending?.brand ?? null, grams: food.typicalGrams, gramsFrom: 'typical', local });
     setPending(null);
-    toast(`${pending?.name ?? food.name} added`, () => store.set((s) => removeItem(s, added)));
   };
-  const flip = (id: string) => {
-    const next = new Set(local);
-    if (!next.delete(id)) next.add(id);
-    setLocal(next);
+  const addScanned = () => {
+    const item = reply && itemFromProduct(reply);
+    if (item) put(item);
+    clear();
   };
-  const results = searchFoods(query, FOODS);
-  // A scanned product we couldn't match: search starts with the last word of its name.
-  const pick = (product: Pending) => {
-    setPending(product);
-    setQuery(product.name.split(/\s+/).at(-1) ?? '');
-    search.current?.focus();
-  };
+  const noCamera = () => setCamera('unavailable');
+
+  const found = reply?.status === 'found' ? FOOD_BY_ID.get(reply.foodId) : undefined;
+  const scanned = reply?.status === 'found' && found ? { ...reply, food: found, kg: footprint(found, reply.grams).total } : null;
+  const digits = query.replace(/[\s-]/g, '');
+  const isCode = /^\d{6,14}$/.test(digits);
+  const results = isCode ? [] : searchFoods(query, FOODS);
+  const aim = scanned ? 'aim got' : 'aim';
+  const start = <button className={aim} aria-label="Scan with the camera" onClick={() => setCamera('on')}><Corners /></button>;
 
   return (
     <>
       <section id="stage">
-        <TopBar title="Add your groceries" right={<button className="round" aria-label="How the numbers work" onClick={() => go('about')}><Icon name="info" /></button>} />
-        <p className="big">See what your basket costs the planet</p>
-        <p className="sub" style={{ paddingBottom: 20 }}>From the farm to your fridge.</p>
+        <TopBar title={<><span className="phone">Scan a barcode</span><span className="lap">Add your groceries</span></>}
+          right={<button className="round" aria-label="How the numbers work" onClick={() => go('about')}><Icon name="info" /></button>} />
+        {camera === 'on' ? (
+          <div className="pw nt">
+            <div className="cam">
+              <Guard onError={noCamera}>
+                <Suspense fallback={null}><Scanner onCode={seen} onUnavailable={noCamera} /></Suspense>
+              </Guard>
+              <span className={aim}><Corners /></span>
+            </div>
+          </div>
+        ) : (
+          <Scene spec={{ kind: 'scan', food: found ?? null }} id={found?.id ?? 'jar'} className="nt"
+            label="A shelf of plain blue jars and boxes, with one product in front"
+            tag={() => start} instead={<div className="pw nt"><div className="cam">{start}</div></div>} />
+        )}
+        <div className="hint" role="status">
+          {camera === 'on' ? <button className="chip" onClick={() => setCamera('off')}>Stop the camera</button>
+            : camera === 'unavailable' ? <p>No camera. Type the number under the bars, or search below.</p>
+              : <p>{scanned ? 'Got it' : 'Tap to start scanning'}</p>}
+        </div>
       </section>
       <section id="panel" aria-label="Details">
+        <div aria-live="polite" className="reply">
+          {message && <section><p className="notice">{message}</p></section>}
+          {scanned && (
+            <section>
+              <div className="card">
+                <Thumb food={scanned.food} />
+                <div>
+                  <h2>{scanned.name}, {sizeText(scanned.grams, scanned.food)}</h2>
+                  <p>About {formatKg(scanned.kg)} kg CO2e</p>
+                  <p className="dim">Like driving {kmDriven(scanned.kg)} km. {scanned.closest ? 'Closest match' : 'Matched'}: {scanned.food.name}.</p>
+                </div>
+              </div>
+              <div className="btns">
+                <button className="btn" onClick={() => go('item', scanned.food.id)}>See its trail</button>
+                <button className="btn go" onClick={addScanned}>Add to basket</button>
+              </div>
+            </section>
+          )}
+          {reply?.status === 'no-match' && (
+            <section>
+              <h2>{reply.name}</h2>
+              <p>We couldn't match this one. Pick the food and we'll use it.</p>
+              <div className="btns">
+                <button className="btn" onClick={addScanned}>Add it anyway</button>
+                <button className="btn go" onClick={() => {
+                  // The food is usually the last word of a product's name.
+                  setPending({ name: reply.name, brand: reply.brand });
+                  setQuery(reply.name.split(/\s+/).at(-1) ?? '');
+                  search.current?.focus();
+                  clear();
+                }}>Pick the food</button>
+              </div>
+            </section>
+          )}
+          {reply?.status === 'unknown-product' && <section><p className="notice">That barcode isn't in the product list. Search by name instead.</p></section>}
+          {reply?.status === 'in-store' && <section><p className="notice">That code was printed by the store. Search by name instead.</p></section>}
+        </div>
         <section>
           <div className="sumline">
-            <span>{basket.length ? `Basket so far, ${basket.length} ${basket.length === 1 ? 'food' : 'foods'}` : 'Your basket is empty'}</span>
-            {basket.length > 0 && <b>about {formatKg(total.total)} kg</b>}
+            <span>{basket.length ? `Basket so far, ${plural(basket.length, 'food')}` : 'Your basket is empty'}</span>
+            {basket.length > 0 && <b>{formatKg(total.total)} kg</b>}
           </div>
+          {basket.length > 0 && (
+            <div className="minis" aria-hidden="true">{basket.slice(-9).map((i) => <Thumb key={i.key} food={FOOD_BY_ID.get(i.foodId ?? '')} />)}</div>
+          )}
           <div className="btns">
-            {basket.length ? (
-              <button className="btn go full" onClick={() => go('basket')}>See basket</button>
-            ) : (
-              <button className="btn go full" onClick={() => { store.set(loadSample); go('basket'); }}>Try a sample basket</button>
-            )}
-            <button className="btn full" onClick={() => go('receipt')}>Add a receipt</button>
+            <button className="btn" onClick={() => go('receipt')}>Add a receipt</button>
+            {basket.length ? <button className="btn" onClick={() => go('basket')}>See basket</button>
+              : <button className="btn go" onClick={() => { store.set(loadSample); go('basket'); }}>Try a sample</button>}
           </div>
         </section>
-        <ScanPanel store={store} go={go} onPick={pick} />
         <section>
-          <h2>Search for a food</h2>
+          <h2>No barcode?</h2>
+          <p className="lap dim">Scanning works best on your phone. Here, search or add a receipt photo.</p>
           {pending && <p className="notice">Which food is {pending.name}?</p>}
-          <label className="find">
+          <form className="find" role="search" onSubmit={(e) => { e.preventDefault(); if (isCode) void look(digits); }}>
             <Icon name="find" />
-            <input ref={search} type="search" placeholder="Bananas, eggs, cheese" aria-label="Search foods" autoComplete="off"
+            <input ref={search} type="search" placeholder="Search bananas, eggs, cheese" aria-label="Search foods, or type a barcode" autoComplete="off"
               value={query} onChange={(e) => setQuery(e.target.value)} />
-          </label>
+          </form>
+          {results.length > 0 && (
+            <label className="switch">
+              <span>From a local farm</span>
+              <input type="checkbox" role="switch" checked={local} onChange={(e) => setLocal(e.target.checked)} />
+            </label>
+          )}
           <div className="list">
-            {results.map((food) => {
-              const kg = footprint(food, food.typicalGrams, local.has(food.id)).total;
-              return (
-                <div key={food.id} className="result">
-                  <FoodRow title={food.name} detail={`${food.typicalGrams} g, about ${formatKg(kg)} kg CO2e${local.has(food.id) ? ' (estimate)' : ''}`}
-                    onOpen={() => go('item', food.id)}
-                    after={<button className="sm" aria-label={`Add ${food.name}`} onClick={() => add(food)}>Add</button>} />
-                  <label className="farm">
-                    <input type="checkbox" checked={local.has(food.id)} onChange={() => flip(food.id)} /> From a local farm
-                  </label>
-                </div>
-              );
-            })}
-            {query.trim() && !results.length && <p className="dim">No food by that name. Try a simpler word.</p>}
+            {isCode && (
+              <FoodRow title={`Barcode ${digits}`} detail="The number under the bars"
+                after={<button className="sm" onClick={() => void look(digits)}>Look up</button>} />
+            )}
+            {results.map((food) => (
+              <FoodRow key={food.id} title={food.name} picture={<Thumb food={food} />}
+                detail={`~${sizeText(food.typicalGrams, food)}, ${formatKg(footprint(food, food.typicalGrams, local).total)} kg CO2e${local ? ' (estimate)' : ''}`}
+                onOpen={() => go('item', food.id)}
+                after={<button className="sm" aria-label={`Add ${food.name}`} onClick={() => add(food)}>Add</button>} />
+            ))}
+            {query.trim() && !isCode && !results.length && <p className="dim">No food by that name. Try a simpler word.</p>}
           </div>
         </section>
       </section>

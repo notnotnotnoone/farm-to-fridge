@@ -3,12 +3,14 @@ import { formatKg, footprint } from '../../../shared/emissions.ts';
 import { mergeReceipt, type ReceiptLine } from '../../../shared/receipt.ts';
 import { ApiFailure, readReceipt } from '../api.ts';
 import { FoodPicker } from '../components/FoodPicker.tsx';
+import { Scene, Thumb } from '../components/Scene.tsx';
 import { useToast } from '../components/Toast.tsx';
 import { TopBar } from '../components/TopBar.tsx';
 import { FOOD_BY_ID } from '../data.ts';
 import { RECEIPT_MESSAGES, shrinkPhoto } from '../photo.ts';
 import type { Nav } from '../router.ts';
 import { addReceipt, type Store } from '../store.ts';
+import { plural, sizeText } from '../words.ts';
 
 type Row = ReceiptLine & { id: number };
 
@@ -44,13 +46,14 @@ export function Receipt({ store, go, back }: { store: Store; go: Nav['go']; back
       <div key={row.id} className="line">
         <div className="row">
           <button className="g" aria-expanded={editing === row.id} onClick={() => setEditing(editing === row.id ? null : row.id)}>
+            <Thumb food={food} />
             <span>
-              <strong className="food">{row.name}</strong>
+              <strong className="food">{row.name}{food && row.grams > 0 && `, ${sizeText(row.grams, food)}`}</strong>
               <small>{row.raw}</small>
             </span>
+            {(row.unsure || !food) && <span className="badge">Check</span>}
             <b>{food && row.grams > 0 ? formatKg(footprint(food, row.grams).total) : '?'}</b>
           </button>
-          {(row.unsure || !food) && <span className="badge">Check</span>}
         </div>
         {(editing === row.id || !food) && (
           <div className="pick">
@@ -79,23 +82,22 @@ export function Receipt({ store, go, back }: { store: Store; go: Nav['go']; back
     <>
       <section id="stage">
         <TopBar title="Your receipt" onBack={back} />
-        <p className="big" style={{ paddingBottom: 24 }}>
-          {rows ? `${fresh.length} new ${fresh.length === 1 ? 'food' : 'foods'}${already.length ? `, ${already.length} already in` : ''}` : 'Add everything at once'}
-        </p>
+        <h2 className="big">
+          {reading ? 'Reading your receipt' : !rows ? 'Add everything at once'
+            : fresh.length ? <>{plural(fresh.length, 'new food')}{already.length > 0 && <>,<br />{already.length} already in</>}</>
+              : 'You’ve already scanned everything'}
+        </h2>
+        <div className="rcpt">
+          <Scene id={rows ? `read-${rows.length}` : reading ? 'reading' : 'blank'} className="nt" label="A receipt coming out of a printer"
+            spec={{ kind: 'receipt', reading, lines: rows && [...fresh, ...already].map((r) => ({ unsure: r.unsure || !r.foodId })) }} />
+        </div>
       </section>
       <section id="panel" aria-label="Details">
         {!rows && (
           <section>
             <h2>Photograph your receipt</h2>
             <p className="dim">The photo goes to an AI service to be read, and we don't keep it. Cover your card and loyalty numbers first.</p>
-            {reading ? (
-              <p className="notice" role="status">Reading your receipt. This takes about 15 seconds.</p>
-            ) : (
-              <label className="btn go full upload">
-                Choose a photo
-                <input type="file" accept="image/*" onChange={(e) => { const file = e.target.files?.[0]; if (file) void read(file); e.target.value = ''; }} />
-              </label>
-            )}
+            {reading && <p className="notice" role="status">Reading your receipt. This takes about 15 seconds.</p>}
             {message && <p className="notice" role="alert">{message}</p>}
           </section>
         )}
@@ -115,15 +117,22 @@ export function Receipt({ store, go, back }: { store: Store; go: Nav['go']; back
                 <div className="list muted">{already.map(line)}</div>
               </section>
             )}
-            <div className="btns">
-              <button className="btn go full" onClick={() => {
-                store.set((s) => addReceipt(s, rows));
-                toast(`${fresh.length} ${fresh.length === 1 ? 'food' : 'foods'} added`);
-                go('basket');
-              }}>{fresh.length ? `Add ${fresh.length} ${fresh.length === 1 ? 'food' : 'foods'}` : 'Back to basket'}</button>
-              <button className="btn full" onClick={() => setRows(null)}>Try another photo</button>
-            </div>
+            <section><button className="link" onClick={() => setRows(null)}>Try another photo</button></section>
           </>
+        )}
+      </section>
+      <section id="act" aria-label="Receipt">
+        {rows ? (
+          <button className={fresh.length ? 'btn go full' : 'btn full'} onClick={() => {
+            store.set((s) => addReceipt(s, rows));
+            if (fresh.length) toast(`${plural(fresh.length, 'food')} added`);
+            go('basket');
+          }}>{fresh.length ? `Add ${plural(fresh.length, 'food')}` : 'Back to basket'}</button>
+        ) : (
+          <label className="btn go full upload" aria-disabled={reading}>
+            {reading ? 'Reading…' : 'Choose a photo'}
+            <input type="file" accept="image/*" disabled={reading} onChange={(e) => { const file = e.target.files?.[0]; if (file) void read(file); e.target.value = ''; }} />
+          </label>
         )}
       </section>
     </>

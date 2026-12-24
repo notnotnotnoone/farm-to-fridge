@@ -58,3 +58,44 @@ export function basketLayout(items: { key: string; kg: number }[]): Plot[] {
   }
   return plots;
 }
+
+export type Rect = { x: number; y: number; w: number; h: number };
+const overlap = (a: Rect, b: Rect) =>
+  Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+
+// Two columns going down the screen. Each block is sized, and `tall` is how far it stands up.
+export function zigzag(blocks: { side: number; tall: number }[], across = 3.3): { x: number; z: number; across: number; down: number }[] {
+  const placed: { across: number; down: number; side: number }[] = [];
+  for (const [i, { side, tall }] of blocks.entries()) {
+    const at = i % 2 ? across : -across;
+    const before = placed.at(-1);
+    let down = before ? before.down + (before.side + side) * 0.55 : 0;
+    for (const p of placed) {
+      if (Math.abs(at - p.across) < 0.686 * (side + p.side)) down = Math.max(down, p.down + 0.686 * (side + p.side) + 1.37 * tall + 3.4);
+    }
+    placed.push({ across: at, down, side });
+  }
+  return placed.map(({ across: a, down }) => {
+    const [x, z] = toGround(a, down);
+    return { x, z, across: a, down };
+  });
+}
+
+// Moves labels off each other and off the things they name, by as little as possible.
+export function settleTags(tags: Rect[], solid: Rect[], frame: { w: number; h: number }): { dx: number; dy: number }[] {
+  const done: Rect[] = [];
+  return tags.map((tag) => {
+    let best = { dx: 0, dy: 0, cost: Infinity };
+    for (const dy of [0, 8, -8, 16, -16, 26, -26, 40, -40]) {
+      for (const dx of [0, 14, -14, 28, -28, 44, -44, 64, -64, 88, -88]) {
+        const at = { ...tag, x: tag.x + dx, y: tag.y + dy };
+        const out = Math.max(0, 4 - at.x) + Math.max(0, at.x + at.w - frame.w + 4);
+        const cost = Math.hypot(dx, dy * 1.4) * 5 + out * 200 + solid.reduce((a, s) => a + overlap(at, s), 0)
+          + done.reduce((a, s) => a + overlap({ x: at.x - 5, y: at.y - 5, w: at.w + 10, h: at.h + 10 }, s), 0) * 6;
+        if (cost < best.cost) best = { dx, dy, cost };
+      }
+    }
+    done.push({ ...tag, x: tag.x + best.dx, y: tag.y + best.dy });
+    return { dx: best.dx, dy: best.dy };
+  });
+}

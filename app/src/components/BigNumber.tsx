@@ -1,16 +1,48 @@
+import { useEffect, useState } from 'react';
 import { formatKg, kmDriven } from '../../../shared/emissions.ts';
+import { plural } from '../words.ts';
 
-export function BigNumber({ kg, notIncluded = 0 }: { kg: number; notIncluded?: number }) {
+const DIGITS = '0123456789';
+
+// Each digit is a reel that rolls to its place, so a total visibly adds up.
+function Reels({ text }: { text: string }) {
+  const [shown, setShown] = useState('');
+  useEffect(() => {
+    let id = requestAnimationFrame(() => (id = requestAnimationFrame(() => setShown(text))));
+    return () => cancelAnimationFrame(id);
+  }, [text]);
+  return (
+    <span className="reels" aria-hidden="true">
+      {[...text].map((c, i) => {
+        const place = text.length - i;
+        if (!DIGITS.includes(c)) return <span key={`${place}${c}`}>{c}</span>;
+        const at = shown.at(-place) ?? '0';
+        return (
+          <span key={place} className="reel">
+            <span style={{ '--n': DIGITS.includes(at) ? at : 0, '--i': i } as React.CSSProperties}>
+              {[...DIGITS].map((d) => <i key={d}>{d}</i>)}
+            </span>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+export function BigNumber({ kg, notIncluded = 0, driving = true }: { kg: number; notIncluded?: number; driving?: boolean }) {
+  const text = formatKg(kg);
   return (
     <>
       <div className="num">
-        <b>{formatKg(kg)}</b>
+        <b><span className="unseen">{text}</span><Reels text={text} /></b>
         <span>about<br />kg CO2e</span>
       </div>
-      <p className="sub">
-        Like driving {kmDriven(kg)} km in a gas car
-        {notIncluded > 0 && <><br />{notIncluded} {notIncluded === 1 ? 'item' : 'items'} not included</>}
-      </p>
+      {driving && (
+        <p className="sub">
+          Like driving {kmDriven(kg)} km in a gas car
+          {notIncluded > 0 && <><br />{plural(notIncluded, 'item')} not included</>}
+        </p>
+      )}
     </>
   );
 }

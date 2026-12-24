@@ -1,16 +1,22 @@
 import { TopBar } from '../components/TopBar.tsx';
+import { footprint } from '../../../shared/emissions.ts';
+import { Scene } from '../components/Scene.tsx';
+import { FOOD_BY_ID } from '../data.ts';
 import type { Nav } from '../router.ts';
 
 const Link = ({ href, children }: { href: string; children: string }) => (
   <a className="link" href={href} target="_blank" rel="noopener noreferrer">{children}</a>
 );
 
+const food = FOOD_BY_ID.get('bananas');
+
 export function About({ back }: { back: Nav['back'] }) {
   return (
     <>
       <section id="stage">
         <TopBar title="How the numbers work" onBack={back} />
-        <p className="big" style={{ paddingBottom: 24 }}>Real averages, added up</p>
+        <h2 className="big">Real averages, added up</h2>
+        {food && <Scene id="about" spec={{ kind: 'trail', key: 'about', food, stages: footprint(food, food.typicalGrams).stages }} className="nt bare" label="A small farm, with a road to a store and a home" />}
       </section>
       <section id="panel" aria-label="Details">
         <section>
@@ -25,6 +31,10 @@ export function About({ back }: { back: Nav['back'] }) {
         <section>
           <h2>What they can't tell you</h2>
           <p>They're averages for a kind of food, not measurements of one exact product or brand. They're also French, so Canadian farms, power and distances will differ.</p>
+        </section>
+        <section>
+          <h2>What CO2e means</h2>
+          <p>Farms release other greenhouse gases too, like methane. CO2e turns them all into one number.</p>
         </section>
         <section>
           <h2>Brands</h2>

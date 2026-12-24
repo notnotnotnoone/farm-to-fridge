@@ -6,6 +6,8 @@ import { About } from './screens/About.tsx';
 import { Add } from './screens/Add.tsx';
 import { Basket } from './screens/Basket.tsx';
 import { Company } from './screens/Company.tsx';
+import { Compare } from './screens/Compare.tsx';
+import { Farm } from './screens/Farm.tsx';
 import { Fridge } from './screens/Fridge.tsx';
 import { Owners } from './screens/Owners.tsx';
 import { Item } from './screens/Item.tsx';
@@ -34,9 +36,11 @@ export default function App() {
     <ToastProvider>
       <div id="app" className={HAS_TABS.includes(route.screen) ? 'tabs' : ''} data-r={route.screen}>
         <Tabs current={route.screen} go={go} />
-        <main>
+        <main key={`${route.screen}/${route.id}`}>
           {route.screen === 'basket' ? <Basket store={store} go={go} />
             : route.screen === 'item' ? <Item store={store} go={go} back={back} id={route.id} />
+            : route.screen === 'compare' ? <Compare go={go} back={back} id={route.id} />
+            : route.screen === 'farm' ? <Farm store={store} back={back} id={route.id} />
             : route.screen === 'about' ? <About back={back} />
             : route.screen === 'receipt' ? <Receipt store={store} go={go} back={back} />
             : route.screen === 'company' ? <Company store={store} go={go} back={back} id={route.id} />
