@@ -26,7 +26,6 @@ const Corners = () => (
 
 export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
   const [query, setQuery] = useState('');
-  const [local, setLocal] = useState(false);
   const [camera, setCamera] = useState<'off' | 'on' | 'unavailable'>('off');
   // A scanned product we couldn't match, waiting for its food.
   const [pending, setPending] = useState<{ name: string; brand: string | null } | null>(null);
@@ -34,6 +33,8 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
   const toast = useToast();
   const { reply, message, look, seen, clear } = useScan();
   const { basket } = store.state;
+  // Decided once, so the list doesn't jump when the first food goes in.
+  const [isNew] = useState(!basket.length && !store.state.shops.length);
   const total = basketTotal(basket, FOOD_BY_ID);
 
   const put = (item: Omit<BasketItem, 'key'>) => {
@@ -47,7 +48,7 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
     toast(`${capital(item.name)} added. Now ${formatKg(now)} kg`, () => store.set((s) => removeItem(s, added)));
   };
   const add = (food: Food) => {
-    put({ foodId: food.id, name: pending?.name ?? food.name, brand: pending?.brand ?? null, grams: food.typicalGrams, gramsFrom: 'typical', local });
+    put({ foodId: food.id, name: pending?.name ?? food.name, brand: pending?.brand ?? null, grams: food.typicalGrams, gramsFrom: 'typical', local: false });
     setPending(null);
   };
   const addScanned = () => {
@@ -63,12 +64,13 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
   const isCode = /^\d{6,14}$/.test(digits);
   const results = isCode ? [] : searchFoods(query, FOODS);
   const aim = scanned ? 'aim got' : 'aim';
-  const start = <button className={aim} aria-label="Scan with the camera" onClick={() => setCamera('on')}><Corners /></button>;
+  // The button below does the same, so this one is only for people who tap the picture.
+  const start = <button className={aim} tabIndex={-1} aria-hidden="true" onClick={() => setCamera('on')}><Corners /></button>;
 
   return (
     <>
       <section id="stage">
-        <TopBar title={<><span className="phone">Scan a barcode</span><span className="lap">Add your groceries</span></>}
+        <TopBar title="Add food"
           right={<button className="round" aria-label="How the numbers work" onClick={() => go('about')}><Icon name="info" /></button>} />
         {camera === 'on' ? (
           <div className="pw nt">
@@ -84,14 +86,21 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
             label="A shelf of plain blue jars and boxes, with one product in front"
             tag={() => start} instead={<div className="pw nt"><div className="cam">{start}</div></div>} />
         )}
-        <div className="hint" role="status">
+        <div className="hint">
+          <p role="status" className={camera === 'unavailable' || scanned ? '' : 'unseen'}>{scanned ? 'Got it' : camera === 'unavailable' ? 'No camera here. Type the number under the bars instead.' : ''}</p>
           {camera === 'on' ? <button className="chip" onClick={() => setCamera('off')}>Stop the camera</button>
-            : camera === 'unavailable' ? <p>No camera. Type the number under the bars, or search below.</p>
-              : <p>{scanned ? 'Got it' : 'Tap to start scanning'}</p>}
+            : camera === 'unavailable' ? <button className="chip" onClick={() => setCamera('on')}>Try the camera again</button>
+              : !scanned && <button className="btn go" onClick={() => setCamera('on')}>Scan a barcode</button>}
         </div>
       </section>
       <section id="panel" aria-label="Details">
-        <div aria-live="polite" className="reply">
+        {isNew && !reply && (
+          <section>
+            <h2>See the emissions behind your food</h2>
+            <p>Add a food to see the greenhouse gases it took to get to you, from the farm to your fridge.</p>
+          </section>
+        )}
+        <div aria-live="polite" className={reply || message ? 'reply' : 'reply none'}>
           {message && <section><p className="notice">{message}</p></section>}
           {scanned && (
             <section>
@@ -104,7 +113,7 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
                 </div>
               </div>
               <div className="btns">
-                <button className="btn" onClick={() => go('item', scanned.food.id)}>See its trail</button>
+                <button className="btn" onClick={() => go('item', scanned.food.id)}>See details</button>
                 <button className="btn go" onClick={addScanned}>Add to basket</button>
               </div>
             </section>
@@ -129,34 +138,13 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
           {reply?.status === 'in-store' && <section><p className="notice">That code was printed by the store. Search by name instead.</p></section>}
         </div>
         <section>
-          <div className="sumline">
-            <span>{basket.length ? `Basket so far, ${plural(basket.length, 'food')}` : 'Your basket is empty'}</span>
-            {basket.length > 0 && <b>{formatKg(total.total)} kg</b>}
-          </div>
-          {basket.length > 0 && (
-            <div className="minis" aria-hidden="true">{basket.slice(-9).map((i) => <Thumb key={i.key} food={FOOD_BY_ID.get(i.foodId ?? '')} />)}</div>
-          )}
-          <div className="btns">
-            <button className="btn" onClick={() => go('receipt')}>Add a receipt</button>
-            {basket.length ? <button className="btn" onClick={() => go('basket')}>See basket</button>
-              : <button className="btn go" onClick={() => { store.set(loadSample); go('basket'); }}>Try a sample</button>}
-          </div>
-        </section>
-        <section>
-          <h2>No barcode?</h2>
-          <p className="lap dim">Scanning works best on your phone. Here, search or add a receipt photo.</p>
-          {pending && <p className="notice">Which food is {pending.name}?</p>}
+          <h2>{pending ? `Which food is ${pending.name}?` : 'Or search by name'}</h2>
           <form className="find" role="search" onSubmit={(e) => { e.preventDefault(); if (isCode) void look(digits); }}>
             <Icon name="find" />
-            <input ref={search} type="search" placeholder="Search bananas, eggs, cheese" aria-label="Search foods, or type a barcode" autoComplete="off"
-              value={query} onChange={(e) => setQuery(e.target.value)} />
+            <input ref={search} type="search" placeholder="Bananas, eggs, cheese" aria-label="Search foods, or type a barcode" autoComplete="off"
+              value={query} onChange={(e) => setQuery(e.target.value)} onFocus={(e) => innerWidth < 960 && e.target.closest('section')?.scrollIntoView({ behavior: 'smooth' })} />
+            {query && <button type="button" className="x" aria-label="Clear the search" onClick={() => { setQuery(''); setPending(null); search.current?.focus(); }}><Icon name="x" size={18} /></button>}
           </form>
-          {results.length > 0 && (
-            <label className="switch">
-              <span>From a local farm</span>
-              <input type="checkbox" role="switch" checked={local} onChange={(e) => setLocal(e.target.checked)} />
-            </label>
-          )}
           <div className="list">
             {isCode && (
               <FoodRow title={`Barcode ${digits}`} detail="The number under the bars"
@@ -164,13 +152,43 @@ export function Add({ store, go }: { store: Store; go: Nav['go'] }) {
             )}
             {results.map((food) => (
               <FoodRow key={food.id} title={food.name} picture={<Thumb food={food} />}
-                detail={`~${sizeText(food.typicalGrams, food)}, ${formatKg(footprint(food, food.typicalGrams, local).total)} kg CO2e${local ? ' (estimate)' : ''}`}
+                detail={`~${sizeText(food.typicalGrams, food)}, ${formatKg(footprint(food, food.typicalGrams).total)} kg CO2e`}
                 onOpen={() => go('item', food.id)}
-                after={<button className="sm" aria-label={`Add ${food.name}`} onClick={() => add(food)}>Add</button>} />
+                after={<button className="sm" aria-label={`Add ${food.name}`} onClick={() => add(food)}>{basket.some((i) => i.foodId === food.id) ? 'Add another' : 'Add'}</button>} />
             ))}
-            {query.trim() && !isCode && !results.length && <p className="dim">No food by that name. Try a simpler word.</p>}
+            {query.trim() && !isCode && !results.length && <p className="dim">No food called “{query.trim()}”. Try a simpler word, like “bread”.</p>}
           </div>
         </section>
+        <section>
+          {basket.length > 0 && (
+            <div className="sumline">
+              <h2>{plural(basket.length, 'food')} in your basket</h2>
+              <b>{formatKg(total.total)} kg CO2e</b>
+            </div>
+          )}
+          {basket.length > 0 && (
+            <div className="minis" aria-hidden="true">{basket.slice(-9).map((i) => <Thumb key={i.key} food={FOOD_BY_ID.get(i.foodId ?? '')} />)}</div>
+          )}
+          {basket.length ? (
+            <div className="btns">
+              <button className="btn" onClick={() => go('receipt')}>Add a receipt</button>
+              <button className="btn" onClick={() => go('basket')}>See basket</button>
+            </div>
+          ) : (
+            <>
+              <h2>Already home?</h2>
+              <p className="dim">Add everything at once from a photo of your receipt.</p>
+              <div className="btns"><button className="btn full" onClick={() => go('receipt')}>Use a receipt</button></div>
+            </>
+          )}
+        </section>
+        {!basket.length && (
+          <section>
+            <h2>Just looking?</h2>
+            <p className="dim">See how it works with nine everyday foods.</p>
+            <div className="btns"><button className="btn full" onClick={() => { store.set(loadSample); go('basket'); }}>Try a sample basket</button></div>
+          </section>
+        )}
       </section>
     </>
   );

@@ -22,7 +22,7 @@ try {
   const see = (text: string | RegExp) => page.getByText(text).first().waitFor({ timeout: 5000 });
   await page.getByRole('heading', { level: 1 }).waitFor({ timeout: 5000 });
 
-  await page.getByRole('button', { name: 'Try a sample' }).click();
+  await page.getByRole('button', { name: 'Try a sample basket' }).click();
   await see('9 foods, biggest first');
   await see('peanut butter');
   await page.reload();
@@ -44,8 +44,8 @@ try {
   await page.getByLabel('Search foods, or type a barcode').fill(code);
   await page.getByRole('button', { name: 'Look up' }).click();
   await page.getByRole('heading', { name: row[0] }).waitFor({ timeout: 5000 });
-  await page.getByRole('button', { name: 'Scan with the camera' }).click();
-  await see('No camera. Type the number under the bars, or search below.');
+  await page.getByRole('button', { name: 'Scan a barcode' }).click();
+  await see('No camera here. Type the number under the bars instead.');
 
   await page.goto(base + '/#receipt');
   const png = Buffer.from((await page.evaluate("(() => { const c = document.createElement('canvas'); c.width = 40; c.height = 60; c.getContext('2d').fillRect(5, 5, 20, 2); return c.toDataURL('image/png') })()") as string).split(',')[1]!, 'base64');
@@ -65,7 +65,14 @@ try {
   await see(/foods, biggest first/);
   await page.unroute('**/api/receipt');
 
-  await page.getByRole('button', { name: 'Done, put it in the fridge' }).click();
+  // Moving to the fridge clears the basket, so it can be taken back.
+  await page.getByRole('button', { name: 'Move to fridge' }).click();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await see(/foods, biggest first/);
+  await page.getByRole('button', { name: 'Empty the basket' }).click();
+  await see('Add your first food');
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await page.getByRole('button', { name: 'Move to fridge' }).click();
   await see('Tossed so far');
   await page.getByRole('button', { name: /^Tossed the/ }).first().click();
   await see(/These emissions happened/);
@@ -125,8 +132,8 @@ try {
   const weak = await context.newPage();
   await weak.route('**/assets/Scanner-*.js', (route) => route.abort());
   await weak.goto(`${base}/#add`);
-  await weak.getByRole('button', { name: 'Scan with the camera' }).click();
-  await weak.getByText('No camera. Type the number').waitFor({ timeout: 5000 });
+  await weak.getByRole('button', { name: 'Scan a barcode' }).click();
+  await weak.getByText('No camera here. Type the number').waitFor({ timeout: 5000 });
   await weak.getByLabel('Search foods, or type a barcode').waitFor({ timeout: 5000 });
   const broken = await context.newPage();
   await broken.addInitScript("Number.prototype.toFixed = () => { throw new Error('forced') }");

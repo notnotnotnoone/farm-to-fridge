@@ -44,7 +44,6 @@ main{flex:1;display:flex;flex-direction:column}
 nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:520px;height:var(--nav);background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);z-index:4}nav button{text-align:center;font-size:17px;font-weight:700;color:var(--soft)}nav [aria-current]{color:var(--deep);font-weight:800}.brand{display:none}
 .tabs{padding-bottom:var(--nav)}#app:not(.tabs) nav{display:none}
 #toast{position:fixed;left:50%;bottom:calc(var(--nav) + 14px);transform:translate(-50%,16px);width:calc(100% - 32px);max-width:440px;background:var(--ink);color:#fff;border-radius:20px;padding:8px 8px 8px 20px;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;opacity:0;visibility:hidden;transition:opacity .2s,transform .3s var(--out),visibility 0s .2s;z-index:6;box-shadow:0 10px 26px #0b114d55}#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}#toast button{color:var(--sun);font-weight:800;padding:0 14px;height:44px}
-.lap{display:none}
 @media (max-width:350px){.tag{font-size:12px;padding:3px 8px}.num b{font-size:100px}.big{font-size:32px}}
 /* laptop: the picture stays put on the left, details scroll on the right */
 @media (min-width:960px){
@@ -58,7 +57,6 @@ nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-w
  .rcpt{display:contents}.pw.nt{padding-bottom:0}.pw.nt .pic{width:min(100cqw,calc(100cqh*var(--ar)))}
  /* the number sits in the empty corner of the land, so the land can use the whole height */
  #app:is([data-r=item],[data-r=farm],[data-r=basket]) .num~.pw{position:absolute;inset:52px 32px 20px 20%}#stage>.num,#stage>.sub{pointer-events:none}
- .phone{display:none}.lap{display:block}
  #toast{left:32px;bottom:28px;transform:translateY(16px);width:400px}#toast.on{transform:none}
 }
 @media (min-width:960px) and (max-width:1239px){#app[data-r=basket] .num~.pw{position:relative;inset:auto}.num b{font-size:104px}#app:is([data-r=item],[data-r=farm]) .sub{max-width:150px}#app:is([data-r=item],[data-r=farm]) .num~.pw{inset:52px 16px 16px 26%}}
@@ -71,6 +69,11 @@ nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-w
 .tag{left:-999px;animation:tag .45s var(--out) var(--at,0s) backwards}button.tag:active{scale:.95}
 @keyframes tag{from{opacity:0;scale:.6}}
 
+/* Labels standing on the land: a food's picture, its name where there is room, and its number. */
+.pin{display:flex;align-items:center;gap:5px;padding:3px 10px 3px 5px;border-radius:17px;box-shadow:0 3px 8px #0b114d40}.pin .th{width:26px;height:26px}.pin .name{overflow:hidden;text-overflow:ellipsis;max-width:120px}.pin.hot{background:var(--sun);z-index:2}
+@media (max-width:959px){.some .pin{gap:3px}.some .pin .name{position:absolute;width:1px;height:1px;clip-path:inset(50%)}}
+.legend{font-size:15px;line-height:1.35;font-weight:600;margin-top:12px}
+
 /* Numbers that roll into place. */
 .reels{display:inline-flex}.reels>span{display:block;height:1em;line-height:1em;margin:-.11em 0}
 .reel{overflow:clip;padding:0 .06em;margin:-.11em -.06em!important;mask-image:linear-gradient(#0000 2%,#000 14%,#000 86%,#0000 98%)}.reel>span{display:block;transform:translateY(calc(var(--n)*-1em));transition:transform 1s var(--out) calc(var(--i)*70ms)}.reel i{display:block;height:1em;font-style:normal}
@@ -82,7 +85,7 @@ nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-w
 .spot .aim::after{content:"";position:absolute;inset:-75% -125%}.aim:hover svg{animation-play-state:paused;scale:1.06}.aim.got{color:#fff}.aim.got svg{animation:got .5s var(--out)}
 @keyframes aim{to{transform:scale(1.07)}}@keyframes got{from{transform:scale(1.35)}}
 .cam{position:relative;width:100%;margin:0 10px;aspect-ratio:1.02;border-radius:24px;overflow:hidden;background:var(--deep)}.cam .aim{inset:28% 16%}.camera{width:100%;height:100%;object-fit:cover}
-.hint{min-height:44px;display:grid;place-items:center;padding-bottom:18px;margin-top:0}
+.hint{min-height:52px;display:grid;place-items:center;padding-bottom:20px;margin-top:0}.hint{gap:8px}.hint .btn{min-width:240px}
 
 /* Things that slide between two places. */
 .seg::before{content:"";position:absolute;inset:4px 50% 4px 4px;border-radius:22px;background:#fff;animation:seg .38s var(--out)}
@@ -93,11 +96,15 @@ nav button{position:relative}.mark{position:absolute;top:12px;height:44px;border
 #panel{animation:rise .5s var(--out)}@keyframes rise{from{transform:translateY(28px)}}
 #stage>:not(.land,.pw),#panel>*,#act>*{animation:in .4s var(--out) backwards}@keyframes in{from{opacity:0;transform:translateY(10px)}}
 #panel>:nth-child(2){animation-delay:.05s}#panel>:nth-child(3){animation-delay:.1s}#panel>:nth-child(n+4){animation-delay:.15s}
-.reply section{animation:in .35s var(--out)}.reply:not(:empty)+section{margin-top:30px}.reply section+section{margin-top:30px}
+.reply section{animation:in .35s var(--out)}#panel>.reply,#panel>.reply+section{margin-top:30px}#panel>.reply:first-child,#panel>.reply.none:first-child+section{margin-top:0}.reply.none{position:absolute}.reply section+section{margin-top:30px}
 @keyframes bar{from{width:0}}
 .btn,.sm,.chip,.round,.x{transition:background .15s,scale .15s}:is(.btn,.sm,.chip,.round,.x):active{scale:.97}.btn:disabled,.upload[aria-disabled=true]{opacity:.6;cursor:default}
 
 /* Rows, forms and notes. */
+.list.kg::before{content:"kg CO2e";display:block;text-align:right;font-size:14px;font-weight:700;color:var(--soft)}.list.kg:has(.x)::before{padding-right:46px}.list.kg:has(.more)::before{padding-right:30px}
+.what{position:relative;font-weight:800;text-decoration:underline dotted 2px;text-underline-offset:4px;pointer-events:auto}.what::after{content:"";position:absolute;inset:-22px -8px -4px}
+.count{display:inline-block;min-width:22px;height:22px;line-height:22px;margin-left:6px;padding:0 6px;border-radius:11px;background:var(--deep);color:#fff;font-style:normal;font-size:13px;font-weight:800;text-align:center;letter-spacing:0}
+.switch small{display:block;font-size:14px;font-weight:500;color:var(--soft)}.find .x{margin-right:-14px}.sumline h2+b{font-size:20px}
 strong.food::first-letter,.food::first-letter,h1::first-letter{text-transform:uppercase}
 .row{text-align:left;transition:background .15s,box-shadow .15s}.row .g>span:not(.th,.badge,.dot),.row.says>span{flex:1;min-width:0}.row.says{padding:10px 0}
 .bare .tag{display:none}.big.low{padding-bottom:28px}.para{margin-top:8px}.dim.after,#panel section>p.dim+.link{margin-top:10px}#panel .list+.btns{margin-top:8px}
@@ -115,12 +122,13 @@ strong.food::first-letter,.food::first-letter,h1::first-letter{text-transform:up
 .chain .unseen{padding:0;background:none}.holding+.holding{margin-top:18px}.holding p{margin-top:8px}.notes{display:flex;gap:6px}.tagline{display:inline-block;background:var(--sun);color:var(--ink);border-radius:12px;padding:2px 9px;font-size:13px;font-weight:700}
 section>a.link{padding:11px 0}.dim a.link{display:inline;padding:0}
 @media (min-width:960px){
+ .legend{max-width:300px;pointer-events:none}nav .count{background:#fff;color:var(--ink)}nav [aria-current] .count{background:var(--deep);color:#fff}
  #stage>.pw{position:relative}#app:is([data-r=item],[data-r=farm],[data-r=basket]) .num~.pw{z-index:0}
  /* a short heading leaves its corner free too */
  #app:is([data-r=compare],[data-r=about]) .big{max-width:7em}
  .mark{top:14px;background:#fff;scale:none;z-index:0}nav button,.brand{z-index:1}
  .cam{width:min(100cqw,calc(100cqh*1.3));margin:0;aspect-ratio:1.3}.cam .aim{inset:24% 26%}
- #panel,#act>*{animation:none}
+ #panel,#act>*{animation:none}.hint{padding-bottom:0}
 }
 @media (min-width:960px) and (max-width:1239px){#app:is([data-r=owners],[data-r=compare]) .big{font-size:36px}#app:is([data-r=owners],[data-r=compare]) #stage>.pw{position:absolute;inset:56px 8px 14px 34%;z-index:0}.seg{width:220px}#app[data-r=owners] #stage>.pw{left:42%}}
 @media (min-width:1240px){#app:is([data-r=owners],[data-r=compare],[data-r=about]) #stage>.pw{position:absolute;inset:40px 32px 20px 24%;z-index:0}}

@@ -19,7 +19,7 @@ const CROPS: Record<string, { name: string; says: string }[]> = {
 };
 export const splitOf = (food: Food) => CROPS[food.id] ?? null;
 
-export function Farm({ store, back, id }: { store: Store; back: Nav['back']; id: string | null }) {
+export function Farm({ store, go, back, id }: { store: Store; go: Nav['go']; back: Nav['back']; id: string | null }) {
   const food = FOOD_BY_ID.get(id ?? '');
   const crops = food && splitOf(food);
   if (!food || !crops) {
@@ -37,14 +37,14 @@ export function Farm({ store, back, id }: { store: Store; back: Nav['back']; id:
     <>
       <section id="stage">
         <TopBar title={`${capital(item?.name ?? food.name)}’s farm`} onBack={back} />
-        <BigNumber kg={kg} driving={false} />
+        <BigNumber kg={kg} driving={false} onExplain={() => go('about')} />
         <Scene id={food.id} spec={{ kind: 'farm', food, parts }} label="Each crop as its own field, sized by its emissions" />
       </section>
       <section id="panel" aria-label="Details">
         <section>
           <h2>Three crops, one jar</h2>
           <p className="dim">Each field is sized by its emissions.</p>
-          <div className="list">
+          <div className="list kg">
             {parts.map((p, i) => (
               <div className="row says" key={p.key}><span><strong>{p.key}</strong><small>{crops[i]!.says}</small></span><b>{formatKg(p.kg)}</b></div>
             ))}

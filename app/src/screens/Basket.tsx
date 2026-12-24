@@ -22,7 +22,7 @@ function PastShops({ store }: { store: Store }) {
   return (
     <section>
       <h2>Past shops</h2>
-      <div className="list">
+      <div className="list kg">
         {[...shops].reverse().map((shop, i) => (
           <FoodRow key={i} title={day(shop.date)} detail={plural(shop.items.length, 'food')} value={formatKg(shop.total)} />
         ))}
@@ -44,8 +44,9 @@ export function Basket({ store, go }: { store: Store; go: Nav['go'] }) {
     return food && kg.has(i.key) ? [{ key: i.key, food, kg: kg.get(i.key)! }] : [];
   });
   const scene = (
-    <Scene id={plots.map((p) => `${p.key}:${p.kg}`).join()} spec={{ kind: 'basket', items: plots }} onPick={(key) => go('item', key)} className="nt"
-      lift={row ?? plot} onHover={setPlot}
+    <Scene id={plots.map((p) => `${p.key}:${p.kg}`).join()} spec={{ kind: 'basket', items: plots }} onPick={(key) => go('item', key)} className={plots.length > 4 ? 'nt some' : 'nt'}
+      lift={row ?? plot} onHover={setPlot} foods={Object.fromEntries(plots.map((p) => [p.key, p.food]))}
+      names={Object.fromEntries(basket.map((i) => [i.key, capital(i.name)]))}
       label={plots.length ? 'Each food as a piece of land, sized by its emissions' : 'An empty tray'} />
   );
 
@@ -54,16 +55,17 @@ export function Basket({ store, go }: { store: Store; go: Nav['go'] }) {
       <>
         <section id="stage">
           <TopBar title="Basket" />
-          <h2 className="big">Nothing in here yet</h2>
+          <h2 className="big">{store.state.shops.length ? 'Ready for your next shop' : 'Nothing in here yet'}</h2>
           {scene}
         </section>
         <section id="panel" aria-label="Details">
           <section>
-            <h2>Start with one food</h2>
-            <p className="dim">Each food you add becomes a piece of land.</p>
+            <h2>{store.state.shops.length ? 'Your last shop is in the fridge' : 'Add your first food'}</h2>
+            <p className="dim">Each food becomes a piece of land. The bigger the land, the more emissions it took to make.</p>
             <div className="btns">
-              <button className="btn go" onClick={() => go('add')}>Scan a food</button>
-              <button className="btn" onClick={() => store.set(loadSample)}>Try a sample basket</button>
+              {store.state.shops.length ? <button className="btn" onClick={() => go('fridge')}>See your fridge</button>
+                : <button className="btn" onClick={() => store.set(loadSample)}>Try a sample</button>}
+              <button className="btn go" onClick={() => go('add')}>Add a food</button>
             </div>
           </section>
           <PastShops store={store} />
@@ -89,19 +91,32 @@ export function Basket({ store, go }: { store: Store; go: Nav['go'] }) {
     toast(`${capital(name)} removed`, () => store.set((s) => ({ ...s, basket: before })));
   };
 
+  const empty = () => {
+    const before = store.state.basket;
+    store.set((s) => ({ ...s, basket: [] }));
+    toast('Basket emptied', () => store.set((s) => ({ ...s, basket: before })));
+  };
+  const finish = () => {
+    const before = store.state;
+    store.set((s) => doneShopping(s, localDate()));
+    toast(`${plural(basket.length, 'food')} moved to your fridge`, () => { store.set(() => before); go('basket'); });
+    go('fridge');
+  };
+
   return (
     <>
       <section id="stage">
         <TopBar title="Basket" right={<button className="chip" onClick={() => go('add')}>Add food</button>} />
-        <BigNumber kg={total.total} notIncluded={total.notIncluded} />
+        <BigNumber kg={total.total} notIncluded={total.notIncluded} onExplain={() => go('about')} />
         <ViewSwitch current="basket" go={go} />
+        <p className="legend">Each patch is one food. A bigger patch means more emissions.</p>
         {scene}
       </section>
       <section id="panel" aria-label="Details">
         <section>
           <h2>{plural(basket.length, 'food')}, biggest first</h2>
-          <p className="dim">More land means more emissions. Tap a food to see its trail.</p>
-          <div className="list">
+          <p className="dim">Tap a food to see where its emissions come from.</p>
+          <div className="list kg">
             {sorted.map((i) => {
               const food = i.foodId ? FOOD_BY_ID.get(i.foodId) : undefined;
               return (
@@ -113,16 +128,17 @@ export function Basket({ store, go }: { store: Store; go: Nav['go'] }) {
               );
             })}
           </div>
+          <button className="link" onClick={empty}>Empty the basket</button>
+        </section>
+        <section>
+          <h2>Finished shopping?</h2>
+          <p className="dim">Move these to your fridge. It shows what to eat first, and the basket is cleared for next time.</p>
+          <div className="btns"><button className="btn go full" onClick={finish}>Move to fridge</button></div>
         </section>
         <section>
           <h2>Where it adds up</h2>
           <p>{formatKg(total.stages.farm)} of the {formatKg(total.total)} kg happened on farms. Moving everything around was {formatKg(total.stages.transport)} kg.</p>
           <StageList stages={total.stages} drivers={drivers} />
-        </section>
-        <section>
-          <button className="btn go full" onClick={() => { store.set((s) => doneShopping(s, localDate())); go('fridge'); }}>
-            Done, put it in the fridge
-          </button>
         </section>
         <PastShops store={store} />
         <section>

@@ -9,7 +9,7 @@ export function StageList({ stages, says, hot, drivers }: {
 }) {
   const [open, setOpen] = useState<Stage | null>(null);
   return (
-    <div className="list">
+    <div className="list kg">
       {STAGES.filter((s) => stages[s] > 0).map((s) => {
         const inside = (
           <>

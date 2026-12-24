@@ -110,7 +110,7 @@ export function Item({ store, go, back, id }: { store: Store; go: Nav['go']; bac
       <section id="stage">
         <TopBar title={`${capital(name)}, ${item?.gramsFrom === 'typical' ? '~' : ''}${sizeText(grams, food)}`} onBack={back}
           right={<button className="round" aria-label="How the numbers work" onClick={() => go('about')}><Icon name="info" /></button>} />
-        <BigNumber kg={own.total} />
+        <BigNumber kg={own.total} onExplain={() => go('about')} />
         <Scene id={`${food.id}:${item?.local ?? false}`} spec={{ kind: 'trail', key: item?.key ?? food.id, food, stages: own.stages }} onPick={pick}
           label={`The path of ${food.name} from farm to fridge, each stage sized by its emissions`} />
       </section>
@@ -119,7 +119,7 @@ export function Item({ store, go, back, id }: { store: Store; go: Nav['go']; bac
           <h2>From farm to fridge</h2>
           <p className="dim">Bigger land means more emissions.</p>
           <StageList stages={own.stages} says={says} hot={hot} />
-          {splitOf(food) && <div className="btns"><button className="btn full" onClick={() => go('farm', food.id)}>Look inside the farm</button></div>}
+          {splitOf(food) && <div className="btns"><button className="btn full" onClick={() => go('farm', food.id)}>See what’s grown there</button></div>}
         </section>
         {item && (
           <section>
@@ -131,8 +131,12 @@ export function Item({ store, go, back, id }: { store: Store; go: Nav['go']; bac
                   if (value >= 1 && value <= 50_000) store.set((s) => updateItem(s, item.key, { grams: value, gramsFrom: 'user' }));
                 }} />
             </label>
-            {(item.local || name.toLowerCase() !== food.name.toLowerCase()) && (
-              <p className="dim">Matched to {food.name}.{item.local && ' Local farm: only transport changes, and it’s an estimate.'}</p>
+            {name.toLowerCase() !== food.name.toLowerCase() && <p className="dim">These are the numbers for {food.name}, the closest food we have.</p>}
+            {!item.brand && (
+              <label className="switch">
+                <span>From a local farm<small>Only changes transport, and it’s an estimate</small></span>
+                <input type="checkbox" role="switch" checked={item.local} onChange={(e) => store.set((s) => updateItem(s, item.key, { local: e.target.checked }))} />
+              </label>
             )}
           </section>
         )}
@@ -145,7 +149,7 @@ export function Item({ store, go, back, id }: { store: Store; go: Nav['go']; bac
         {swaps.length > 0 && (
           <section>
             <h2>Lower CO2e options</h2>
-            <div className="list">
+            <div className="list kg">
               {swaps.map((s) => {
                 const other = FOOD_BY_ID.get(s.foodId)!;
                 return (

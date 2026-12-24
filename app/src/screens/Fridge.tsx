@@ -73,6 +73,7 @@ export function Fridge({ store, go }: { store: Store; go: Nav['go'] }) {
     const url = ruleFor(item.foodId)?.sourceUrl;
     return url ? [[SOURCES[new URL(url).hostname] ?? new URL(url).hostname, url] as const] : [];
   }))];
+  const waiting = store.state.basket.length > 0;
   const tossed = fridge.filter((i) => i.state === 'tossed');
   const kg = wastedKg(fridge, FOOD_BY_ID);
   const dollars = wastedDollars(fridge);
@@ -88,14 +89,15 @@ export function Fridge({ store, go }: { store: Store; go: Nav['go'] }) {
     <>
       <section id="stage">
         <TopBar title="Fridge" right={<button className="chip" onClick={() => go('basket')}>See basket</button>} />
-        <h2 className="big">{!here.length ? 'All clear' : urgent ? `Eat the ${next} first` : `Next up: ${next}`}</h2>
+        <h2 className="big">{!fridge.length ? 'Nothing in here yet' : !here.length ? 'All eaten up' : urgent ? `Eat the ${next} first` : `Next up: ${next}`}</h2>
         <Scene id={cold.map((c) => c.key).join() || 'empty'} spec={{ kind: 'fridge', items: cold }} className="nt" label="An open fridge with your chilled foods on its shelves" />
       </section>
       <section id="panel" aria-label="Details">
         {foods.length > 0 && <MealIdea foodIds={[...new Set(foods.map((f) => f.id))].slice(0, 30)} />}
-        {groups.map((name) => (
+        {groups.map((name, i) => (
           <section key={name}>
             <h2>{name}</h2>
+            {i === 0 && <p className="dim">When one is gone, tell us if you ate it or tossed it.</p>}
             <div className="list">
               {here.filter((h) => group(h) === name).map(({ item, daysLeft }) => {
                 const rule = ruleFor(item.foodId);
@@ -118,20 +120,20 @@ export function Fridge({ store, go }: { store: Store; go: Nav['go'] }) {
         ))}
         {!here.length && (
           <section>
-            <h2>Nothing left to eat</h2>
-            <p className="dim">Your next shop will show up here.</p>
-            <div className="btns"><button className="btn go full" onClick={() => go('add')}>Start a new shop</button></div>
+            <h2>{fridge.length ? 'Nothing left to eat' : 'Know what to eat first'}</h2>
+            <p className="dim">{waiting ? 'When you finish shopping, move your basket here. We’ll sort it by what goes off first.' : 'Add food to your basket, then move it here when you finish shopping. We’ll sort it by what goes off first.'}</p>
+            <div className="btns"><button className="btn go full" onClick={() => go(waiting ? 'basket' : 'add')}>{waiting ? 'Go to your basket' : 'Add a food'}</button></div>
           </section>
         )}
-        <section>
+        {fridge.length > 0 && <section>
           <div className="sumline">
             <h2>Tossed so far</h2>
-            <b>{tossed.length ? `${formatKg(kg)} kg${dollars ? `, $${dollars.toFixed(2)}` : ''}` : 'Nothing'}</b>
+            <b>{tossed.length ? `${formatKg(kg)} kg CO2e${dollars ? `, $${dollars.toFixed(2)}` : ''}` : '0 kg'}</b>
           </div>
           <p className="dim">
             {tossed.length ? `${capital(tossed.map((i) => i.name).join(', '))}. These emissions happened, but nobody ate the food.` : 'When food gets thrown out, so does everything it took to get it here.'}
           </p>
-        </section>
+        </section>}
         {here.length > 0 && (
           <section>
             <p className="dim">

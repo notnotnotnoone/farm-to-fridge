@@ -14,7 +14,7 @@ export function ViewSwitch({ current, go }: { current: 'basket' | 'owners'; go: 
   return (
     <div className="seg" role="group" aria-label="View" data-on={current}>
       <button aria-pressed={current === 'basket'} onClick={() => go('basket')}>Foods</button>
-      <button aria-pressed={current === 'owners'} onClick={() => go('owners')}>Owners</button>
+      <button aria-pressed={current === 'owners'} onClick={() => go('owners')}>Brand owners</button>
     </div>
   );
 }
@@ -61,8 +61,8 @@ export function Owners({ store, go }: { store: Store; go: Nav['go'] }) {
         {groups.length > 0 && (
           <section>
             <h2>Who’s behind each brand</h2>
-            <p className="dim">A taller tower means more CO2e in your basket.</p>
-            <div className="list">
+            <p className="dim">A taller tower means more CO2e in your basket. Tap an owner to see more.</p>
+            <div className="list kg">
               {groups.map((g) => {
                 const guess = g.owner !== 'Unknown' && g.brands.some((b) => !b.verified);
                 const through = g.brands.map((b) => [b.brand, ...b.chain.slice(0, -1)].join(', owned by ')).join('; ');

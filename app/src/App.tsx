@@ -35,12 +35,12 @@ export default function App() {
   return (
     <ToastProvider>
       <div id="app" className={HAS_TABS.includes(route.screen) ? 'tabs' : ''} data-r={route.screen}>
-        <Tabs current={route.screen} go={go} />
+        <Tabs current={route.screen} go={go} inBasket={store.state.basket.length} />
         <main key={`${route.screen}/${route.id}`}>
           {route.screen === 'basket' ? <Basket store={store} go={go} />
             : route.screen === 'item' ? <Item store={store} go={go} back={back} id={route.id} />
             : route.screen === 'compare' ? <Compare go={go} back={back} id={route.id} />
-            : route.screen === 'farm' ? <Farm store={store} back={back} id={route.id} />
+            : route.screen === 'farm' ? <Farm store={store} go={go} back={back} id={route.id} />
             : route.screen === 'about' ? <About back={back} />
             : route.screen === 'receipt' ? <Receipt store={store} go={go} back={back} />
             : route.screen === 'company' ? <Company store={store} go={go} back={back} id={route.id} />

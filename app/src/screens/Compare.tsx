@@ -52,7 +52,7 @@ export function Compare({ go, back, id }: { go: Nav['go']; back: Nav['back']; id
         {all.length > spread.length && (
           <section>
             <h2>All {all.length}</h2>
-            <div className="list">
+            <div className="list kg">
               {all.map((a) => <FoodRow key={a.food.id} title={a.food.name} picture={<Thumb food={a.food} />} value={a.kg.toFixed(1)} onOpen={() => go('item', a.food.id)} />)}
             </div>
           </section>

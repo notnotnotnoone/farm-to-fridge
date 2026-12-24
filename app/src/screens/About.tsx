@@ -20,7 +20,11 @@ export function About({ back }: { back: Nav['back'] }) {
       </section>
       <section id="panel" aria-label="Details">
         <section>
-          <h2>Where they come from</h2>
+          <h2>What CO2e means</h2>
+          <p>Growing, making and moving food releases carbon dioxide (CO2) and other greenhouse gases, like methane from cows. CO2e turns them all into one number, so foods can be compared.</p>
+        </section>
+        <section>
+          <h2>Where the numbers come from</h2>
           <p>Agribalyse, a public database from the French environment agency. Each food is split into six stages, from the farm to your kitchen.</p>
           <Link href="https://agribalyse.ademe.fr/">Agribalyse, ADEME, Licence Ouverte</Link>
         </section>
@@ -31,10 +35,6 @@ export function About({ back }: { back: Nav['back'] }) {
         <section>
           <h2>What they can't tell you</h2>
           <p>They're averages for a kind of food, not measurements of one exact product or brand. They're also French, so Canadian farms, power and distances will differ.</p>
-        </section>
-        <section>
-          <h2>What CO2e means</h2>
-          <p>Farms release other greenhouse gases too, like methane. CO2e turns them all into one number.</p>
         </section>
         <section>
           <h2>Brands</h2>

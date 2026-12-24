@@ -86,7 +86,7 @@ export function Company({ store, go, back, id }: { store: Store; go: Nav['go']; 
         {mine.length > 0 && (
           <section>
             <h2>In your basket</h2>
-            <div className="list">
+            <div className="list kg">
               {mine.map((item) => {
                 const food = FOOD_BY_ID.get(item.foodId ?? '');
                 return (

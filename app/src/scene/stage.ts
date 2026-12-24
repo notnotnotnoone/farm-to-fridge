@@ -289,7 +289,7 @@ class LiveStage {
     const rects = tags.map((t, i): Rect => {
       const p = this.toFrame(...(this.look(...t.point).toArray().slice(0, 2) as [number, number]));
       const [w, h] = [labels[i]?.offsetWidth ?? 80, labels[i]?.offsetHeight ?? 28];
-      return { x: Math.min(frame.w - w - 4, Math.max(4, p.x - w / 2)), y: p.y + 2, w, h };
+      return { x: Math.min(frame.w - w - 4, Math.max(4, p.x - w / 2)), y: p.y + (t.over ? -h / 2 : 2), w, h };
     });
     const solid = [...this.boxes].filter(([p]) => p.key.startsWith('stage:') || p.key.startsWith('own:')).map(([, b]): Rect => {
       const a = this.toFrame(b.l, b.t);
@@ -300,7 +300,7 @@ class LiveStage {
     const moved = settleTags(rects, solid, frame);
     this.nudges = rects.map((r, i) => {
       const p = this.toFrame(...(this.look(...tags[i]!.point).toArray().slice(0, 2) as [number, number]));
-      return { dx: r.x + r.w / 2 - p.x + moved[i]!.dx, dy: 2 + moved[i]!.dy };
+      return { dx: r.x + r.w / 2 - p.x + moved[i]!.dx, dy: r.y - p.y + moved[i]!.dy };
     });
     labels.forEach((el, i) => el.style.setProperty('--at', `${still.matches ? 0 : (tags[i]?.delay ?? 0)}s`));
   }
@@ -310,7 +310,9 @@ class LiveStage {
     this.labels.forEach((el, i) => {
       const tag = this.built!.tags[i];
       if (!tag) return;
-      this.world.localToWorld(v.set(...tag.point)).applyMatrix4(this.camera.matrixWorldInverse);
+      // A label rides up with the patch it names.
+      const raised = tag.over ? (this.built!.pieces.find((p) => p.key === `land:${tag.key}`)?.raised ?? 0) : 0;
+      this.world.localToWorld(v.set(tag.point[0], tag.point[1] + raised * 0.6, tag.point[2])).applyMatrix4(this.camera.matrixWorldInverse);
       const p = this.toFrame(v.x, v.y);
       const n = this.nudges[i] ?? { dx: 0, dy: 0 };
       el.style.left = `${p.x + (el.dataset.tag === 'aim' ? 0 : n.dx)}px`;

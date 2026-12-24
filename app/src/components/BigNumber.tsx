@@ -29,13 +29,13 @@ function Reels({ text }: { text: string }) {
   );
 }
 
-export function BigNumber({ kg, notIncluded = 0, driving = true }: { kg: number; notIncluded?: number; driving?: boolean }) {
+export function BigNumber({ kg, notIncluded = 0, driving = true, onExplain }: { kg: number; notIncluded?: number; driving?: boolean; onExplain?: () => void }) {
   const text = formatKg(kg);
   return (
     <>
       <div className="num">
         <b><span className="unseen">{text}</span><Reels text={text} /></b>
-        <span>about<br />kg CO2e</span>
+        <span>about<br />{onExplain ? <button className="what" aria-label="What does kg CO2e mean?" onClick={onExplain}>kg CO2e</button> : 'kg CO2e'}</span>
       </div>
       {driving && (
         <p className="sub">

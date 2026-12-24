@@ -16,7 +16,8 @@ export type Spec =
   | { kind: 'farm'; food: Food; parts: { key: string; model: string; kg: number }[] }
   | { kind: 'company'; colour: string; brands: { key: string; shape: string | null; food: Food | null }[] };
 
-export type Tag = { key: string; point: V3; stage?: Stage; kg?: number; delay: number };
+// `over` centres a label on its point. Others hang below it.
+export type Tag = { key: string; point: V3; stage?: Stage; kg?: number; delay: number; over?: boolean };
 export type Built = {
   pieces: Piece[];
   loose: T.Object3D[];
@@ -194,6 +195,8 @@ function basket(spec: Extract<Spec, { kind: 'basket' }>, b: Built) {
   b.pieces.push(tray);
   const food = new Map(spec.items.map((i) => [i.key, i.food]));
   const plots = basketLayout(spec.items);
+  const labelled = plots.length > 10 ? 6 : plots.length; // In a big basket, more labels would hide the land.
+  const kg = new Map(spec.items.map((i) => [i.key, i.kg]));
   const gapTime = Math.min(0.1, 0.8 / Math.max(1, plots.length));
   plots.forEach((plot, i) => {
     const gap = Math.min(0.14, plot.w / 4, plot.d / 4);
@@ -205,6 +208,7 @@ function basket(spec: Extract<Spec, { kind: 'basket' }>, b: Built) {
     piece.shape.box(w, h - 0.02, d, 0.12, shade(edgeFor(mine), 0.78), { p: [x, -0.06 + h / 2, z] }).box(w, 0.2, d, 0.08, edgeFor(mine), { p: [x, h - 0.1, z] });
     farm(piece, mine, x - w / 2 + 0.05, z - d / 2 + 0.05, w - 0.1, d - 0.1, h);
     b.pieces.push(piece);
+    if (i < labelled) b.tags.push({ key: plot.key, kg: kg.get(plot.key), point: [x, h + 0.5, z], delay: 0.6 + i * gapTime, over: true });
     const at = (dx: number, dz: number, y: number): V3 => [x + (dx * w) / 2, y, z + (dz * d) / 2];
     b.hits.push({ key: plot.key, points: [at(-1, -1, h), at(1, -1, h), at(1, 1, h), at(1, 1, 0), at(-1, 1, 0), at(-1, 1, h)] });
   });

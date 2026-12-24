@@ -107,14 +107,14 @@ export function Receipt({ store, go, back }: { store: Store; go: Nav['go']; back
               <section>
                 <h2>New from this receipt</h2>
                 <p className="dim">The small text is what the receipt says. Tap a line to fix it.</p>
-                <div className="list">{fresh.map(line)}</div>
+                <div className="list kg">{fresh.map(line)}</div>
               </section>
             )}
             {already.length > 0 && (
               <section>
                 <h2>Already in your basket</h2>
                 <p className="dim">These won't be counted twice.</p>
-                <div className="list muted">{already.map(line)}</div>
+                <div className="list kg muted">{already.map(line)}</div>
               </section>
             )}
             <section><button className="link" onClick={() => setRows(null)}>Try another photo</button></section>
@@ -130,7 +130,7 @@ export function Receipt({ store, go, back }: { store: Store; go: Nav['go']; back
           }}>{fresh.length ? `Add ${plural(fresh.length, 'food')}` : 'Back to basket'}</button>
         ) : (
           <label className="btn go full upload" aria-disabled={reading}>
-            {reading ? 'Reading…' : 'Choose a photo'}
+            {reading ? 'Reading…' : 'Take or choose a photo'}
             <input type="file" accept="image/*" disabled={reading} onChange={(e) => { const file = e.target.files?.[0]; if (file) void read(file); e.target.value = ''; }} />
           </label>
         )}

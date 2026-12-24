@@ -14,12 +14,14 @@ const RATIO: Record<Spec['kind'], number> = {
 };
 
 // `id` changes when the picture should be built again.
-export function Scene({ spec, id, label, onPick, lift = null, onHover, names, tag, instead = null, className = '' }: {
+export function Scene({ spec, id, label, onPick, lift = null, onHover, names, foods, tag, instead = null, className = '' }: {
   spec: Spec; id: string; label: string; className?: string;
   onPick?: (key: string) => void;
   lift?: string | null;
   onHover?: (key: string | null) => void;
   names?: Record<string, string>;
+  // A small picture on each label.
+  foods?: Record<string, Food>;
   tag?: (key: string) => ReactNode;
   // Shown when the device can't draw the picture, if something in it was needed.
   instead?: ReactNode;
@@ -61,9 +63,11 @@ export function Scene({ spec, id, label, onPick, lift = null, onHover, names, ta
         )}
         {picture?.tags.map((t) => {
           if (tag) return <div key={t.key} data-tag={t.key} className="spot">{tag(t.key)}</div>;
-          const inside = <>{t.stage ? STAGE_INFO[t.stage].label : (names?.[t.key] ?? t.key)}{t.kg !== undefined && <> <b>{formatKg(t.kg)}</b></>}</>;
+          const food = foods?.[t.key];
+          const inside = <>{food && <Thumb food={food} />}<span className="name">{t.stage ? STAGE_INFO[t.stage].label : (names?.[t.key] ?? t.key)}</span>{t.kg !== undefined && <> <b>{formatKg(t.kg)}</b></>}</>;
           return onPick
-            ? <button key={t.key} data-tag={t.key} className="tag" onClick={() => onPick(t.key)}>{inside}</button>
+            ? <button key={t.key} data-tag={t.key} className={`tag${food ? ' pin' : ''}${lift === t.key ? ' hot' : ''}`} onClick={() => onPick(t.key)}
+                onPointerEnter={(e) => e.pointerType === 'mouse' && onHover?.(t.key)} onPointerLeave={() => onHover?.(null)}>{inside}</button>
             : <span key={t.key} data-tag={t.key} className="tag">{inside}</span>;
         })}
       </div>
