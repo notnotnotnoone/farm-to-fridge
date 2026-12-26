@@ -1,99 +1,137 @@
 # Farm to Fridge
 
-Farm to Fridge shows the greenhouse gas emissions of a grocery basket, from the farm to your fridge. It is a phone web app with a small API, hosted on Vercel.
+**A receipt tells you what your groceries cost in dollars. Farm to Fridge shows what they cost in greenhouse gas.**
 
-The emissions are averages for a kind of food in France. They are not the footprint of one exact brand or product.
+Scan a barcode, search for a food or photograph a receipt. You get one total for the basket, split into the stages food goes through: farm, factory, packaging, transport, store and home. It is a phone web app for students and young adults in Canada who buy their own groceries.
 
-## What works
+### [Try the live demo](https://farm-to-fridge.vercel.app/#demo)
 
-- Add food by barcode (camera or typed), by search, or from a receipt photo.
-- A demo for people with no groceries nearby: "Try the demo" on the first screen, or the link `/#demo`. It opens with a basket, two past shops, a full fridge, a made-up receipt and real products to scan. It is saved apart from your own food. It uses the live AI, and shows an example labelled as saved if the AI doesn't answer.
-- One total for the basket, split into six stages, with a 3D view where the device has WebGL.
-- A fridge: what to eat first, meal ideas, and the emissions of food you toss. Past shops are kept.
-- Who owns each brand: a few checked brands, then AI guesses that are labelled as such.
-- Lower-emission options, Nutri-Score where the product has one, and company ratings for checked brands.
-- Your basket and fridge are saved on your device. Barcodes, brand names, receipt photos and fridge food names are sent to the server to be looked up or read.
-- Barcode lookup from 117,248 products sold in Canada (Open Food Facts). Store-printed codes are not looked up.
+No groceries or account needed. The demo opens with a full basket, a stocked fridge, a made-up receipt and real barcodes to scan, saved apart from your own food.
 
-## What doesn't work yet
+<p align="center">
+  <img src="docs/images/walkthrough.gif" width="320" alt="Walkthrough: the basket, one food's path from farm to fridge, brand owners and the fridge">
+</p>
 
-- AI needs an OpenRouter key: matching unfamiliar products, reading receipts and meal ideas are off without one. On December 23, 2026 the deployed site read the demo's clean, made-up receipt twice and got all 19 foods right both times. On earlier versions of it, it missed one printed size (2 L of milk) twice and took coffee beans for ground coffee once. A reading took 7 to 15 seconds. It also matched three products and suggested a meal. Accuracy on real receipts and products is not measured.
-- A firm spending cap. Without the Upstash Redis add-on each server instance counts its own, so set a credit limit on the OpenRouter key.
-- Testing on a real phone and with real receipts.
-- The full brand table. 11 brands are checked against sources.
+| Your basket | One food's path | Your fridge |
+| :---: | :---: | :---: |
+| <img src="docs/images/basket.jpg" width="260" alt="Basket total of about 22.5 kg CO2e, with a patch of land for each food"> | <img src="docs/images/item.jpg" width="260" alt="Peanut butter, 4.1 kg CO2e, split across six stages"> | <img src="docs/images/fridge.jpg" width="260" alt="Fridge saying to eat the chicken breast first"> |
 
-## Setup
+Add food by barcode (117,248 products sold in Canada), by searching 443 foods, or from a receipt photo. The app also shows who owns each brand and lists lower-emission foods of the same kind.
+
+## Where the numbers come from
+
+Each figure is a weight multiplied by an emissions factor from [Agribalyse 3.1](https://agribalyse.ademe.fr/), a public French database. **AI never supplies an emissions number.** It matches products to foods, reads receipts, suggests meals and guesses brand owners.
+
+```mermaid
+flowchart LR
+    in["Barcode, search or receipt"] --> food["One of 443 foods"]
+    food --> calc["weight × stage factors"]
+    calc --> total["Basket total, six stages"]
+    off[("Open Food Facts<br/>Canadian products")] -.-> food
+    ai["AI matching and reading"] -.-> food
+    agri[("Agribalyse 3.1")] -.-> calc
+```
+
+Read the totals with these limits in mind:
+
+- The factors are **averages for a kind of food in France**, not the footprint of one brand or product. Our milk, cheese and butter figures sit close to Canadian studies, and chicken does not ([comparison](docs/experiments.md)).
+- Only 11 brands are checked against sources. The other owners are AI guesses, and the app labels them.
+- AI accuracy on real receipts and products is not measured in this app. The model was picked from a [nine-model receipt benchmark](docs/experiments.md).
+- It has not been tested on a real phone or with real shoppers yet ([test plan](docs/testing.md)).
+
+## Privacy
+
+There are no accounts. Your basket and fridge stay on your device. Barcodes, brand names, receipt photos and fridge food names are sent to the server to be looked up or read, and receipt photos go on to the AI provider. Store-printed barcodes are not looked up.
+
+## Run it yourself
 
 You need Node 22.18 or newer (tested on 22.19.0).
 
-1. Install the packages:
+```sh
+npm ci
+npm run build
+npm run dev:api    # app and API on http://127.0.0.1:8787
+```
 
-   ```
-   npm ci
-   ```
+The barcode list is not in git. Without `npm run data:products`, barcode lookups can't use it (see [Data](#data)).
 
-2. Start the API. It listens on http://127.0.0.1:8787. Without Redis variables it keeps the cache and counters in memory.
+While working on the app, keep `npm run dev:api` running and start `npm run dev` in a second terminal for the Vite dev server.
 
-   ```
-   npm run dev:api
-   ```
+### Settings
 
-3. In a second terminal, check the running server:
+All are optional environment variables.
 
-   ```
-   node scripts/smoke.ts
-   ```
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `OPENROUTER_API_KEY` | none | Turns AI on. Without it nothing is spent. |
+| `DAILY_CAP_USD` | `2` | AI spending limit per UTC day. |
+| `MATCH_MODEL`, `RECEIPT_MODEL`, `MEAL_MODEL` | `openai/gpt-6-luna` | Model for each AI job. |
+| `REASONING_EFFORT` | `medium` | Reasoning effort sent with each AI call. |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | none | Upstash Redis for the cache and counters. The `UPSTASH_REDIS_REST_*` names work too. |
 
-   It prints one line per check and exits with code 1 if any check fails. Pass a different address as the first argument to check another server.
+Each visitor may make 15 paid requests a minute, which also covers live Open Food Facts lookups. Without Redis, each server instance counts its own spending, so set a credit limit on the OpenRouter key as the firm cap.
 
-## Commands
+### Commands
 
 | Command | What it does |
 | --- | --- |
-| `npm run build` then `npm run dev:api` | Serve the app and API on port 8787 |
-| `npm run dev` | Vite dev server for the app (needs the API running) |
-| `node scripts/smoke-ui.ts` | Drive the built app in Chrome |
-| `node scripts/smoke.ts` | Check a running server |
-| `node scripts/build-receipt.ts` | Redraw the demo's receipt after changing its lines |
 | `npm test` | Run the tests |
 | `npm run types` | Check the types |
+| `node scripts/smoke.ts [address]` | Check a running server |
+| `node scripts/smoke-ui.ts [address]` | Drive the built app in Chrome (uses a Chrome profile path set in the script) |
+| `node scripts/build-screenshots.ts [address]` | Retake this README's images, from the live site by default. Needs Chrome and ffmpeg. |
+| `node scripts/build-receipt.ts` | Redraw the demo's receipt after changing its lines |
+| `npm run deploy` | Deploy to Vercel |
 
-## Daily spending cap
+## How it is built
 
-`DAILY_CAP_USD` is the cap for AI calls in US dollars per UTC day. It is `2` unless the environment variable sets it. When the cap is reached, AI calls stop until the next UTC day.
+React, TypeScript, Vite, Tailwind and three.js in the browser. A small [Hono](https://hono.dev/) API, hosted on Vercel.
 
-Without a key, AI is off and nothing is spent.
+| Folder | What is in it |
+| --- | --- |
+| `app/` | The web app, including the 3D world in `app/src/scene/` |
+| `server/` | The API |
+| `shared/` | Code used by both, including the emissions maths |
+| `api/` | The Vercel entry point |
+| `data/` | Source data, with [its own notes](data/README.md) |
+| `public/` | Files served as they are |
+| `scripts/` | Data builds and checks |
 
-Each visitor may make 15 paid-call requests a minute. The limit also covers live Open Food Facts lookups.
+<details>
+<summary><strong>API routes</strong></summary>
 
-## Routes
+Barcodes and brand names go in the request body so hosting logs don't record them.
 
-- `GET /api/health`
-- `POST /api/product` with JSON `{ "code": "...", "format": "..." }`. `format` is optional: `ean_13`, `ean_8`, `upc_a` or `upc_e`. The barcode is in the body so hosting logs do not record it. A visitor over the limit gets `no-match` with reason `slow-down` for a product in the local file, and 429 for one that needs Open Food Facts.
-- `POST /api/match` with JSON `{ "name": "..." }`
-- `POST /api/brand` with JSON `{ "name": "..." }`, in the body so hosting logs do not record it
-- `POST /api/receipt` with a JPEG of at most 1,500,000 bytes
-- `POST /api/meals` with JSON `{ "foods": ["food-id", ...] }`, 1 to 30 ids
+| Route | Body |
+| --- | --- |
+| `GET /api/health` | |
+| `POST /api/product` | `{ "code": "...", "format": "..." }`. `format` is optional: `ean_13`, `ean_8`, `upc_a` or `upc_e`. |
+| `POST /api/match` | `{ "name": "..." }` |
+| `POST /api/brand` | `{ "name": "..." }` |
+| `POST /api/receipt` | A JPEG of at most 1,500,000 bytes |
+| `POST /api/meals` | `{ "foods": ["food-id", ...] }`, 1 to 30 ids |
+
+A visitor over the rate limit gets `no-match` with reason `slow-down` for a product in the local file, and 429 for one that needs Open Food Facts.
+
+</details>
 
 ## Data
 
 The files the app reads are in `public/data/`:
 
-- `foods.json`: 443 foods with emissions for each stage, from Agribalyse. Built from `data/`.
-- `products/`: barcode lookups, split into 1,000 shard files by the last three digits of the barcode, plus `about.json`. This folder is not in git. Build it with the steps below.
+- `foods.json`: 443 foods with emissions for each stage.
+- `products/`: barcode lookups, split into 1,000 files by the last three digits of the barcode, plus `about.json`. Not in git.
 - `brands.json` and `company-ratings.json`: copied from `data/`.
-- `brand-owners-unverified.json`: owners from AI memory, not fact-checked. Also kept in `data/`.
+- `brand-owners-unverified.json`: owners from AI memory, not fact-checked.
 
-`storage.json`, `swap-groups.json` and `canadian-owners.json` are only in `data/`. The API does not serve them.
+To rebuild them:
 
-The source files are in `data/`. Its own `README.md` lists the sources and the foods left out.
-
-To rebuild each file, run the `npm` script named in `package.json`:
-
-- `data:foods` (`foods.json`): reads Agribalyse from the ADEME open data API. Needs internet. Not run for this README.
-- `data:products` (`products/`): downloads the full Open Food Facts product file. It takes about 5 minutes and over 1 GB. It needs at least 3 GB of free disk space. Not run for this README; the copy here was already built.
-- `data:thumbs` (`public/thumbs/`): draws the small picture of each food in Chrome. Run it again after changing a food's look or model.
-- `data:brands` (`brands.json`, `company-ratings.json`): checks each brand's source pages and copies the brand files to `public/data/`. Needs internet. Not run for this README.
+| Command | Builds | Notes |
+| --- | --- | --- |
+| `npm run data:foods` | `foods.json` | Needs internet. |
+| `npm run data:products` | `products/` | Downloads all of Open Food Facts: over 1 GB, about 5 minutes, 3 GB of free disk. |
+| `npm run data:thumbs` | `public/thumbs/` | Run after changing a food's look or model. |
+| `npm run data:brands` | `brands.json`, `company-ratings.json` | Checks each brand's source pages. Needs internet. |
 
 ## Credits
 
@@ -107,3 +145,4 @@ To rebuild each file, run the `npm` script named in `package.json`:
   - New Mexico State University Extension, [Guide E-118](https://pubs.nmsu.edu/_e/E118/)
   - Oregon State University Extension, ["Does tofu expire"](https://extension.oregonstate.edu/ask-extension/featured/does-tofu-expire)
 - **Brands:** each brand row links the page it came from.
+- **AI help:** Claude (Claude Code) wrote the code, directed by Daniel.
